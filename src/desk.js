@@ -1,5 +1,6 @@
 import { intro as ec, sheets as Do, contactNote as r2, cv as p0, tools as m0, links as g0, me as Wr } from "./content.js";
 import { projects as d0 } from "./projects.js";
+const LIVE = !window.NO_FRAMES; // the single-file preview can't load other sites
 const FOOTER = (p) => (p?.sample ? "Sample project from the template" : "\xA9 2026 " + Wr.signature);
 var Ge = {
   "charm.webp": "charm.cd6743bd.webp",
@@ -71,6 +72,129 @@ var Ge = {
   "themes/pages3d.webp": "themes/pages3d.172f867e.webp",
   "themes/pill.webp": "themes/pill.a4e9613c.webp",
   "themes/walker.png": "themes/walker.cf92a0ed.png",
+  "work/site-candy-m0.webp": "work/site-candy-m0.e9ab88c1.webp",
+  "work/site-candy-m1.webp": "work/site-candy-m1.79af8986.webp",
+  "work/site-candy-m2.webp": "work/site-candy-m2.1b28f955.webp",
+  "work/site-candy-m3.webp": "work/site-candy-m3.40b36f78.webp",
+  "work/site-candy-m4.webp": "work/site-candy-m4.cf7a0e66.webp",
+  "work/site-candy-m5.webp": "work/site-candy-m5.18d562b2.webp",
+  "work/site-candy-m6.webp": "work/site-candy-m6.f506313b.webp",
+  "work/site-candy-m7.webp": "work/site-candy-m7.f9b3b51b.webp",
+  "work/site-candy-m8.webp": "work/site-candy-m8.601efa9b.webp",
+  "work/site-candy-m9.webp": "work/site-candy-m9.a055b1b9.webp",
+  "work/site-candy-d0.webp": "work/site-candy-d0.2cf02e5c.webp",
+  "work/site-candy-d1.webp": "work/site-candy-d1.a3e26af7.webp",
+  "work/site-candy-d2.webp": "work/site-candy-d2.152c1c83.webp",
+  "work/site-candy-d3.webp": "work/site-candy-d3.9141d289.webp",
+  "work/site-candy-d4.webp": "work/site-candy-d4.9e5b380a.webp",
+  "work/site-candy-d5.webp": "work/site-candy-d5.86612d0a.webp",
+  "work/site-candy-d6.webp": "work/site-candy-d6.60005340.webp",
+  "work/site-candy-d7.webp": "work/site-candy-d7.c859d96c.webp",
+  "work/site-candy-d8.webp": "work/site-candy-d8.595967cd.webp",
+  "work/site-candy-d9.webp": "work/site-candy-d9.f6b18b2f.webp",
+  "work/site-viz-d0.webp": "work/site-viz-d0.0a291405.webp",
+  "work/site-viz-d1.webp": "work/site-viz-d1.61e9140d.webp",
+  "work/site-viz-d2.webp": "work/site-viz-d2.452399ad.webp",
+  "work/site-viz-d3.webp": "work/site-viz-d3.4cc97115.webp",
+  "work/site-viz-d4.webp": "work/site-viz-d4.76ac1bc0.webp",
+  "work/site-viz-d5.webp": "work/site-viz-d5.4d2ffd90.webp",
+  "work/site-viz-d6.webp": "work/site-viz-d6.b81bfade.webp",
+  "work/site-viz-d7.webp": "work/site-viz-d7.bc04932f.webp",
+  "work/site-viz-d8.webp": "work/site-viz-d8.b3aa2fde.webp",
+  "work/site-viz-d9.webp": "work/site-viz-d9.3ec2f16f.webp",
+  "work/site-viz-d10.webp": "work/site-viz-d10.f28941c9.webp",
+  "work/site-viz-d11.webp": "work/site-viz-d11.fb334120.webp",
+  "work/site-viz-d12.webp": "work/site-viz-d12.5325763e.webp",
+  "work/site-viz-d13.webp": "work/site-viz-d13.4df6261c.webp",
+  "work/site-viz-d14.webp": "work/site-viz-d14.8f4f9498.webp",
+  "work/site-viz-d15.webp": "work/site-viz-d15.2113e13a.webp",
+  "work/site-viz-d16.webp": "work/site-viz-d16.6026e50c.webp",
+  "work/site-viz-d17.webp": "work/site-viz-d17.952f6c4d.webp",
+  "work/site-viz-d18.webp": "work/site-viz-d18.5b0bd138.webp",
+  "work/site-viz-d19.webp": "work/site-viz-d19.fba54cdf.webp",
+  "work/site-viz-m0.webp": "work/site-viz-m0.72245210.webp",
+  "work/site-viz-m1.webp": "work/site-viz-m1.8da1c980.webp",
+  "work/site-viz-m2.webp": "work/site-viz-m2.3341859c.webp",
+  "work/site-viz-m3.webp": "work/site-viz-m3.e52b9850.webp",
+  "work/site-viz-m4.webp": "work/site-viz-m4.dd410a01.webp",
+  "work/site-viz-m5.webp": "work/site-viz-m5.7cbfcbea.webp",
+  "work/site-viz-m6.webp": "work/site-viz-m6.5a9e5f7a.webp",
+  "work/site-viz-m7.webp": "work/site-viz-m7.1c16fb32.webp",
+  "work/site-viz-m8.webp": "work/site-viz-m8.e6ee88b1.webp",
+  "work/site-viz-m9.webp": "work/site-viz-m9.bca13e34.webp",
+  "work/site-maze-d0.webp": "work/site-maze-d0.5e5ebcb4.webp",
+  "work/site-maze-d1.webp": "work/site-maze-d1.dec3cef0.webp",
+  "work/site-maze-d2.webp": "work/site-maze-d2.3b1e1227.webp",
+  "work/site-maze-d3.webp": "work/site-maze-d3.7d4e5424.webp",
+  "work/site-maze-d4.webp": "work/site-maze-d4.6c297c46.webp",
+  "work/site-maze-d5.webp": "work/site-maze-d5.ac93645d.webp",
+  "work/site-maze-d6.webp": "work/site-maze-d6.40703696.webp",
+  "work/site-maze-d7.webp": "work/site-maze-d7.6f1f0629.webp",
+  "work/site-maze-d8.webp": "work/site-maze-d8.34a1b1ca.webp",
+  "work/site-maze-d9.webp": "work/site-maze-d9.7f06b03f.webp",
+  "work/site-maze-d10.webp": "work/site-maze-d10.bcfc414a.webp",
+  "work/site-maze-d11.webp": "work/site-maze-d11.c9d553a3.webp",
+  "work/site-maze-d12.webp": "work/site-maze-d12.5a037926.webp",
+  "work/site-maze-d13.webp": "work/site-maze-d13.2165a60f.webp",
+  "work/site-maze-d14.webp": "work/site-maze-d14.8ceba32b.webp",
+  "work/site-maze-d15.webp": "work/site-maze-d15.38e3e7c9.webp",
+  "work/site-spiral-d0.webp": "work/site-spiral-d0.f565d95e.webp",
+  "work/site-spiral-d1.webp": "work/site-spiral-d1.6ab82464.webp",
+  "work/site-spiral-d2.webp": "work/site-spiral-d2.79d00512.webp",
+  "work/site-spiral-d3.webp": "work/site-spiral-d3.39ea328c.webp",
+  "work/site-spiral-d4.webp": "work/site-spiral-d4.7e1967de.webp",
+  "work/site-spiral-d5.webp": "work/site-spiral-d5.c7116e51.webp",
+  "work/site-spiral-d6.webp": "work/site-spiral-d6.514dd901.webp",
+  "work/site-spiral-d7.webp": "work/site-spiral-d7.9169420e.webp",
+  "work/site-spiral-d8.webp": "work/site-spiral-d8.89a2080a.webp",
+  "work/site-spiral-d9.webp": "work/site-spiral-d9.73b018fc.webp",
+  "work/site-maze-m0.webp": "work/site-maze-m0.8a6be6ec.webp",
+  "work/site-maze-m1.webp": "work/site-maze-m1.7fb5f806.webp",
+  "work/site-maze-m2.webp": "work/site-maze-m2.cd5843c6.webp",
+  "work/site-maze-m3.webp": "work/site-maze-m3.dfe75c68.webp",
+  "work/site-maze-m4.webp": "work/site-maze-m4.475eb9f0.webp",
+  "work/site-maze-m5.webp": "work/site-maze-m5.dda752f8.webp",
+  "work/site-maze-m6.webp": "work/site-maze-m6.75b2f099.webp",
+  "work/site-maze-m7.webp": "work/site-maze-m7.2f1be798.webp",
+  "work/site-maze-m8.webp": "work/site-maze-m8.ab37c50f.webp",
+  "work/site-maze-m9.webp": "work/site-maze-m9.49615bed.webp",
+  "work/site-spiral-m0.webp": "work/site-spiral-m0.42773141.webp",
+  "work/site-spiral-m1.webp": "work/site-spiral-m1.471741ee.webp",
+  "work/site-spiral-m2.webp": "work/site-spiral-m2.d709cb1f.webp",
+  "work/site-spiral-m3.webp": "work/site-spiral-m3.8a42ec3f.webp",
+  "work/site-spiral-m4.webp": "work/site-spiral-m4.2ebb9608.webp",
+  "work/site-spiral-m5.webp": "work/site-spiral-m5.b93f17d8.webp",
+  "work/site-spiral-m6.webp": "work/site-spiral-m6.325939a4.webp",
+  "work/site-spiral-m7.webp": "work/site-spiral-m7.112b8594.webp",
+  "work/site-spiral-m8.webp": "work/site-spiral-m8.f61d3ede.webp",
+  "work/site-spiral-m9.webp": "work/site-spiral-m9.47c4ae45.webp",
+  "work/site-fly-d0.webp": "work/site-fly-d0.eba7a9b8.webp",
+  "work/site-fly-d1.webp": "work/site-fly-d1.94edd2e1.webp",
+  "work/site-fly-d2.webp": "work/site-fly-d2.5122a118.webp",
+  "work/site-fly-d3.webp": "work/site-fly-d3.b93f5cfb.webp",
+  "work/site-fly-d4.webp": "work/site-fly-d4.8695cdff.webp",
+  "work/site-fly-d5.webp": "work/site-fly-d5.fd5ed22b.webp",
+  "work/site-fly-d6.webp": "work/site-fly-d6.50c6067c.webp",
+  "work/site-fly-d7.webp": "work/site-fly-d7.830d116b.webp",
+  "work/site-fly-d8.webp": "work/site-fly-d8.4f9accdf.webp",
+  "work/site-fly-d9.webp": "work/site-fly-d9.776cf032.webp",
+  "work/site-fly-d10.webp": "work/site-fly-d10.134e803e.webp",
+  "work/site-fly-d11.webp": "work/site-fly-d11.c97b4579.webp",
+  "work/site-fly-d12.webp": "work/site-fly-d12.614d0cad.webp",
+  "work/site-fly-d13.webp": "work/site-fly-d13.8bc13d69.webp",
+  "work/site-fly-d14.webp": "work/site-fly-d14.9f6fded7.webp",
+  "work/site-fly-d15.webp": "work/site-fly-d15.24e56f49.webp",
+  "work/site-fly-d16.webp": "work/site-fly-d16.7878d6bc.webp",
+  "work/site-fly-m0.webp": "work/site-fly-m0.00dc8413.webp",
+  "work/site-fly-m1.webp": "work/site-fly-m1.bbe8b23d.webp",
+  "work/site-fly-m2.webp": "work/site-fly-m2.b45da5e6.webp",
+  "work/site-fly-m3.webp": "work/site-fly-m3.4ac6ca34.webp",
+  "work/site-fly-m4.webp": "work/site-fly-m4.4b23576d.webp",
+  "work/site-fly-m5.webp": "work/site-fly-m5.1bd47c4e.webp",
+  "work/site-fly-m6.webp": "work/site-fly-m6.8ed1672e.webp",
+  "work/site-fly-m7.webp": "work/site-fly-m7.50d4179f.webp",
+  "work/site-fly-m8.webp": "work/site-fly-m8.fd4aaecb.webp",
+  "work/site-fly-m9.webp": "work/site-fly-m9.0d828911.webp",
   "work/office-1.webp": "work/office-1.00ff329b.webp",
   "work/office-2.webp": "work/office-2.99d8cfd0.webp",
   "work/office-3.webp": "work/office-3.5a6599e7.webp",
@@ -81,18 +205,11 @@ var Ge = {
   "work/hotspot-4.webp": "work/hotspot-4.ce4d31e2.webp",
   "work/mirror-1.webp": "work/mirror-1.ec362801.webp",
   "work/mirror-2.webp": "work/mirror-2.dd5c759e.webp",
-  "work/candy-1.webp": "work/candy-1.9cad7a00.webp",
-  "work/candy-2.webp": "work/candy-2.658f4e1b.webp",
   "work/mirror-p1.webp": "work/mirror-p1.559bdaaa.webp",
   "work/mirror-p2.webp": "work/mirror-p2.825c3eb9.webp",
   "work/mirror-p3.webp": "work/mirror-p3.6861ca53.webp",
   "work/mirror-p4.webp": "work/mirror-p4.738fae99.webp",
   "work/mirror-p5.webp": "work/mirror-p5.d1a5ca69.webp",
-  "work/candy-p5.webp": "work/candy-p5.385d25f5.webp",
-  "work/candy-w1.webp": "work/candy-w1.a36b32b4.webp",
-  "work/candy-w2.webp": "work/candy-w2.dde74e93.webp",
-  "work/candy-w3.webp": "work/candy-w3.a2fd35d9.webp",
-  "work/candy-w4.webp": "work/candy-w4.e10ea57c.webp",
   "themes/mic3d.webp": "themes/mic3d.24508f30.webp",
   "themes/office3d.webp": "themes/office3d.feae9a95.webp",
   "themes/candy3d.webp": "themes/candy3d.beefbf28.webp",
@@ -101,29 +218,6 @@ var Ge = {
   "work/back-2.webp": "work/back-2.aae0f5cf.webp",
   "work/back-3.webp": "work/back-3.7b2530d4.webp",
   "work/back-4.webp": "work/back-4.4f34f1b3.webp",
-  "work/maze-1.webp": "work/maze-1.44c9867e.webp",
-  "work/maze-3.webp": "work/maze-3.0f283b7e.webp",
-  "work/maze-4.webp": "work/maze-4.7d0b7d9f.webp",
-  "work/maze-5.webp": "work/maze-5.78d5de2a.webp",
-  "work/spiral-1.webp": "work/spiral-1.ad2fba0f.webp",
-  "work/spiral-2.webp": "work/spiral-2.f74fe370.webp",
-  "work/spiral-3.webp": "work/spiral-3.dc957e2c.webp",
-  "work/spiral-4.webp": "work/spiral-4.33dbcdbb.webp",
-  "work/fly-1.webp": "work/fly-1.57e5015c.webp",
-  "work/fly-2.webp": "work/fly-2.21819991.webp",
-  "work/viz-1.webp": "work/viz-1.e7aeb91e.webp",
-  "work/viz-2.webp": "work/viz-2.57697dd4.webp",
-  "work/game-p5.webp": "work/game-p5.d90dc78e.webp",
-  "work/game-p4.webp": "work/game-p4.4b860306.webp",
-  "work/game-p2.webp": "work/game-p2.72b4f1ae.webp",
-  "work/fly-p1.webp": "work/fly-p1.5dabdfc5.webp",
-  "work/fly-p2.webp": "work/fly-p2.1d96ec6c.webp",
-  "work/fly-p4.webp": "work/fly-p4.e1a54906.webp",
-  "work/fly-p5.webp": "work/fly-p5.a96107f1.webp",
-  "work/viz-p1.webp": "work/viz-p1.68c143c9.webp",
-  "work/viz-p2.webp": "work/viz-p2.70eb7c43.webp",
-  "work/viz-p3.webp": "work/viz-p3.6f6af5d1.webp",
-  "work/viz-p5.webp": "work/viz-p5.b50b8ab3.webp",
   "themes/fly3d.webp": "themes/fly3d.30580927.webp",
   "themes/specs3d.webp": "themes/specs3d.75413285.webp",
   "themes/tape3d.webp": "themes/tape3d.44bcbb28.webp",
@@ -25720,8 +25814,8 @@ var rb = 640,
   lb = 40,
   xs = matchMedia("(prefers-reduced-motion: reduce)").matches,
   P1 = 960,
-  I1 = 1280,
-  cb = { words: [0, 16, 1], picture: [0, 0, 1], thing: [0, 24, 1] },
+  I1 = 1440,
+  cb = { words: [0, 22, 1], picture: [0, 20, 0.94], thing: [0, 60, 0.96] },
   L1 = (n, t, e) => n + (t - n) * e;
 function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, say: o = () => {} }) {
   let l = 1920,
@@ -25744,7 +25838,7 @@ function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, s
     },
     x = (A, B, Z, N, L = 0) => {
       let X = Z === "title";
-      ((A.font = `${X ? B.weight : Z === "strong" ? B.strong : 400} ${N}px ${X ? B.title : B.body}`),
+      ((A.font = `${X && B.last && L ? B.last + " " : ""}${X ? B.weight : Z === "strong" ? B.strong : 400} ${N}px ${X ? B.title : B.body}`),
         (A.letterSpacing = (X ? B.tight : -0.012) * N + "px"));
     },
     w = (A, B, Z, N, L, X, nt, ot = "left") => {
@@ -25985,7 +26079,34 @@ function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, s
         { mips: !1 },
       ),
     Zt = document.createElement("canvas").getContext("2d");
+  // A tab that holds a real website. Its picture is drawn here; the live site is laid over it by `placeSite`.
+  function sitePage(A, B) {
+    let N = t[A],
+      nt = B ? P1 : I1,
+      [Z, L] = B ? N.site.tall : N.site.wide,
+      X = nt * (B ? 700 / 390 : 632 / 1280),
+      ot = Math.round(X * (Z - 1 + L)),
+      tt = Array.from({ length: Z }, (_t, Et) => {
+        let ht = `site-${N.site.name}-${B ? "m" : "d"}${Et}`,
+          Yt = Et === Z - 1 ? X * L : X;
+        return {
+          y: X * Et,
+          h: Yt,
+          kind: "still",
+          x: [0, nt],
+          pad: 0,
+          draw(he) {
+            let ve = m(ht);
+            ((he.fillStyle = _s[N.theme].ground), he.fillRect(0, X * Et, nt, Yt));
+            ((he.imageSmoothingQuality = "high"), To(ve) && he.drawImage(ve, 0, X * Et, nt, Yt + 0.5));
+          },
+          hits: (he) => he.hit(0, X * Et, nt, Yt, "site", () => i(N.url)),
+        };
+      });
+    return { w: nt, F: c(B), h: ot, parts: tt, fig: { y: -9, h: 0 }, kept: new Map(), done: u };
+  }
   function gt(A, B, Z) {
+    if (t[A].site) return sitePage(A, B);
     let N = t[A],
       L = _s[N.theme],
       X = "body",
@@ -26003,14 +26124,14 @@ function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, s
       Qe = B ? 408 : 474,
       Ie = B ? 440 : 600,
       We = B ? 45 : 79;
-    
+    for (let [, z] of [...N.tour.screens, ...(N.pick?.tiles || [])]) typeof z == "string" && m(z);
     let He = (z, q, st, vt = "words", ut = 0, ft = nt, Ct = {}) => Et.push({ y: z, h: q, draw: st, kind: vt, x: [ut, ft], pad: 14, ...Ct }),
       ze = (z, q, st, vt, ut, ft, Ct) => He(z, q, null, vt, ut, ft, { live: st, ...Ct }),
       hi = N.url ? (/github\.com/.test(N.url) ? "See the code" : "Visit the site") : "Contact me",
       Ce = N.url ? () => i(N.url) : () => r("phone");
     function tn(z, q, st, vt, { size: ut, kind: ft = X, lh: Ct = 1.36, color: Lt = L.soft, mid: Ht }) {
       x(_t, L, ft, ut);
-      let dt = (Ht || ft === "title" ? b : M)(_t, z, vt),
+      let dt = (Ht ? b : M)(_t, z, vt),
         wt = Ct * ut,
         te = (mt, Jt, Ft) => {
           (x(mt, L, ft, ut, Ft), w(mt, Jt, q, st + Ft * wt, wt, ut, Lt, Ht ? "center" : "left"));
@@ -26068,7 +26189,7 @@ function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, s
           st,
           Ht,
           (It, se) => {
-            (ft || S(It, L.accent[0], q, st, te, Ht, Math.min(L.round, Ht / 2)), Gt(It, se.warm(vt), ft ? L.ink : L.accent[1]));
+            (ft || T(It, L, "button", L.accent[0], q, st, te, Ht, L.round), Gt(It, se.warm(vt), ft ? L.ink : L.accent[1]));
           },
           "words",
           q,
@@ -26129,210 +26250,645 @@ function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, s
         ),
         Fn(hi, nt - We, B ? 11 : 20, "nav-link", Ce, { plain: !0 }));
     }
-    let ee, Jo;
-    // The page itself: a title, the facts, then the blocks listed in `page` (src/projects.js), in that order.
-    let cw = nt - 2 * We,
-      gap = B ? 24 : 28,
-      small = 16 * (B ? 1.38 : 1),
-      text = (z, q, st, vt, ut = ve, ft = L.soft, Ct = X) => tn(z, q, st, vt, { size: ut, kind: Ct, lh: 1.45, color: ft });
-    function shot(z, q, st, vt, ut, ft) {
-      m(z);
-      He(
-        st,
-        ut,
-        (Ct) => {
-          let Lt = m(z);
-          (Ct.save(), ie(Ct, q, st, vt, ut, ft), Ct.clip(), (Ct.fillStyle = L.tray), Ct.fillRect(q, st, vt, ut));
-          if (To(Lt)) {
-            let Ht = Math.max(vt / Lt.naturalWidth, ut / Lt.naturalHeight),
-              dt = Lt.naturalWidth * Ht;
-            ((Ct.imageSmoothingQuality = "high"), Ct.drawImage(Lt, q + (vt - dt) / 2, st, dt, Lt.naturalHeight * Ht));
-          }
-          (Ct.restore(),
-            ft && ((Ct.globalAlpha = 0.16), (Ct.strokeStyle = L.ink), (Ct.lineWidth = 1), ie(Ct, q + 0.5, st + 0.5, vt - 1, ut - 1, ft), Ct.stroke(), (Ct.globalAlpha = 1)));
-        },
-        "thing",
-        q,
-        q + vt,
-        { pad: 2 },
-      );
-      return st + ut;
-    }
-    let line = (z, q = We, st = cw) =>
-      He(
-        z,
-        1,
-        (vt) => {
-          ((vt.globalAlpha = 0.22), (vt.fillStyle = L.ink), vt.fillRect(q, z, st, 1), (vt.globalAlpha = 1));
-        },
-        "words",
-        q,
-        q + st,
-        { pad: 2 },
-      );
-    let head = (z, q, st, vt, ut = 0.62) =>
-        tn(z, q, st, vt, { size: he * ut, kind: "title", lh: Math.max(1.08, L.lead), color: L.ink }),
-      cap = (z, q, st, vt) => (z ? text(z, q, st + 14, vt, small) : st);
-    let blocks = {
-      wide(z, q) {
-        ee = cap(q, We, shot(z, We, ee, cw, cw / 1.5, 6), cw * 0.6);
-      },
-      full(z, q) {
-        ee = cap(q, We, shot(z, 0, ee, nt, nt / 1.6, 0), cw * 0.6);
-      },
-      pair(z, q, st = 0.58) {
-        if (B) {
-          (blocks.wide(...z), (ee += 44), blocks.wide(...q));
-          return;
-        }
-        let vt = (cw - gap) * st,
-          ut = cw - gap - vt,
-          ft = Math.max(vt, ut) / 1.5,
-          Ct = cap(z[1], We, shot(z[0], We, ee + ft - vt / 1.5, vt, vt / 1.5, 6), vt * 0.9);
-        ee = Math.max(Ct, cap(q[1], We + vt + gap, shot(q[0], We + vt + gap, ee + ft - ut / 1.5, ut, ut / 1.5, 6), ut * 0.95));
-      },
-      phones(...z) {
-        let q = B ? 24 : 44,
-          st = Math.min(B ? 400 : 330, (cw - q * (z.length - 1)) / z.length),
-          vt = ee;
-        z.forEach(([ut, ft], Ct) => {
-          let Lt = We + Ct * (st + q);
-          ee = Math.max(ee, cap(ft, Lt, shot(ut, Lt, vt, st, st * 2.164, st * 0.09), st * 0.96));
-        });
-      },
-      row(...z) {
-        let q = B ? 16 : 20,
-          st = (cw - q * (z.length - 1)) / z.length,
-          vt = ee;
-        z.forEach(([ut, ft], Ct) => {
-          let Lt = We + Ct * (st + q);
-          ee = Math.max(ee, cap(ft, Lt, shot(ut, Lt, vt, st, st * 1.5, 6), st));
-        });
-      },
-      text(z, q) {
-        if (B) {
-          (z && (ee = head(z, We, ee, cw) + 16), (ee = text(q, We, ee, cw)));
-          return;
-        }
-        let st = z ? head(z, We, ee, cw * 0.38) : ee;
-        ee = Math.max(st, text(q, We + cw * 0.45, ee + 6, cw * 0.52));
-      },
-      side(z, q, st, vt = "left") {
-        let ut = !N.laptop,
-          ft = B ? (ut ? 380 : cw) : ut ? 340 : cw * 0.6,
-          Ct = ut ? ft * 2.164 : ft / 1.5,
-          Lt = B && !ut,
-          Ht = vt === "left" ? We : We + cw - ft,
-          dt = vt === "left" ? We + ft + (B ? 40 : ut ? 100 : 48) : We,
-          wt = cw - ft - (B ? 40 : ut ? 100 : 48);
-        if (Lt) {
-          ((ee = shot(z, We, ee, cw, Ct, 6) + 26), blocks.text(q, st));
-          return;
-        }
-        let te = head(q, dt, ee + (ut ? 40 : 4), Math.min(wt, 520)) + 16;
-        ee = Math.max(shot(z, Ht, ee, ft, Ct, ut ? ft * 0.09 : 6), text(st, dt, te, Math.min(wt, 500)));
-      },
-    };
+    let ee;
     {
       let z = L.picture,
-        q = B ? 300 : 370,
-        st = Math.min(q / z.w, q / z.h, 1.1),
-        vt = z.w * st,
-        ut = z.h * st,
-        ft = Yt * (B ? 1.02 : 0.98),
-        Ct = B ? 104 : 116,
-        Lt = nt - We - vt,
-        Ht = cw - vt - (B ? 30 : 70);
-      ze(
-        Ct,
-        ut,
-        (Gt) => {
-          let It = 1 - Zn((Gt.age - 0.05) / 1.2);
-          (It > 0.001 && Gt.age < 1.4 && Gt.again(0),
-            k(Gt, z, Lt, Ct, vt, ut, -It * 0.9 + Gt.look.x * 0.8 + Qn(Gt.top / Z) * 0.7, { tip: -Gt.look.y * 0.1, drop: z.drop }));
-        },
-        "picture",
-        Lt,
-        Lt + vt,
-      );
-      ee = tn(N.title, We, Ct, Ht, { size: ft, kind: "title", lh: Math.max(1.06, L.lead), color: L.ink }) + 20;
-      ee = text(N.intro, We, ee, Math.min(Ht, 640), ve * 1.02);
-      x(_t, L, "strong", 17 * ht);
-      ee = Fn(N.link, We + _t.measureText(N.link).width + 74 * ht, ee + 26, "proj-" + A, Ce, {});
-      ee = Math.max(ee, Ct + ut) + (B ? 40 : 34);
-      // what it is made with, in one line
-      let dt = 15.5 * ht,
-        wt = We,
-        te = ee;
-      (line(te), x(_t, L, X, dt));
-      N.tools.forEach((Gt) => {
-        let It = _t.measureText(Gt).width + dt * 1.75;
-        wt + It > nt - We && ((wt = We), (te += dt * 2));
-        let se = wt,
-          mt = te + 16;
-        He(
-          mt,
-          dt * 1.5,
-          (Jt) => {
-            (Jt.save(),
-              Jt.translate(se, mt + dt * 0.18),
-              Jt.scale((dt * 1.14) / 24, (dt * 1.14) / 24),
-              (Jt.fillStyle = L.ink),
-              Jt.fill(new Path2D(A1[Gt][1])),
-              Jt.restore(),
-              x(Jt, L, X, dt),
-              w(Jt, Gt, se + dt * 1.6, mt, dt * 1.5, dt, L.soft));
+        q = B && Z > 520,
+        st = q && Z > 800,
+        vt = q ? Math.max(0.5, Math.min(1.35, 840 / z.w, (Z - (st ? 455 : 405)) / z.h)) : B ? 0.72 : 1,
+        ut = z.w * vt,
+        ft = z.h * vt,
+        Ct = fn(N.title, st ? 850 : B ? 620 : 860, Yt * (st ? 1.4 : B ? 1 : 1.12)),
+        Lt = 2 * Ct * L.lead,
+        Ht = B ? 14 : 22,
+        dt = 29 * (B ? 1.2 : 1),
+        wt = 14.5 * ht,
+        te = q ? 96 : B ? 0 : 74,
+        Gt = ft + Ht + Lt + (B ? 16 : 24) + 52 * ht + te;
+      ee = Math.max(B ? 66 : 62, 50 + (Z - 50 - Gt) / 2);
+      {
+        let oe = ee;
+        ze(
+          oe,
+          ft,
+          (Pe) => {
+            let Ue = 1 - Zn((Pe.age - 0.05) / 1.7),
+              ge = Pe.time,
+              re = xs ? 0 : 1;
+            re && Pe.age < 2 && Pe.again(0);
+            let Ae = {
+              x: tt - ut / 2,
+              y: oe + 0,
+              w: ut,
+              h: ft,
+              turn: -Ue * 1.1 + Pe.look.x * 0.8 + Qn(Pe.top / Z) * 0.7,
+              tip: -Pe.look.y * 0.1,
+            };
+            z.live ? z.live(Pe, Ae) : k(Pe, z, Ae.x, Ae.y, Ae.w, Ae.h, Ae.turn, { tip: Ae.tip, drop: z.drop });
+          },
+          "picture",
+          tt - ut / 2,
+          tt + ut / 2,
+          { far: -0.06 },
+        );
+      }
+      ((ee = tn(N.title, tt, ee + ft + Ht, nt, { size: Ct, kind: "title", lh: L.lead, color: L.ink, mid: !0 })),
+        (ee = Fn(N.url ? N.link : "Ask me about it", tt, ee + (B ? 16 : 24), "proj-" + A, Ce, { mid: !0 })));
+      let It = ee + (B ? 40 : 28),
+        se = N.facts.map(([oe, Pe]) => {
+          x(_t, L, "title", dt * (0.5 + L.size / 2));
+          let Ue = _t.measureText(oe).width;
+          return (x(_t, L, X, wt), Math.max(Ue, _t.measureText(Pe).width));
+        }),
+        mt = B ? 52 : 68,
+        Jt = se.reduce((oe, Pe) => oe + Pe, 0) + mt * 2,
+        Ft = Math.min(1, (nt - (B ? 60 : 480)) / Jt),
+        xe = tt - (Jt * Ft) / 2;
+      (N.facts.forEach(([oe, Pe], Ue) => {
+        let ge = xe + (se[Ue] * Ft) / 2,
+          re = xe - (mt * Ft) / 2,
+          Ae = dt * Ft * (0.5 + L.size / 2);
+        (He(
+          It,
+          56,
+          (Xe) => {
+            (Ue && (Xe.save(), (Xe.globalAlpha = 0.28), (Xe.fillStyle = L.ink), Xe.fillRect(re, It + 4, 1.2, B ? 48 : 42), Xe.restore()),
+              x(Xe, L, "title", Ae),
+              w(Xe, oe, ge, It, 28, Ae, L.ink, "center"),
+              x(Xe, L, X, wt * Ft),
+              w(Xe, Pe, ge, It + (B ? 33 : 30), 20, wt * Ft, L.soft, "center"));
           },
           "words",
-          se,
-          se + It,
-        );
-        wt += It + dt * 1.5;
-      });
-      ee = te + 16 + dt * 1.5 + (B ? 44 : 40);
-      Jo = { y: ee, h: Z };
-    }
-    (N.page || []).forEach(([z, ...q], st, vt) => {
-      (blocks[z](...q), (ee += (B ? 84 : 104) - (vt[st + 1]?.[0] === z ? 24 : 0)));
-    });
-    {
-      ee = head("Other things I made", We, ee + 10, cw, 0.5) + 26;
-      let z = B ? 128 : 104;
-      (t.forEach((q, st) => {
-        if (st === A) return;
-        let vt = ee,
-          ut = _s[q.theme],
-          ft = "next-" + st;
-        (line(vt),
-          He(
-            vt + 1,
-            z - 1,
-            (Ct, Lt) => {
-              let Ht = Lt.warm(ft),
-                dt = z - 26,
-                wt = We + dt * 1.35 + 24;
-              (F(Ct, ut, We, vt + 13, dt * 1.35, dt),
-                x(Ct, L, "title", 27 * ht * (0.5 + L.size / 2)),
-                w(Ct, q.name, wt + Ht * 8, vt, B ? z * 0.62 : z, 27 * ht * (0.5 + L.size / 2), L.ink),
-                x(Ct, L, X, small),
-                w(Ct, q.short, B ? wt : We + cw * 0.46, vt + (B ? z * 0.46 : 0), B ? z * 0.42 : z, small, L.soft),
-                g(Ct, nt - We - 16 * ht + Ht * 3, vt + z / 2 - 6 * ht - Ht * 3, 12 * ht, L.ink));
-            },
-            "words",
-            We,
-            nt - We,
-            { key: (Ct) => Ct.warm(ft).toFixed(2), hits: (Ct) => Ct.hit(We, vt, cw, z, ft, () => s(st)) },
-          ),
-          (ee += z));
+          re,
+          xe + se[Ue] * Ft + 4,
+        ),
+          (xe += (se[Ue] + mt) * Ft));
       }),
-        line(ee),
-        (ee += 70));
+        (ee = Math.max(Z, It + 80)));
+    }
+    let yn = !!N.laptop,
+      Jo;
+    {
+      let z = N.tour.screens,
+        q = $[A];
+      ee = Ne(N.tour.title, tt, ee + 104 * (B ? 0.6 : 1), nt - 40, !0) + 28;
+      let st = 15 * ht,
+        vt = 43 * (B ? 1.25 : 1),
+        ut = 20 * (B ? 1.2 : 1);
+      x(_t, L, "strong", st);
+      let ft = z.map((mt) => _t.measureText(mt[0]).width + 2 * ut),
+        Ct = ft.reduce((mt, Jt) => mt + Jt + 4, 4),
+        Lt = ee,
+        Ht = ft.map((mt, Jt) => tt - Ct / 2 + 4 + ft.slice(0, Jt).reduce((Ft, xe) => Ft + xe + 4, 0));
+      (He(
+        Lt,
+        vt + 8,
+        (mt, Jt) => {
+          let Ft = lt(q),
+            xe = L1(Ht[q.from], Ht[q.n], Ft),
+            oe = L1(ft[q.from], ft[q.n], Ft);
+          (T(mt, L, "tray", L.tray, tt - Ct / 2, Lt, Ct, vt + 8, L.round + 4),
+            T(mt, L, "tab", L.accent[0], xe, Lt + 4, oe, vt, L.round),
+            x(mt, L, "strong", st));
+          let Pe = (ge, re) =>
+              z.forEach((Ae, Xe) => w(ge, Ae[0], Ht[Xe] + ft[Xe] / 2, Lt + 4, vt, st, typeof re == "string" ? re : re(Xe), "center")),
+            Ue = L.trayInk || L.soft;
+          (Pe(mt, (ge) => (Jt.warm("gal-" + ge) > 0.5 ? L.trayInk || L.ink : Ue)),
+            mt.save(),
+            ie(mt, xe, Lt + 4, oe, vt, Math.min(L.round, vt / 2)),
+            mt.clip(),
+            T(mt, L, "tab", L.accent[0], xe, Lt + 4, oe, vt, L.round),
+            Pe(mt, L.accent[1]),
+            mt.restore());
+        },
+        "words",
+        tt - Ct / 2,
+        tt + Ct / 2,
+        {
+          pad: 20,
+          key: (mt) => {
+            let Jt = lt(q);
+            return (Jt < 1 && mt.again(0), `${q.from} ${q.n} ${Jt.toFixed(3)} ${z.map((Ft, xe) => +(mt.warm("gal-" + xe) > 0.5))}`);
+          },
+          hits: (mt) => z.forEach((Jt, Ft) => mt.hit(Ht[Ft], Lt, ft[Ft], vt + 8, "gal-" + Ft, () => K(A, Ft))),
+        },
+      ),
+        (ee += vt + 8 + 17));
+      let dt = B ? 26 : 20,
+        wt = B ? 620 : 458,
+        te = z.map((mt) => (x(_t, L, X, dt), b(_t, mt[2], wt))),
+        Gt = ee,
+        It = dt * 1.3 * 2;
+      (ze(
+        Gt,
+        It,
+        (mt) => {
+          let Jt = lt(q),
+            Ft = (xe, oe) =>
+              mt.art(
+                "cap" + xe,
+                tt - wt / 2 - 20,
+                Gt - 8,
+                wt + 40,
+                It + 16,
+                (Pe) => {
+                  (x(Pe, L, X, dt), te[xe].forEach((Ue, ge) => w(Pe, Ue, wt / 2 + 20, 8 + ge * dt * 1.3, dt * 1.3, dt, L.soft, "center")));
+                },
+                oe,
+              );
+          Jt >= 1
+            ? Ft(q.n)
+            : Jt < 0.5
+              ? Ft(q.from, { alpha: 1 - Jt * 2, blur: Jt * 16 })
+              : Ft(q.n, { alpha: Jt * 2 - 1, blur: (1 - Jt) * 16 });
+        },
+        "words",
+        tt - wt / 2,
+        tt + wt / 2,
+      ),
+        (ee += It + 36));
+      let se = e0[N.tour.figure];
+      if (se) {
+        let [mt, Jt] = B && se.small ? se.small : [se.w, se.h],
+          Ft = tt - mt / 2,
+          xe = ee;
+        ((Jo = { y: Lt, h: xe + Jt - Lt }),
+          ze(
+            xe,
+            Jt,
+            (oe) => {
+              (se.draw(oe, Ft, xe, mt, Jt, yt(L, q, z)), oe.hit(Ft, xe, mt, Jt, "gal-pic", () => K(A, q.n + 1)));
+            },
+            "thing",
+            Ft,
+            Ft + mt,
+          ),
+          (ee += Jt + 20),
+          N.tour.note && (ee = tn(N.tour.note, tt, ee, nt - 60, { size: 15 * ht, mid: !0 })),
+          (ee += B ? 80 : 110));
+      } else {
+        let mt = yn ? (B ? 640 : 860) : B ? 300 : 370,
+          Jt = yn ? Yd(mt) : ql(mt),
+          Ft = tt - mt / 2,
+          xe = ee;
+        ((Jo = { y: Lt, h: xe + Jt - Lt }),
+          ze(
+            xe,
+            Jt,
+            (oe) => {
+              (On(
+                oe,
+                "tour" + yn,
+                Ft,
+                xe,
+                mt,
+                Jt,
+                yn,
+                q,
+                z.map((Pe) => Pe[1]),
+              ),
+                oe.hit(Ft, xe, mt, Jt, "gal-pic", () => K(A, q.n + 1)));
+            },
+            "thing",
+            Ft,
+            Ft + mt,
+          ),
+          (ee += Jt + (B ? 90 : 130)));
+      }
+    }
+    let xr = B ? 240 : 252,
+      Ts = yn && B,
+      D = Ts ? 640 : yn ? 540 : xr,
+      et = yn ? Yd(D) : ql(D),
+      pt = yn ? 20 : 74;
+    if (N.tones) {
+      ((ee = Ne(N.tones.title, tt, ee, nt - 40, !0) + 16), (ee = tn(N.tones.text, tt, ee, B ? 660 : 560, { size: ve, mid: !0 }) + 54));
+      let z = B ? 24 : 34,
+        q = ((B ? nt - 2 * We : 1062) - 3 * z) / 4,
+        st = B ? 330 : 336,
+        vt = ee,
+        ut = tt - (4 * q + 3 * z) / 2;
+      (N.tones.list.forEach(([ft, Ct, Lt, Ht], dt) => {
+        let wt = ut + dt * (q + z);
+        He(
+          vt,
+          st,
+          (te, Gt) => {
+            let It = Math.max(0, Math.min(1, Gt.k * 1.9 - dt * 0.3)),
+              se = Gt.warm("tone-" + dt),
+              mt = q * 0.13,
+              Jt = q - 2 * mt,
+              Ft = vt + 26,
+              xe = q * 0.56;
+            ((te.strokeStyle = L.ink), (te.globalAlpha = 0.13), (te.lineWidth = 1), te.beginPath());
+            for (let oe = 0; oe < 5; oe++) (te.moveTo(wt, Ft + (xe * oe) / 4), te.lineTo(wt + q, Ft + (xe * oe) / 4));
+            (te.stroke(), (te.globalAlpha = 1), (te.fillStyle = L.ink));
+            // a brush: round dabs along the pitch line, heavy where it lands and thin where it lifts
+            for (let oe = 0, Pe = 150; oe <= Pe * It; oe++) {
+              let Ue = oe / Pe,
+                ge = Ue * (Ht.length - 1),
+                re = Math.min(Ht.length - 2, Math.floor(ge)),
+                Ae = ge - re,
+                [Xe, rn, li, ci2] = [Ht[Math.max(0, re - 1)], Ht[re], Ht[re + 1], Ht[Math.min(Ht.length - 1, re + 2)]],
+                sn2 = 0.5 * (2 * rn + (li - Xe) * Ae + (2 * Xe - 5 * rn + 4 * li - ci2) * Ae * Ae + (3 * rn - Xe - 3 * li + ci2) * Ae ** 3),
+                an2 = (q * 0.034 + se * 1.5) * (1.15 - 0.75 * Ue ** 2.2) * Math.min(1, 0.55 + Ue * 9);
+              (te.beginPath(), te.arc(wt + mt + Jt * Ue, Ft + xe * (1 - (sn2 - 1) / 4), an2, 0, 7), te.fill());
+            }
+            ((te.font = `500 ${q * 0.27}px "Noto Serif SC", "Songti SC", "Noto Serif CJK SC", SimSun, serif`),
+              (te.letterSpacing = "0px"),
+              (te.fillStyle = L.ink),
+              te.fillText(ft, wt, Ft + xe + q * 0.4),
+              x(te, L, "title", q * 0.17),
+              w(te, Ct, wt + q * 0.36, Ft + xe + q * 0.14, q * 0.17, q * 0.17, L.ink),
+              x(te, L, X, 15.5 * ht),
+              w(te, Lt, wt + q * 0.36, Ft + xe + q * 0.14 + q * 0.19, 20 * ht, 15.5 * ht, L.soft));
+          },
+          "still",
+          wt,
+          wt + q,
+          {
+            key: (te) => te.k.toFixed(2) + te.warm("tone-" + dt).toFixed(1),
+            hits: (te) => te.hit(wt, vt, q, st, "tone-" + dt, () => {}),
+          },
+        );
+      }),
+        (ee = vt + st + (B ? 60 : 90)));
+    }
+    if (N.pick) {
+      let z = ct[A],
+        q = N.pick.tiles,
+        st = B ? 108 : 112,
+        vt = B ? 40 : 36,
+        ut = q.length * (st + vt) - vt,
+        ft = yn ? et + 48 + st : et,
+        Ct = Ts ? tt - D / 2 : B ? Be + 20 : Be + pt,
+        Lt = ee + 20;
+      if (Ts) Lt = tn(N.pick.text, tt, Ne(N.pick.title, tt, Lt, nt - 40, !0) + 14, 640, { size: ve, mid: !0 }) + 50;
+      else {
+        let wt = Fe(N.pick.title, Ie, he, "title") + 14 + Fe(N.pick.text, Qe - 40, ve, X);
+        tn(N.pick.text, Re, Ne(N.pick.title, Re, Lt + (ft - wt) / 2, Ie) + 14, Qe - 40, { size: ve });
+      }
+      ze(
+        Lt,
+        et,
+        (wt) =>
+          On(
+            wt,
+            "pick",
+            Ct,
+            Lt,
+            D,
+            et,
+            yn,
+            z,
+            q.map((te) => te[1]),
+          ),
+        "thing",
+        Ct,
+        Ct + D,
+        { lean: Ts ? 0 : -0.5 },
+      );
+      let Ht = (wt) =>
+          yn ? [Ct + (D - ut) / 2 + wt * (st + vt), Lt + et + 48] : [B ? nt - 53 - st : 1165, Lt + (et - ut) / 2 + wt * (st + vt)],
+        dt = (wt) => {
+          let te = lt(z);
+          return (z.n === wt ? te : 0) + (z.from === wt && z.from !== z.n ? 1 - te : 0);
+        };
+      (q.forEach(([wt, te], Gt) => {
+        let [It, se] = Ht(Gt),
+          mt = "tile-" + Gt,
+          Jt = Math.min(L.round, st * 0.22),
+          Ft = 36,
+          xe = B ? 17 : 15;
+        ze(
+          se,
+          st,
+          (oe) => {
+            let Pe = dt(Gt),
+              Ue = Math.max(Pe, oe.warm(mt) * 0.6);
+            (lt(z) < 1 && oe.again(0),
+              oe.art(
+                "tile" + Gt,
+                It - Ft,
+                se - Ft,
+                st + 2 * Ft,
+                st + 2 * Ft,
+                (ge) => {
+                  (T(ge, L, "tile", L.tile[0], Ft, Ft, st, st, Jt),
+                    ge.save(),
+                    ie(ge, Ft, Ft, st, st, Jt),
+                    ge.clip(),
+                    x(ge, L, "strong", xe),
+                    w(ge, wt, Ft + 13, Ft + 12, 17, xe, L.tile[1]));
+                  let re = m(te);
+                  if (!To(re)) {
+                    ge.restore();
+                    return;
+                  }
+                  let Ae = st * (yn ? 1.02 : 0.62),
+                    Xe = yn ? Ae / 1.5 : st,
+                    rn = yn ? 2 : 8;
+                  (ge.translate(Ft + st * (yn ? 0.17 : 0.3), Ft + st * 0.42),
+                    ge.rotate(-0.1),
+                    (ge.shadowColor = "rgba(0,0,0,.45)"),
+                    (ge.shadowBlur = 14 * ot),
+                    (ge.shadowOffsetY = 4 * ot),
+                    S(ge, "#1a1416", 0, 0, Ae, Xe, rn),
+                    (ge.shadowColor = "transparent"),
+                    ie(ge, 0, 0, Ae, Xe, rn),
+                    ge.clip(),
+                    (ge.imageSmoothingQuality = "high"),
+                    yn
+                      ? ge.drawImage(re, 0, 0, Ae, Xe)
+                      : ge.drawImage(
+                          re,
+                          re.naturalWidth * 0.12,
+                          re.naturalWidth * 0.62,
+                          re.naturalWidth * 0.76,
+                          re.naturalWidth * 1.225,
+                          0,
+                          0,
+                          Ae,
+                          Ae * 1.612,
+                        ),
+                    ge.restore());
+                },
+                { size: 0.95 + Ue * 0.13, alpha: 0.82 + Ue * 0.18, swing: oe.look.x * 0.2, tip: -oe.look.y * 0.12 },
+              ),
+              oe.hit(It, se, st, st, mt, () => it(A, Gt)));
+          },
+          "words",
+          It,
+          It + st,
+        );
+      }),
+        (ee = Lt + ft + 110));
+    }
+    {
+      let z = B ? 132 : 120,
+        q = 14;
+      ee = tn("Made with", tt, ee, nt, { size: ve, mid: !0 }) + 24;
+      let st = N.tools.length,
+        vt = st > 4 ? 3 : st;
+      (N.tools.forEach((ut, ft) => {
+        let Ct = Math.floor(ft / vt),
+          Lt = Math.min(vt, st - Ct * vt),
+          Ht = tt - (Lt * (z + q) - q) / 2 + (ft % vt) * (z + q),
+          dt = ee + Ct * (z + q);
+        He(
+          dt,
+          z,
+          (wt) => {
+            let te = Math.min(L.round, z * 0.22);
+            (T(wt, L, "tile", L.tile[0], Ht, dt, z, z, te), wt.save());
+            let Gt = A1[ut][1],
+              It = (z * 0.46) / 24;
+            (wt.translate(Ht + z * 0.27, dt + z * 0.37),
+              wt.scale(It, It),
+              (wt.shadowColor = "rgba(0,0,0,.3)"),
+              (wt.shadowBlur = 8 * ot),
+              (wt.shadowOffsetY = 3 * ot),
+              (wt.fillStyle = L.tile[1]),
+              wt.fill(new Path2D(Gt)),
+              wt.restore());
+            let se = B ? 18 : 15;
+            do x(wt, L, "strong", se);
+            while (wt.measureText(ut).width > z - 20 && --se > 9);
+            w(wt, ut, Ht + z / 2, dt + 12, 17, se, L.tile[1], "center");
+          },
+          "words",
+          Ht,
+          Ht + z,
+          { pad: 36, face: 0.22 },
+        );
+      }),
+        (ee += Math.ceil(st / vt) * (z + q) + 100));
+    }
+    if (
+      ((N.stories || []).forEach(([z, q, st], vt) => {
+        let ut = e0[st.figure],
+          ft = B ? 390 : 450,
+          Ct = vt % 2 === 0,
+          Lt = Ct ? Be : Re,
+          Ht = yn && !ut,
+          dt = Ht ? D : xr,
+          wt = Ht ? et : ql(xr),
+          te = Ht && Ts ? tt - dt / 2 : Ct ? Re + (B ? 60 : Ht ? -70 : 156) : Be + (Ht ? 20 : 74),
+          Gt = ee + 20;
+        if (Ht && Ts) Gt = tn(q, tt, Ne(z, tt, Gt, nt - 40, !0) + 14, 660, { size: ve, mid: !0 }) + 50;
+        else {
+          let It = Fe(z, Ie, he, "title") + 14 + Fe(q, Qe, ve, X);
+          tn(q, Lt, Ne(z, Lt, Gt + (wt - It) / 2, Ie) + 14, Qe, { size: ve });
+        }
+        (ut
+          ? ze(
+              Gt + (wt - ft) / 2,
+              ft,
+              (It) => ut.draw(It, te + xr / 2 - ft / 2 + (Ct ? -1 : 1) * (B ? 12 : 48), Gt + (wt - ft) / 2, ft, ft, yt(L)),
+              "thing",
+              te + xr / 2 - ft / 2,
+              te + xr / 2 + ft / 2,
+            )
+          : ze(Gt, wt, (It) => On(It, "story" + vt, te, Gt, dt, wt, Ht, null, [st]), "thing", te, te + dt, {
+              lean: Ht && Ts ? 0 : Ct ? 0.5 : -0.5,
+            }),
+          (ee = Gt + wt + (ut ? 20 : Ht ? 110 : 80)));
+      }),
+      N.stories && (ee += 40),
+      N.scores)
+    ) {
+      ((ee = Ne(N.scores.title, tt, ee, nt - 40, !0, he * 0.8) + 14),
+        (ee = tn(N.scores.text, tt, ee, B ? 700 : 620, { size: ve, mid: !0 }) + 50));
+      let z = B ? 84 : 88,
+        q = B ? 280 : 300,
+        st = ee;
+      (N.scores.list.forEach(([vt, ut, ft], Ct) => {
+        let Lt = tt + (Ct - (N.scores.list.length - 1) / 2) * q;
+        x(_t, L, X, 14.5 * ht);
+        let Ht = b(_t, ft, q - 44);
+        He(
+          st,
+          z * 2 + 100,
+          (dt, wt) => {
+            let te = Zn(wt.k * 1.02),
+              Gt = (se, mt, Jt) => {
+                ((dt.strokeStyle = se), (dt.lineWidth = mt), dt.beginPath(), dt.arc(Lt, st + z, z - 10, -Math.PI / 2, Jt), dt.stroke());
+              },
+              It = -Math.PI / 2 + Math.PI * 2 * vt * te + 0.001;
+            ((dt.lineCap = "round"),
+              Gt("rgba(0,0,0,.32)", 19, 7),
+              Gt("rgba(255,255,255,.07)", 15, 7),
+              dt.save(),
+              (dt.shadowColor = "rgba(0,0,0,.45)"),
+              (dt.shadowBlur = 10 * ot),
+              (dt.shadowOffsetY = 3 * ot),
+              Gt(L.ring, 15, It),
+              dt.restore(),
+              dt.save(),
+              dt.translate(0, -3),
+              Gt("rgba(255,255,255,.35)", 3, It),
+              dt.restore(),
+              x(dt, L, "title", 46),
+              w(dt, (vt * te).toFixed(2), Lt, st + z - 25, 50, 46, L.ink, "center"),
+              x(dt, L, "strong", 17 * ht),
+              w(dt, ut, Lt, st + 2 * z + 18, 24, 17 * ht, L.ink, "center"),
+              x(dt, L, X, 14.5 * ht),
+              Ht.forEach((se, mt) => w(dt, se, Lt, st + 2 * z + 48 + mt * 20 * ht, 20 * ht, 14.5 * ht, L.soft, "center")));
+          },
+          "words",
+          Lt - q / 2 + 14,
+          Lt + q / 2 - 14,
+          { key: (dt) => dt.k.toFixed(2) },
+        );
+      }),
+        (ee = tn(N.scores.note, tt, st + 2 * z + (B ? 124 : 112), B ? 720 : 640, { size: 14.5 * ht, lh: 1.5, mid: !0 }) + 110));
+    }
+    if (N.prints) {
+      ((ee = Ne(N.prints.title, tt, ee + 20, nt - 40, !0) + 16),
+        (ee = tn(N.prints.text, tt, ee, B ? 640 : 592, { size: ve, mid: !0 }) + 46));
+      let z = B ? 440 : 470,
+        q = (z - 24) / 1.5,
+        st = q + 12 + 47,
+        vt = tt - (2 * z - 36) / 2,
+        ut = ee,
+        ft = 60;
+      (N.prints.list.forEach(([Ct, Lt], Ht) => {
+        let dt = vt + Ht * (z - 36),
+          wt = ut + Ht * 40;
+        (m(Ct),
+          ze(
+            wt,
+            st,
+            (te) =>
+              te.art(
+                "print" + Ht,
+                dt - ft,
+                wt - ft,
+                z + 2 * ft,
+                st + 2 * ft,
+                (Gt) => {
+                  (Gt.translate(ft, ft), T(Gt, L, "frame", L.frame[0], 0, 0, z, st, Math.min(L.round, 16)));
+                  let It = m(Ct);
+                  ((Gt.fillStyle = "#d9d9d9"),
+                    Gt.fillRect(12, 12, z - 24, q),
+                    (Gt.imageSmoothingQuality = "high"),
+                    To(It) && Gt.drawImage(It, 12, 12, z - 24, q),
+                    x(Gt, L, X, 14 * ht),
+                    w(Gt, Lt, z / 2, q + 24, 21, 14 * ht, L.frame[1], "center"));
+                },
+                {
+                  rot: (L.tilt ? (Ht ? 0.06 : -0.05) : 0) * te.k,
+                  swing: te.look.x * 0.16 + (1 - te.k) * (Ht ? 0.5 : -0.5),
+                  tip: -te.look.y * 0.1 + te.where * 0.2,
+                },
+              ),
+            "thing",
+            dt,
+            dt + z,
+          ));
+      }),
+        (ee += st + 40 + (N.says ? 70 : 90)));
+    }
+    if (N.says) {
+      N.prints || (ee += 30);
+      let z = B ? 390 : 479,
+        q = 40 * (0.45 + L.size * 0.55),
+        st = B ? 22 : 17,
+        vt = ee;
+      (N.says.forEach(([ut, ft], Ct) => {
+        let Lt = N.says.length < 2 ? tt : tt + (Ct ? 1 : -1) * (B ? 218 : 272);
+        vt = Math.max(
+          vt,
+          tn(ft, Lt, tn(ut, Lt, ee, z, { size: q, kind: "title", lh: 1.04, color: L.ink, mid: !0 }) + 12, z - 60, {
+            size: st,
+            lh: 1.45,
+            mid: !0,
+          }),
+        );
+      }),
+        (ee = vt + 130));
+    }
+    {
+      ee = Ne("My other projects", tt, ee, nt, !0) + 44;
+      let z = B ? 1.35 : 1,
+        q = 330 * z,
+        st = 306 * z,
+        vt = q + 24,
+        ut = 26 * z,
+        ft = 56 * z,
+        Ct = t.map((Gt, It) => It).filter((Gt) => Gt !== A),
+        Lt = ee,
+        Ht = 0,
+        dt = 0,
+        wt = 1,
+        te = (Gt) =>
+          xt(at, `card${Gt}${B}`, q + 2 * ft, st + 2 * ft, ot, (It) => {
+            let se = t[Gt],
+              mt = _s[se.theme],
+              Jt = mt.picture,
+              Ft = 33 * z * (0.45 + mt.size * 0.55);
+            for (x(It, mt, "title", Ft); It.measureText(se.name).width > q - 2 * ut && --Ft > 10;) x(It, mt, "title", Ft);
+            It.translate(ft, ft);
+            let xe = Math.min(mt.round, 28) * z;
+            (T(It, mt, "card", mt.card[0], 0, 0, q, st, xe), It.save(), ie(It, 0, 0, q, st, xe), It.clip());
+            let oe = It.createRadialGradient(q * 0.5, st * 0.8, 0, q * 0.5, st * 0.8, q * 0.7);
+            (oe.addColorStop(0, "rgba(255,255,255,.17)"),
+              oe.addColorStop(1, "rgba(255,255,255,0)"),
+              (It.fillStyle = oe),
+              It.fillRect(0, 0, q, st),
+              x(It, mt, "title", Ft),
+              w(It, se.name, ut, 24 * z, Ft * 1.1, Ft, mt.card[1]),
+              x(It, mt, X, 16 * z));
+            let Pe = M(It, se.intro, q - 2 * ut),
+              Ue = 24 * z + Ft * 1.1 + 10 * z;
+            Pe.forEach((Ae, Xe) => w(It, Ae, ut, Ue + Xe * 23 * z, 23 * z, 16 * z, mt.card[2]));
+            let ge = st - Ue - Pe.length * 23 * z - ut * 0.7 - 12 * z,
+              re = Math.min(ge / Jt.h, (q - 2 * ut) / Jt.w);
+            (F(It, mt, (q - Jt.w * re) / 2, st - ut * 0.7 - Jt.h * re, Jt.w * re, Jt.h * re),
+              It.restore(),
+              g(It, q - ut - 13 * z, st - ut - 13 * z, 13 * z, mt.card[1]));
+          });
+      (ze(
+        Lt,
+        st,
+        (Gt) => {
+          let It = W(),
+            se = Gt.hover?.startsWith("next-"),
+            mt = Math.min(60, It - dt);
+          ((wt += ((se ? 0 : 1) - wt) * (1 - Math.exp(-mt / 180))), 0, (dt = It));
+          let Jt = vt * Ct.length,
+            Ft = (Ht + Gt.top * 0.3) % Jt;
+          for (let xe = 0; xe < Ct.length * 2; xe++) {
+            let oe = 104 + xe * vt - Ft - vt;
+            if (!Gt.dry && (oe > nt + ft || oe + q < -ft)) continue;
+            if (Gt.dry && xe >= Ct.length) break;
+            let Pe = Ct[xe % Ct.length],
+              Ue = Gt.warm("next-" + Pe);
+            Gt.put(te(Pe), oe - ft, Lt - ft - Ue * 10, q + 2 * ft, st + 2 * ft, {
+              size: 1 + Ue * 0.03,
+              swing: ((oe + q / 2) / nt - 0.5) * 0.35 + Ue * Gt.look.x * 0.12,
+              tip: -Ue * Gt.look.y * 0.16,
+            });
+            let ge = Math.max(0, oe),
+              re = Math.min(nt, oe + q);
+            re - ge > 60 && Gt.hit(ge, Lt, re - ge, st, "next-" + Pe, () => s(Pe));
+          }
+        },
+        "thing",
+      ),
+        (ee += st + 120));
+    }
+    {
+      let z = 18 * ht;
+      ((ee = Ne(N.fine[0], tt, ee, nt - 40, !0, he * 0.62) + 14),
+        (ee = tn(N.fine[1], tt, ee, B ? 720 : 560, { size: z, lh: 1.5, mid: !0 })),
+        (ee = Fn(N.url ? N.link : "Ask me about it", tt, ee + 30, "end-" + A, Ce, { mid: !0 }) + 110));
     }
     {
       let z = ee,
         q = 15.5 * ht,
         st = 13.5 * ht,
-        vt = We,
+        vt = B ? 53 : 254,
         ut = [
           ["About", "folder"],
           ["Tools", "tools"],
@@ -26341,7 +26897,7 @@ function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, s
       x(_t, L, "strong", q);
       let ft = ut.map(([dt]) => _t.measureText(dt).width),
         Ct = ft.reduce((dt, wt) => dt + wt, 48),
-        Lt = B ? nt - We - Ct : tt + 40 - Ct / 2,
+        Lt = B ? nt - 53 - Ct : tt + 40 - Ct / 2,
         Ht = ft.map((dt) => {
           let wt = Lt;
           return ((Lt += dt + 24), wt);
@@ -26585,7 +27141,7 @@ function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, s
       (rt.hover = nt),
       Object.assign(Dt, { dry: !1, fade: 1 - ot, mist: ot * 12, zoom: 1 + ot * 0.05 }),
       rt.age < 2.6 && kt(0),
-      rt.at(rt.flat(ht.ground), 0, 0, Dt.W, Dt.v));
+      ht.back(rt));
     let Be = Z < 4,
       Qe = Z > he - 4;
     return (
@@ -26598,7 +27154,7 @@ function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, s
           ot || (Ce.v = Ce.a = Ce.b = 0);
           return;
         }
-        if (xs || Ie.kind === "still") Ce.v = 1;
+        if (xs || (Ie.kind === "still" && !Ie.key)) Ce.v = 1;
         else if (!ot) {
           let Fn = Ce.b ? ze < ve * 0.99 && hi > ve * 0.03 : ze < ve * 0.95 && hi > ve * 0.06,
             On = Fn || (Be && ze < ve) || (Qe && hi > 0) ? 1 : 0;
@@ -26625,6 +27181,7 @@ function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, s
     );
   }
   function Xt(A, B, Z, N, L = 5) {
+    if (t[A].site) return !1;
     let X = Bt(A, B, N);
     if (X.done === u) return !1;
     let nt = Z / X.F,
@@ -26641,7 +27198,7 @@ function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, s
     return ((Dt.dry = !1), X.todo.size || (X.done = u), X.todo.size > 0);
   }
   function Mt(A, B) {
-    for (let Z of []) {
+    for (let Z of [$[A], ct[A]]) {
       let N = { ...Z },
         L = Z === $[A] ? t[A].tour.screens : t[A].pick?.tiles;
       if (L) {
@@ -26658,7 +27215,8 @@ function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, s
     fetchAll: (A) => {
       let B = _s[t[A].theme];
       for (let Z of [B.picture.file, ...(B.needs || [])]) Z && p(Z);
-      for (let Z of JSON.stringify(t[A].page || []).match(/"[a-z]+-[a-z]?\d"/g) || []) m(JSON.parse(Z));
+      if (t[A].site) return;
+      for (let [, Z] of [...t[A].tour.screens, ...(t[A].pick?.tiles || [])]) typeof Z == "string" && m(Z);
       d = !1;
     },
     dark: (A) => /^#[0-6]/.test(_s[t[A].theme].ground),
@@ -26667,7 +27225,7 @@ function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, s
       return De;
     },
     calm: xs,
-    slide: () => !1,
+    slide: (A, B) => K(A, $[A].n + B),
     forget: Nt,
     ground: (A) => _s[t[A].theme].ground,
     set span(A) {
@@ -27124,6 +27682,7 @@ function B1({ layers: n, work: t, badge: e, open: i, go: s, onTab: r = () => {},
     let addr = tt.url ? tt.url.replace("https://", "").replace(/^www\./, "").replace(/\/$/, "").split("/")[0] : tt.name;
     ((o.font = `500 21px ${Hr}`), (o.fillStyle = "#f3f3f4"));
     let addrW = o.measureText(addr).width;
+    c.add(pillX, bar - 20, pillW, 40, "open", () => np(tt.url));
     (o.fillText(addr, N / 2 - addrW / 2 + 12, bar + 7),
       ti(o, "lock", N / 2 - addrW / 2 - 8, bar - 2, 0.8, "#b9b9bd"),
       ti(o, "refresh", pillX + pillW - 26, bar, 0.9, "#c9c9cc"),
@@ -27289,6 +27848,11 @@ function B1({ layers: n, work: t, badge: e, open: i, go: s, onTab: r = () => {},
     flick: Me,
     set sharp(N) {
       ((v.sharp = N), (x = !0));
+    },
+    // where the page sits on the screen, for the live site laid over it
+    get site() {
+      let N = t[f].site;
+      return N?.live && h === "desktop" && g() - Ve > De ? { url: t[f].url, name: t[f].name, box: Dt, tall: m > 1 } : null;
     },
     get scrolled() {
       return ne[f];
@@ -31846,7 +32410,7 @@ var K0 = k1({
     badge: Wr,
     go: (n) => en({ folder: bc, tools: Sc, phone: Fa }[n]),
     open: (n) => np(n),
-    onTab: (n) => Gs(`${n.name}. ${n.title.replace(/\n/g, " ")} ${n.intro}`),
+    onTab: (n) => Gs(`${n.name}. ${n.title ? n.title.replace(/\n/g, " ") + " " : ""}${n.intro}`),
     say: (n) => Gs(n),
   }),
   Ms = new Pt(new an(Os, ts), new si({ color: "#030304", toneMapped: !1 }));
@@ -32645,8 +33209,7 @@ function B0() {
   return {
     pos: i
       .clone()
-      .addScaledVector(t, s * 0.97)
-      .add(new V(0, s * 0.16, 0)),
+      .addScaledVector(t, s), // square on, so a live site can lie flat on the screen
     target: i,
   };
 }
@@ -33415,6 +33978,44 @@ sn.addEventListener("webglcontextrestored", () => {
 var rf = performance.now(),
   H2 = 0,
   HS = () => K0.render(xn, Ms.matrixWorld);
+// The live website in the open tab: an iframe laid exactly over the laptop screen.
+var siteBox = document.createElement("div"),
+  siteUrl = "",
+  siteAt = "";
+siteBox.id = "site";
+sn.after(siteBox);
+function placeSite() {
+  let n = LIVE && Qt === "laptop" && !Un ? gn.site : null;
+  if (!n) {
+    siteUrl && ((siteUrl = siteAt = ""), siteBox.classList.remove("on"), siteBox.replaceChildren());
+    return;
+  }
+  let [t, e, i, s] = n.box,
+    r = n.tall ? 390 : 1280,
+    a = Math.round((r * s) / i);
+  if (n.url !== siteUrl) {
+    siteUrl = n.url;
+    siteBox.classList.remove("on");
+    let o = document.createElement("iframe");
+    ((o.src = n.url), (o.title = n.name), (o.allow = "autoplay; fullscreen"));
+    o.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox");
+    o.onload = () => setTimeout(() => o.isConnected && siteBox.classList.add("on"), 400);
+    siteBox.replaceChildren(o);
+  }
+  // The camera looks straight at the screen, so three corners are enough. (A perspective transform would also stop
+  // Chrome from telling the site what is in view, and its sections would never appear.)
+  let [o, l, c] = [
+      [t, e],
+      [t + i, e],
+      [t, e + s],
+    ].map(([d, f]) => {
+      let _ = new V((d / 1920 - 0.5) * Os, (0.5 - f / 1200) * ts, 0.02).applyMatrix4(Ms.matrixWorld).project(xn);
+      return [((_.x + 1) / 2) * innerWidth, ((1 - _.y) / 2) * innerHeight];
+    }),
+    h = [(l[0] - o[0]) / r, (l[1] - o[1]) / r, (c[0] - o[0]) / a, (c[1] - o[1]) / a, o[0], o[1]].map((d) => +d.toFixed(5)),
+    g = `${r} ${a} ${h}`;
+  g !== siteAt && ((siteAt = g), Object.assign(siteBox.style, { width: r + "px", height: a + "px", transform: `matrix(${h})` }));
+}
 function wg(n) {
   let t = Se.clamp((n - rf) / 1e3, 0, 0.12);
   if (((rf = n), ES(n), Wo && (Qt !== "home" || n - B2 > 33))) {
@@ -33455,6 +34056,7 @@ function wg(n) {
         Nn.target.copy(In.target))
       : (xn.position.copy(Nn.pos), xn.lookAt(Nn.target)));
   let r = i > 0 && Ms.visible;
+  placeSite();
   (mc.frame(n, { on: r, moved: e || i !== H2, draw: HS }), (H2 = i), requestAnimationFrame(wg));
 }
 oc.onLoad = async () => {
