@@ -26775,10 +26775,10 @@ var sr = (n) => `url(${Mi(`fonts/${n}.woff2`)})`,
       ),
     );
 var oi = 1920,
-  kr = 1080,
+  kr = 1200,
   Ot = 1.25,
-  Tu = Math.round(48 * Ot),
-  Hr = U1,
+  Tu = 100, // the dock strip
+  Hr = N1,
   fb = new Set(["x", "close", "plus", "min", "restore"]);
 function ti(n, t, e, i, s = 1, r = "#fff") {
   if (Xd["fl_" + t]) {
@@ -26899,63 +26899,80 @@ function ti(n, t, e, i, s = 1, r = "#fff") {
 }
 var jl = new Image();
 jl.src = Mi("icons/settings.svg");
-function O1(n, t, e, i) {
-  if ((n.save(), n.translate(e, i), n.scale(Ot, Ot), t === "start"))
-    gs(n, "fa_windows", 0, 0, 22, {
-      stops: [
-        [0, "#5fd0ff"],
-        [1, "#1b6fe0"],
-      ],
-    });
-  else if (t === "explorer")
-    ((n.fillStyle = "#e8a33a"),
-      ie(n, -11, -8, 22, 17, 2),
-      n.fill(),
-      (n.fillStyle = "#f6c44f"),
-      ie(n, -11, -4, 22, 14, 2),
-      n.fill(),
-      (n.fillStyle = "#3a8ee6"),
-      n.fillRect(-11, 4, 22, 3));
-  else if (t === "edge")
-    gs(n, "fa_edge", 0, 0, 23, {
-      stops: [
-        [0, "#54e07a"],
-        [0.45, "#1fa6e6"],
-        [1, "#0c59a4"],
-      ],
-    });
-  else if (t === "store") {
-    ((n.fillStyle = "#2a2a2a"),
-      ie(n, -10, -7, 20, 17, 3),
-      n.fill(),
-      (n.strokeStyle = "#ddd"),
-      (n.lineWidth = 1.6),
-      n.beginPath(),
-      n.arc(0, -7, 4.5, Math.PI, 0),
-      n.stroke());
-    for (let [s, r, a] of [
-      ["#f25022", -5.5, -2.5],
-      ["#7fba00", 0.5, -2.5],
-      ["#00a4ef", -5.5, 3.5],
-      ["#ffb900", 0.5, 3.5],
-    ])
-      ((n.fillStyle = s), n.fillRect(r, a, 5, 5));
-  } else
-    t === "settings"
-      ? jl.complete && jl.naturalWidth && n.drawImage(jl, -12, -12, 24, 24)
-      : t === "terminal" &&
-        ((n.fillStyle = "#2c2c2c"),
-        ie(n, -11, -9, 22, 18, 3),
-        n.fill(),
-        (n.strokeStyle = "#fff"),
-        (n.lineWidth = 1.6),
-        n.beginPath(),
-        n.moveTo(-6, -3),
-        n.lineTo(-2, 0),
-        n.lineTo(-6, 3),
-        n.moveTo(0, 4),
-        n.lineTo(5, 4),
-        n.stroke());
+var macMenu = 44,
+  macTop = 154,
+  macDock = ["finder", "safari", "messages", "mail", "terminal", "settings", "trash"],
+  macApple = new Path2D(
+    "M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701",
+  );
+function macGlyph(n, t, e, i, s) {
+  (n.save(), n.translate(e, i), (n.strokeStyle = s), (n.lineWidth = 2.2), (n.lineCap = n.lineJoin = "round"), n.beginPath());
+  if (t === "sidebar") (n.roundRect(-13, -10, 26, 20, 5), n.moveTo(-4, -10), n.lineTo(-4, 10));
+  else if (t === "back") (n.moveTo(4, -9), n.lineTo(-5, 0), n.lineTo(4, 9));
+  else if (t === "fwd") (n.moveTo(-4, -9), n.lineTo(5, 0), n.lineTo(-4, 9));
+  else if (t === "share")
+    (n.moveTo(-4, -4), n.lineTo(-9, -4), n.lineTo(-9, 11), n.lineTo(9, 11), n.lineTo(9, -4), n.lineTo(4, -4), n.moveTo(0, 4), n.lineTo(0, -13), n.moveTo(-5, -8), n.lineTo(0, -13), n.lineTo(5, -8));
+  else if (t === "control")
+    (n.roundRect(-12, -10, 24, 8.5, 4.2), n.roundRect(-12, 1.5, 24, 8.5, 4.2), n.moveTo(-6, -5.7), n.arc(-7.6, -5.7, 1.6, 0, 7), n.moveTo(9.2, 5.8), n.arc(7.6, 5.8, 1.6, 0, 7));
+  (n.stroke(), n.restore());
+}
+function macMenuBar(n, t) {
+  let e = macMenu / 2;
+  ((n.fillStyle = "#17233f"), n.fillRect(0, 0, oi, macMenu));
+  (n.save(), n.translate(26, e - 13), n.scale(1.02, 1.02), (n.fillStyle = "#fff"), n.fill(macApple), n.restore(), (n.fillStyle = "#fff"));
+  let i = 74;
+  for (let [s, r] of [["Safari", 700], ["File", 500], ["Edit", 500], ["View", 500], ["History", 500], ["Bookmarks", 500], ["Window", 500], ["Help", 500]])
+    ((n.font = `${r} 21px ${Hr}`), n.fillText(s, i, e + 7), (i += n.measureText(s).width + 28));
+  // notch
+  ((n.fillStyle = "#050506"), n.beginPath(), n.roundRect(oi / 2 - 125, -20, 250, macMenu + 16, 16), n.fill());
+  let a = new Date(),
+    o = a.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }).replace(",", "") + "  " + a.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  ((n.font = `500 21px ${Hr}`), (n.fillStyle = "#fff"));
+  let l = oi - 26 - n.measureText(o).width;
+  (n.fillText(o, l, e + 7), macGlyph(n, "control", l - 36, e, "#fff"), ti(n, "search", l - 86, e, 1.15, "#fff"), ti(n, "wifi", l - 134, e - 2, 1.15, "#fff"), ti(n, "battery", l - 186, e, 1.3, "#fff"));
+}
+function macIcon(n, t, e, i, s) {
+  (n.save(), n.translate(e, i), n.scale(s / 100, s / 100), (n.lineCap = n.lineJoin = "round"));
+  let r = (a, o) => {
+    let l = n.createLinearGradient(0, -50, 0, 50);
+    (l.addColorStop(0, a), l.addColorStop(1, o), n.save(), (n.shadowColor = "rgba(0,0,0,.35)"), (n.shadowBlur = 8), (n.shadowOffsetY = 3), (n.fillStyle = l), ie(n, -48, -48, 96, 96, 23), n.fill(), n.restore());
+  };
+  if (t === "finder") {
+    (r("#f4f8fc", "#cfe0f0"), n.save(), ie(n, -48, -48, 96, 96, 23), n.clip());
+    let a = n.createLinearGradient(0, -50, 0, 50);
+    (a.addColorStop(0, "#38b6ff"), a.addColorStop(1, "#1569e6"), (n.fillStyle = a), n.beginPath(), n.moveTo(-50, -50), n.lineTo(8, -50), n.quadraticCurveTo(-10, -10, -8, 10), n.lineTo(6, 10), n.quadraticCurveTo(6, 34, 14, 50), n.lineTo(-50, 50), n.closePath(), n.fill());
+    ((n.strokeStyle = "#0b2347"), (n.lineWidth = 5), n.beginPath(), n.moveTo(-23, -18), n.lineTo(-23, -8), n.moveTo(24, -18), n.lineTo(24, -8), n.moveTo(-29, 19), n.quadraticCurveTo(0, 38, 30, 19), n.stroke(), n.restore());
+  } else if (t === "safari") {
+    r("#ffffff", "#e3e6ea");
+    let a = n.createLinearGradient(0, -40, 0, 40);
+    (a.addColorStop(0, "#29c4fb"), a.addColorStop(1, "#1a62ea"), (n.fillStyle = a), n.beginPath(), n.arc(0, 0, 40, 0, 7), n.fill(), (n.strokeStyle = "rgba(255,255,255,.85)"), (n.lineWidth = 2));
+    for (let o = 0; o < 36; o++) {
+      let l = (o * Math.PI) / 18,
+        c = o % 3 ? 34 : 31;
+      (n.beginPath(), n.moveTo(Math.cos(l) * c, Math.sin(l) * c), n.lineTo(Math.cos(l) * 37, Math.sin(l) * 37), n.stroke());
+    }
+    (n.rotate(Math.PI / 4), (n.fillStyle = "#ff3b30"), n.beginPath(), n.moveTo(0, -33), n.lineTo(7, 0), n.lineTo(-7, 0), n.fill(), (n.fillStyle = "#fff"), n.beginPath(), n.moveTo(0, 33), n.lineTo(7, 0), n.lineTo(-7, 0), n.fill());
+  } else if (t === "messages")
+    (r("#6df07a", "#12b92e"), (n.fillStyle = "#fff"), n.beginPath(), n.ellipse(0, -4, 33, 27, 0, 0, 7), n.fill(), n.beginPath(), n.moveTo(-22, 12), n.quadraticCurveTo(-20, 26, -31, 32), n.quadraticCurveTo(-12, 32, -4, 20), n.fill());
+  else if (t === "mail")
+    (r("#4fc3ff", "#1468f0"), (n.fillStyle = "#fff"), ie(n, -34, -23, 68, 46, 7), n.fill(), (n.strokeStyle = "#5aa4f0"), (n.lineWidth = 4), n.beginPath(), n.moveTo(-31, -19), n.lineTo(0, 7), n.lineTo(31, -19), n.moveTo(-31, 19), n.lineTo(-10, 0), n.moveTo(31, 19), n.lineTo(10, 0), n.stroke());
+  else if (t === "terminal")
+    (r("#d9dadd", "#8e9095"), (n.fillStyle = "#17181b"), ie(n, -42, -42, 84, 84, 18), n.fill(), (n.strokeStyle = "#fff"), (n.lineWidth = 6), n.beginPath(), n.moveTo(-28, -22), n.lineTo(-14, -10), n.lineTo(-28, 2), n.moveTo(-4, 4), n.lineTo(18, 4), n.stroke());
+  else if (t === "settings") {
+    (r("#e8e9ec", "#a3a6ac"), (n.fillStyle = "#55585f"), n.beginPath());
+    for (let a = 0; a < 48; a++) {
+      let o = (a * Math.PI) / 24,
+        l = a % 4 < 2 ? 37 : 31;
+      n.lineTo(Math.cos(o) * l, Math.sin(o) * l);
+    }
+    (n.closePath(), n.moveTo(24, 0), n.arc(0, 0, 24, 0, 7, !0), n.fill("evenodd"), (n.strokeStyle = "#55585f"), (n.lineWidth = 6), n.beginPath());
+    for (let a of [-Math.PI / 2, Math.PI / 6, (5 * Math.PI) / 6]) (n.moveTo(0, 0), n.lineTo(Math.cos(a) * 26, Math.sin(a) * 26));
+    (n.stroke(), (n.fillStyle = "#55585f"), n.beginPath(), n.arc(0, 0, 9, 0, 7), n.fill());
+  } else if (t === "trash") {
+    ((n.fillStyle = "rgba(240,244,250,.78)"), n.beginPath(), n.moveTo(-33, -36), n.lineTo(33, -36), n.lineTo(25, 44), n.lineTo(-25, 44), n.closePath(), n.fill(), (n.strokeStyle = "rgba(110,122,140,.65)"), (n.lineWidth = 3), n.beginPath());
+    for (let a of [-18, -6, 6, 18]) (n.moveTo(a * 1.15, -26), n.lineTo(a * 0.9, 36));
+    (n.stroke(), (n.fillStyle = "#f7f9fc"), ie(n, -37, -44, 74, 11, 5), n.fill());
+  }
   n.restore();
 }
 function B1({ layers: n, work: t, badge: e, open: i, go: s, onTab: r = () => {}, say: a }) {
@@ -27136,7 +27153,7 @@ function B1({ layers: n, work: t, badge: e, open: i, go: s, onTab: r = () => {},
       L = kr - Tu,
       X = m > 1,
       nt = X ? Nt() : null,
-      ot = X ? nt.h : Math.round(41 * Ot),
+      ot = X ? nt.h : macTop,
       tt = t[f];
     if (((o.fillStyle = "#1c1c1e"), o.fillRect(0, 0, N, ot), X)) {
       let fn = nt.x + Wt;
@@ -27155,91 +27172,44 @@ function B1({ layers: n, work: t, badge: e, open: i, go: s, onTab: r = () => {},
         P(nt.x, ot, p, L - ot));
       return;
     }
-    (yt && (yt.drop(), (yt = null)),
-      (o.fillStyle = "rgba(255,255,255,.06)"),
-      ie(o, 8 * Ot, 6 * Ot, 30 * Ot, 28 * Ot, 4 * Ot),
-      o.fill(),
-      ti(o, "profile", 23 * Ot, 20 * Ot, 1, "#e6e6e6"),
-      ti(o, "tabs", 56 * Ot, 20 * Ot, 1, "#cfcfcf"));
-    let _t = 74 * Ot,
-      Et = (N - 330) / t.length,
-      ht = 6 * Ot,
-      Yt = ot - ht,
-      he = ht + Yt / 2,
-      ve = 20 * Ot,
-      Re = 10 * Ot,
-      Be = 8 * Ot;
+    yt && (yt.drop(), (yt = null));
+    macMenuBar(o, tt.tab || tt.name);
+    // Safari: toolbar, then the row of tabs
+    let bar = macMenu + 31;
+    ((o.fillStyle = "#2b2b2e"), o.fillRect(0, macMenu, N, macTop - macMenu));
+    ["#ff5f57", "#febc2e", "#28c840"].forEach((Fe, Ne) => ((o.fillStyle = Fe), o.beginPath(), o.arc(30 + Ne * 30, bar, 9.5, 0, 7), o.fill()));
+    (macGlyph(o, "sidebar", 150, bar, "#d8d8da"), macGlyph(o, "back", 216, bar, "#e8e8ea"), macGlyph(o, "fwd", 262, bar, "#77777b"));
+    let pillW = 760,
+      pillX = (N - pillW) / 2;
+    ((o.fillStyle = "#3d3d41"), ie(o, pillX, bar - 20, pillW, 40, 12), o.fill());
+    let addr = tt.url ? tt.url.replace("https://", "").replace(/^www\./, "").replace(/\/$/, "").split("/")[0] : tt.name;
+    ((o.font = `500 21px ${Hr}`), (o.fillStyle = "#f3f3f4"));
+    let addrW = o.measureText(addr).width;
+    (o.fillText(addr, N / 2 - addrW / 2 + 12, bar + 7),
+      ti(o, "lock", N / 2 - addrW / 2 - 8, bar - 2, 0.8, "#b9b9bd"),
+      ti(o, "refresh", pillX + pillW - 26, bar, 0.9, "#c9c9cc"),
+      macGlyph(o, "share", N - 144, bar, "#e0e0e2"),
+      ti(o, "plus", N - 92, bar, 1, "#e0e0e2"),
+      ti(o, "tabs", N - 42, bar, 1.05, "#e0e0e2"));
+    let row = macMenu + 62,
+      rowH = macTop - row,
+      Et = (N - 16) / t.length;
     (t.forEach((fn, Ne) => {
-      let Fe = _t + Ne * Et,
+      let Fe = 8 + Ne * Et,
         Fn = Ne === f,
         On = _ === "tab-" + Ne;
-      (Fn
-        ? ((o.fillStyle = "#2d2d30"),
-          o.beginPath(),
-          o.moveTo(Fe - Be, ot),
-          o.quadraticCurveTo(Fe, ot, Fe, ot - Be),
-          o.lineTo(Fe, ht + Be),
-          o.quadraticCurveTo(Fe, ht, Fe + Be, ht),
-          o.lineTo(Fe + Et - Be, ht),
-          o.quadraticCurveTo(Fe + Et, ht, Fe + Et, ht + Be),
-          o.lineTo(Fe + Et, ot - Be),
-          o.quadraticCurveTo(Fe + Et, ot, Fe + Et + Be, ot),
-          o.fill())
-        : On && ((o.fillStyle = "#29292c"), ie(o, Fe + 3 * Ot, ht + 1 * Ot, Et - 6 * Ot, Yt - 5 * Ot, 6 * Ot), o.fill()),
-        !Fn &&
-          !On &&
-          Ne + 1 !== f &&
-          _ !== "tab-" + (Ne + 1) &&
-          Ne < t.length - 1 &&
-          ((o.fillStyle = "#48484c"), o.fillRect(Fe + Et - 1, he - 9 * Ot, 2, 18 * Ot)),
-        zt(Ne, Fe + Re, he, ve),
-        (o.fillStyle = Fn ? "#ffffff" : "#c9c9cc"));
-      let ee = 15.5 * Ot,
-        yn = Et - Re * 2 - ve - 8 * Ot;
-      do o.font = `400 ${ee}px ${Hr}`;
-      while (o.measureText(at[Ne]).width > yn && --ee > 10);
-      (o.fillText(at[Ne], Fe + Re + ve + 8 * Ot, he + ee * 0.35), c.add(Fe, 0, Et, ot, "tab-" + Ne, () => bt(Ne)));
+      ((o.fillStyle = Fn ? "#4a4a4f" : On ? "#3b3b3f" : "#323235"), ie(o, Fe + 3, row + 3, Et - 6, rowH - 10, 9), o.fill());
+      let ee = 19,
+        ve = 23;
+      do o.font = `${Fn ? 600 : 500} ${ee}px ${Hr}`;
+      while (o.measureText(at[Ne]).width > Et - ve - 44 && --ee > 11);
+      let wide = ve + 9 + o.measureText(at[Ne]).width,
+        x0 = Fe + (Et - wide) / 2,
+        mid = row + 3 + (rowH - 10) / 2;
+      (zt(Ne, x0, mid, ve), (o.fillStyle = Fn ? "#ffffff" : "#b9b9bd"), o.fillText(at[Ne], x0 + ve + 9, mid + ee * 0.35));
+      c.add(Fe, row, Et, rowH, "tab-" + Ne, () => bt(Ne));
     }),
-      ti(o, "plus", _t + t.length * Et + 22 * Ot, 21 * Ot, 0.9, "#cfcfcf"),
-      ["min", "restore", "close"].forEach((fn, Ne) => ti(o, fn, N - (3 - Ne) * lt + lt / 2, 16 * Ot, 1, "#f0f0f0")));
-    let Qe = ot;
-    ((o.fillStyle = "#2d2d30"), o.fillRect(0, Qe, N, it));
-    let Ie = Qe + it / 2;
-    (ti(o, "back", 20 * Ot, Ie, 1, "#f0f0f0"), ti(o, "fwd", 56 * Ot, Ie, 1, "#7a7a7a"), ti(o, "refresh", 92 * Ot, Ie, 1, "#f0f0f0"));
-    let We = 116 * Ot,
-      He = N - We - 230 * Ot,
-      ze = 30 * Ot,
-      hi = Ie - ze / 2;
-    if (
-      ((o.fillStyle = "#3b3b3e"),
-      ie(o, We, hi, He, ze, ze / 2),
-      o.fill(),
-      ti(o, "lock", We + 18 * Ot, Ie, 0.95, "#d0d0d0"),
-      (o.font = `400 ${14 * Ot}px ${Hr}`),
-      tt.url)
-    ) {
-      let [fn, ...Ne] = tt.url.replace("https://", "").replace(/\/$/, "").split("/"),
-        Fe = We + 36 * Ot;
-      for (let [Fn, On] of [
-        ["https://", "#9d9d9d"],
-        [fn, "#f3f3f3"],
-        [Ne.map((ee) => "/" + ee).join(""), "#9d9d9d"],
-      ])
-        ((o.fillStyle = On), o.fillText(Fn, Fe, Ie + 5 * Ot), (Fe += o.measureText(Fn).width));
-    } else ((o.fillStyle = "#f3f3f3"), o.fillText(tt.name, We + 36 * Ot, Ie + 5 * Ot));
-    (ti(o, "star", We + He - 20 * Ot, Ie, 0.95, "#d0d0d0"),
-      ["split", "favs", "tabs", "more"].forEach((fn, Ne) => ti(o, fn, We + He + (26 + Ne * 38) * Ot, Ie, 1, "#e6e6e6")));
-    let Ce = N - 22 * Ot,
-      tn = o.createLinearGradient(Ce - 9 * Ot, Ie - 9 * Ot, Ce + 9 * Ot, Ie + 9 * Ot);
-    (tn.addColorStop(0, "#2fb7ff"),
-      tn.addColorStop(0.5, "#8a5cff"),
-      tn.addColorStop(1, "#ff7aa8"),
-      (o.fillStyle = tn),
-      ie(o, Ce - 9 * Ot, Ie - 9 * Ot, 18 * Ot, 18 * Ot, 6 * Ot),
-      o.fill(),
-      (o.fillStyle = "rgba(255,255,255,.08)"),
-      o.fillRect(0, Qe + it - 1, N, 1),
-      P(0, Qe + it, N, L - Qe - it));
+      P(0, macTop, N, L - macTop));
   }
   let ne = t.map(() => 0),
     ce = 0,
@@ -27320,68 +27290,23 @@ function B1({ layers: n, work: t, badge: e, open: i, go: s, onTab: r = () => {},
   }
   function Ut() {
     let N = kr - Tu,
-      L = N + Tu / 2;
-    ((o.fillStyle = "rgba(28,28,30,.94)"),
-      o.fillRect(0, N, oi, Tu),
-      (o.fillStyle = "rgba(255,255,255,.07)"),
-      o.fillRect(0, N, oi, 1),
-      (o.fillStyle = "#f5c542"),
-      o.beginPath(),
-      o.arc(24 * Ot, L - 1, 8 * Ot, 0, 7),
-      o.fill(),
-      (o.fillStyle = "rgba(230,236,245,.95)"),
-      o.beginPath(),
-      o.ellipse(30 * Ot, L + 4 * Ot, 9 * Ot, 5 * Ot, 0, 0, 7),
-      o.fill(),
-      (o.fillStyle = "#fff"),
-      (o.font = `600 ${12 * Ot}px ${Hr}`),
-      o.fillText("29\xB0C", 44 * Ot, L - 2 * Ot),
-      (o.fillStyle = "#c8c8c8"),
-      (o.font = `400 ${12 * Ot}px ${Hr}`),
-      o.fillText("Partly cloudy", 44 * Ot, L + 13 * Ot));
-    let X = 40 * Ot,
-      nt = 210 * Ot,
-      ot = 4 * Ot,
-      tt = ["explorer", "edge", "store", "terminal", "settings"],
-      _t = X + ot + nt + ot + X + tt.length * (X + ot),
-      Et = (oi - _t) / 2;
-    (O1(o, "start", Et + X / 2, L),
-      (Et += X + ot),
-      (o.fillStyle = "rgba(255,255,255,.08)"),
-      ie(o, Et, L - 16 * Ot, nt, 32 * Ot, 16 * Ot),
-      o.fill(),
-      (o.strokeStyle = "rgba(255,255,255,.06)"),
-      (o.lineWidth = 1),
-      o.stroke(),
-      ti(o, "search", Et + 20 * Ot, L, 1, "#e6e6e6"),
-      (o.fillStyle = "#c8c8c8"),
-      (o.font = `400 ${13 * Ot}px ${Hr}`),
-      o.fillText("Search", Et + 38 * Ot, L + 5 * Ot),
-      (Et += nt + ot),
-      ti(o, "taskview", Et + X / 2, L, 1, "#e6e6e6"),
-      (Et += X + ot));
-    for (let ve of tt)
-      (ve === "edge" &&
-        ((o.fillStyle = "rgba(255,255,255,.08)"),
-        ie(o, Et, L - X / 2 + 2, X, X - 4, 5 * Ot),
-        o.fill(),
-        (o.fillStyle = "#60cdff"),
-        ie(o, Et + X / 2 - 8 * Ot, kr - 5 * Ot, 16 * Ot, 3 * Ot, 1.5 * Ot),
-        o.fill()),
-        O1(o, ve, Et + X / 2, L - 1),
-        (Et += X + ot));
-    let ht = new Date();
-    ((o.font = `400 ${12 * Ot}px ${Hr}`), (o.fillStyle = "#fff"), (o.textAlign = "right"));
-    let Yt = oi - 44 * Ot;
-    (o.fillText(ht.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }), Yt, L - 3 * Ot),
-      o.fillText(ht.toLocaleDateString("en-US", { month: "numeric", day: "numeric", year: "numeric" }), Yt, L + 13 * Ot),
-      (o.textAlign = "left"),
-      ti(o, "bell", oi - 22 * Ot, L, 1, "#f0f0f0"));
-    let he = Yt - 150 * Ot;
-    (ti(o, "wifi", he + 18 * Ot, L - 2 * Ot, 1, "#f0f0f0"),
-      ti(o, "speaker", he + 46 * Ot, L, 1, "#f0f0f0"),
-      ti(o, "battery", he + 76 * Ot, L, 1, "#f0f0f0"),
-      ti(o, "chevron", he - 16 * Ot, L, 1, "#f0f0f0"));
+      go = { finder: "folder", messages: "phone", mail: "phone", terminal: "tools" },
+      size = 66,
+      gap = 16,
+      wide = macDock.length * (size + gap) + gap + 22,
+      x = (oi - wide) / 2,
+      sky = o.createLinearGradient(0, N, oi, kr);
+    (sky.addColorStop(0, "#1c3f8f"), sky.addColorStop(0.5, "#4a7fd6"), sky.addColorStop(1, "#7b5cc4"), (o.fillStyle = sky), o.fillRect(0, N, oi, Tu));
+    ((o.fillStyle = "rgba(235,240,255,.28)"), ie(o, x, N + 7, wide, 86, 24), o.fill(), (o.strokeStyle = "rgba(255,255,255,.35)"), (o.lineWidth = 1.5), o.stroke());
+    x += gap;
+    for (let ve of macDock) {
+      if (ve === "trash") ((o.fillStyle = "rgba(255,255,255,.4)"), o.fillRect(x + 2, N + 20, 2, 60), (x += 22));
+      let on = _ === "dock-" + ve;
+      macIcon(o, ve, x + size / 2, N + 47, on ? size + 8 : size);
+      ve === "safari" && ((o.fillStyle = "#fff"), o.beginPath(), o.arc(x + size / 2, N + 87, 2.6, 0, 7), o.fill());
+      go[ve] && c.add(x - gap / 2, N, size + gap, Tu, "dock-" + ve, () => s(go[ve]));
+      x += size + gap;
+    }
   }
   function At(N) {
     ((o = N), c.clear(), (o.fillStyle = "#0b1838"), o.fillRect(0, 0, oi, kr), jt(), Ut());
@@ -27396,7 +27321,7 @@ function B1({ layers: n, work: t, badge: e, open: i, go: s, onTab: r = () => {},
   };
   function Xt() {
     let N = Vt(H)?.id ?? null;
-    N !== _ && ((/^tab-/.test(N || "") || /^tab-/.test(_ || "")) && (d = !0), (_ = N), (x = !0));
+    N !== _ && ((/^(tab|dock)-/.test(N || "") || /^(tab|dock)-/.test(_ || "")) && (d = !0), (_ = N), (x = !0));
   }
   function Mt(N) {
     return !N && !H ? !1 : ((H = N), Xt(), (x = !0), !!_);
@@ -28780,8 +28705,8 @@ function $1({ tex: n, normalMap: t }) {
     s = (O, R) => [O / Sa + 0.5, 0.5 - R / Du],
     r = n("folder_card.webp"),
     a = n("folder_cover.webp"),
-    o = i({ map: r, color: "#e6d8dc", ...t("white_n", Sa, Du, 0.7) }),
-    l = i({ color: "#e9a9bf" }),
+    o = i({ map: r, color: "#d8dfe8", ...t("white_n", Sa, Du, 0.7) }),
+    l = i({ color: "#9cc4ec" }),
     c = 0,
     h = o0 - Us(187);
   function u(O, R) {
@@ -28811,7 +28736,7 @@ function $1({ tex: n, normalMap: t }) {
       let I = 3.4 / R;
       return O < 0.5 ? (O / 0.5) * I : I + ((O - 0.5) / 0.5) * (1 - I);
     },
-    p = Y1(Tb, Us(tc) + ba / 2, m, 64, Iu, [i({ map: a, bumpMap: a, bumpScale: 1.4, color: "#dfd1d5", roughness: 0.82 }), o, l], y),
+    p = Y1(Tb, Us(tc) + ba / 2, m, 64, Iu, [i({ map: a, bumpMap: a, bumpScale: 1.4, color: "#d1d8e0", roughness: 0.82 }), o, l], y),
     x = Y1(Ab, o0, (O) => O, 24, Iu, [o, o, l], s);
   x.userData.bend((O, R) => [O, Iu / 2 + 0.12 * Math.pow(Vr((Us(120) - R) / 4, 0, 1), 2), R]);
   let w = (O, R) => [(O - Lu[0]) / Lu[2], 1 - (R - Lu[1]) / Lu[3]],
@@ -28845,7 +28770,7 @@ function $1({ tex: n, normalMap: t }) {
         0.012,
         w,
       ),
-      new de({ color: "#c2447c", roughness: 0.45, transparent: !0, opacity: 0.8 }),
+      new de({ color: "#3f7fcf", roughness: 0.45, transparent: !0, opacity: 0.8 }),
     ));
   {
     let O = [
@@ -29758,7 +29683,7 @@ function s2({ tools: n, canvasTexture: t, wrap: e, normalMap: i }) {
       y = Ea(23);
     (r.setTransform(1, 0, 0, 1, 0, 0),
       r.clearRect(0, 0, f, _),
-      Lo(r, f, _, "#f6cfdc", "white", "creased"),
+      Lo(r, f, _, "#b6def3", "white", "creased"),
       y.write(r, "tools", u - 2, 166, 138, h, bn, { bold: 3 }),
       y.line(
         r,
@@ -31087,10 +31012,10 @@ var X2 = (n, t, e) => Math.max($r(n, t), $r(n + e, t), $r(n - e, t), $r(n, t + e
         bumpScale: 0.9,
         sheen: 0.5,
         sheenRoughness: 0.45,
-        sheenColor: new pe("#ffd9e2"),
+        sheenColor: new pe("#d9e8ff"),
         envMapIntensity: 0.6,
       },
-      U = new Pt(v, [new Rn({ ...C, map: T, color: "#e2dcdc" }), new Rn({ ...C, color: "#e8c9cd" })]);
+      U = new Pt(v, [new Rn({ ...C, map: T, color: "#dce0e4" }), new Rn({ ...C, color: "#c6d8ec" })]);
     (Ss(U), Ke.mesh.add(U), (U.userData.ring = p));
     let O = new Float32Array(t + 1),
       R = new Float32Array(t + 1),
@@ -31353,10 +31278,10 @@ var ac = new V(0, 0.22, -0.62),
     Ia.add(
       new Pt(
         r,
-        new Rn({ color: "#d07f93", roughness: 0.8, sheen: 0.3, sheenRoughness: 0.45, sheenColor: new pe("#ffd9e2"), envMapIntensity: 0.6 }),
+        new Rn({ color: "#6f9fd4", roughness: 0.8, sheen: 0.3, sheenRoughness: 0.45, sheenColor: new pe("#d9e8ff"), envMapIntensity: 0.6 }),
       ),
     ));
-  let a = new de({ color: "#fbeef0", roughness: 0.8 }),
+  let a = new de({ color: "#eef5fd", roughness: 0.8 }),
     o = new xl(0.018, 0.08, 3, 6).rotateZ(Math.PI / 2);
   for (let l of [-0.2, -0.42])
     for (let c = 0; c < 12; c++) {
@@ -31740,75 +31665,46 @@ function uS() {
           ),
         ),
     a = [
+      [s("esc", 1.5, "Escape"), ...Array.from({ length: 12 }, (g, v) => s("F" + (v + 1), 1, "F" + (v + 1))), s("", 1, "Power")],
+      [...r("`1234567890-="), s("delete", 1.5, "Backspace")],
+      [s("tab", 1.5, "Tab"), ...r("QWERTYUIOP[]"), s("\\", 1, "Backslash")],
+      [s("caps lock", 1.8, "CapsLock"), ...r("ASDFGHJKL;'"), s("return", 1.8, "Enter")],
+      [s("shift", 2.35, "ShiftLeft"), ...r("ZXCVBNM,./"), s("shift", 2.35, "ShiftRight")],
       [
-        s("Esc", 1, "Escape"),
-        ...Array.from({ length: 12 }, (g, v) => s("F" + (v + 1), 1, "F" + (v + 1))),
-        s("Ins", 1, "Insert"),
-        s("Del", 1, "Delete"),
-      ],
-      [...r("`1234567890-="), s("\u232B", 2, "Backspace")],
-      [s("Tab", 1.5, "Tab"), ...r("QWERTYUIOP[]"), s("\\", 1.5, "Backslash")],
-      [s("Caps", 1.8, "CapsLock"), ...r("ASDFGHJKL;'"), s("Enter", 2.2, "Enter")],
-      [s("Shift", 2.3, "ShiftLeft"), ...r("ZXCVBNM,./"), s("Shift", 1.7, "ShiftRight"), s("\u2191", 1, "ArrowUp")],
-      [
-        s("Ctrl", 1.2, "ControlLeft"),
-        s("Fn", 1, "Fn"),
-        s("\u229E", 1, "MetaLeft"),
-        s("Alt", 1.2, "AltLeft"),
-        s("", 5.2, "Space"),
-        s("Alt", 1.2, "AltRight"),
-        s("Ctrl", 1.2, "ControlRight"),
-        s("\u2190", 1, "ArrowLeft"),
-        s("\u2193", 1, "ArrowDown"),
-        s("\u2192", 1, "ArrowRight"),
+        s("fn", 1, "Fn"),
+        s("control", 1, "ControlLeft"),
+        s("option", 1, "AltLeft"),
+        s("command", 1.25, "MetaLeft"),
+        s("", 5, "Space"),
+        s("command", 1.25, "MetaRight"),
+        s("option", 1, "AltRight"),
       ],
     ],
-    o = [];
+    o = [],
+    unit = 104,
+    gap = 10,
+    left = 202,
+    right = 1846,
+    high = 94;
   a.forEach((g, v) => {
-    let E = 116,
-      T = v === 0 ? 58 : 88,
-      C = v === 0 ? 150 : 220 + (v - 1) * 97;
-    for (let [U, O, R] of g) {
-      let I = O * 88 + (O - 1) * 9;
-      (o.push({ x: E, y: C, w: I, h: T, label: U, code: R, wasd: /^Key[WASD]$/.test(R) }), (E += I + 9));
+    let E = left,
+      C = 132 + v * (high + gap);
+    g.forEach(([U, O, R], n) => {
+      let I = O * unit + (O - 1) * gap;
+      (v < 5 && n === g.length - 1 && (I = right - E), o.push({ x: E, y: C, w: I, h: high, label: U, code: R }), (E += I + gap));
+    });
+    if (v === 5) {
+      let I = (right - E - 2 * gap) / 3,
+        half = (high - 6) / 2;
+      o.push(
+        { x: E, y: C + half + 6, w: I, h: half, label: "\u25C2", code: "ArrowLeft" },
+        { x: E + I + gap, y: C, w: I, h: half, label: "\u25B4", code: "ArrowUp" },
+        { x: E + I + gap, y: C + half + 6, w: I, h: half, label: "\u25BE", code: "ArrowDown" },
+        { x: E + 2 * (I + gap), y: C + half + 6, w: I, h: half, label: "\u25B8", code: "ArrowRight" },
+      );
     }
   });
-  let l = 1592,
-    c = 78;
-  ([
-    [
-      ["Num", "NumLock"],
-      ["/", "NumpadDivide"],
-      ["*", "NumpadMultiply"],
-      ["-", "NumpadSubtract"],
-    ],
-    [
-      ["7", "Numpad7"],
-      ["8", "Numpad8"],
-      ["9", "Numpad9"],
-      ["+", "NumpadAdd", 2],
-    ],
-    [
-      ["4", "Numpad4"],
-      ["5", "Numpad5"],
-      ["6", "Numpad6"],
-    ],
-    [
-      ["1", "Numpad1"],
-      ["2", "Numpad2"],
-      ["3", "Numpad3"],
-      ["Ent", "NumpadEnter", 2],
-    ],
-    [["0", "Numpad0", 1, 2], null, [".", "NumpadDecimal"]],
-  ].forEach((g, v) =>
-    g.forEach((E, T) => {
-      if (!E) return;
-      let [C, U, O = 1, R = 1] = E;
-      o.push({ x: l + T * (c + 9), y: 220 + v * 97, w: R * c + (R - 1) * 9, h: O * 88 + (O - 1) * 9, label: C, code: U });
-    }),
-  ),
-    o.push({ x: l + 3 * (c + 9), y: 150, w: c, h: 58, label: "\u23FB", code: "Power" }));
-  let u = { x: 98, y: 132, w: l + 4 * c + 27 - 116 + 36, h: 582 },
+  let u = { x: left - 12, y: 120, w: right - left + 24, h: 6 * high + 5 * gap + 24 },
     d = () => {
       let g = document.createElement("canvas");
       return ((g.width = 2048), (g.height = 1440), [g, g.getContext("2d")]);
@@ -31818,17 +31714,11 @@ function uS() {
       return ((v.colorSpace = Bn), (v.anisotropy = za), v);
     },
     [_, y] = d();
-  ((y.fillStyle = "#4b4c51"), y.fillRect(0, 0, 2048, 1440), (y.fillStyle = "#3a3b40"));
-  for (let g = 0; g < 52; g++) (Ca(y, 130 + g * 34.5, 74, 20, 7, 3), y.fill());
-  ((y.fillStyle = "#55565c"),
-    Ca(y, 690, 820, 620, 410, 22),
-    y.fill(),
-    (y.strokeStyle = "#3d3e43"),
-    (y.lineWidth = 4),
-    y.stroke(),
-    (y.strokeStyle = "#424348"),
-    (y.lineWidth = 3));
-  for (let g of [-1, 1]) (y.beginPath(), y.moveTo(1024 + g * 420, 1360), y.lineTo(1024 + g * 900, 1360), y.stroke());
+  ((y.fillStyle = "#b9bcc1"), y.fillRect(0, 0, 2048, 1440), (y.fillStyle = "#6d7075"));
+  // speaker grilles on both sides of the keys
+  for (let g of [70, 1886]) for (let v = 0; v < 48; v++) for (let E = 0; E < 8; E++) (y.beginPath(), y.arc(g + E * 13, 134 + v * 13, 3, 0, 7), y.fill());
+  // trackpad
+  ((y.fillStyle = "#c1c4c9"), Ca(y, 584, 806, 880, 560, 26), y.fill(), (y.strokeStyle = "#8b8e93"), (y.lineWidth = 3), y.stroke());
   let [m, p] = d();
   ((p.fillStyle = "#18191c"), p.fillRect(0, 0, 2048, 1440));
   let [x, w] = d();
@@ -31841,24 +31731,26 @@ function uS() {
     b.fillRect(0, 0, 256, 256),
     b.scale(256 / u.w, 256 / u.w),
     b.translate(-u.x, -u.y));
-  let S = (g) => `hsl(${320 - (g / 2048) * 70}, 95%, 62%)`;
+  let S = () => "#e4ecff";
   for (let g of o) {
-    ((p.fillStyle = g.wasd ? "#6f737b" : "#26272b"),
-      Ca(p, g.x, g.y, g.w, g.h, 10),
+    ((p.fillStyle = "#1d1e21"),
+      Ca(p, g.x, g.y, g.w, g.h, 12),
       p.fill(),
-      (p.fillStyle = g.wasd ? "rgba(40,40,46,.45)" : "#2c2d32"),
-      Ca(p, g.x + 5, g.y + 4, g.w - 10, g.h - 12, 8),
+      (p.fillStyle = "#26272b"),
+      Ca(p, g.x + 4, g.y + 3, g.w - 8, g.h - 8, 10),
       p.fill());
-    let v = g.label.length > 2 ? 21 : 27;
-    ((p.font = `600 ${v}px Arial, sans-serif`),
-      (w.font = p.font),
-      (p.fillStyle = "#d6d8de"),
-      p.fillText(g.label, g.x + 13, g.y + 34),
-      (w.fillStyle = S(g.x)),
-      w.fillText(g.label, g.x + 13, g.y + 34),
-      g.wasd &&
-        ((w.globalAlpha = 0.35), (w.fillStyle = S(g.x)), Ca(w, g.x + 3, g.y + 3, g.w - 6, g.h - 6, 9), w.fill(), (w.globalAlpha = 1)),
-      (b.fillStyle = S(g.x)),
+    let word = g.label.length > 1 && !/^F\d/.test(g.label),
+      v = word ? 19 : /^F\d/.test(g.label) ? 20 : g.h < 60 ? 24 : 34,
+      toRight = word && /Backspace|Enter|ShiftRight|MetaLeft|AltLeft|ControlLeft/.test(g.code),
+      tx = word ? (toRight ? g.x + g.w - 12 : g.x + 12) : g.x + g.w / 2,
+      ty = word ? g.y + g.h - 16 : g.y + g.h / 2 + v * 0.35;
+    if (g.code === "Power") ((p.strokeStyle = "#4a4c52"), (p.lineWidth = 3), p.beginPath(), p.arc(g.x + g.w / 2, g.y + g.h / 2, 30, 0, 7), p.stroke());
+    for (let q of [p, w])
+      ((q.font = `500 ${v}px "Inter PhoneUI", Arial, sans-serif`),
+        (q.textAlign = word ? (toRight ? "right" : "left") : "center"),
+        (q.fillStyle = q === p ? "#d6d8de" : S()),
+        q.fillText(g.label, tx, ty));
+    (      (b.fillStyle = S(g.x)),
       Ca(b, g.x - 4, g.y - 4, g.w + 8, g.h + 8, 12),
       b.fill());
   }
@@ -31869,11 +31761,11 @@ pr.name = "Laptop";
 var ci = new Le();
 pr.add(ci);
 var fS = { normalMap: af("grain_n.webp", 0.3), normalScale: new St(0.13, 0.13) },
-  lc = new de({ color: "#56575c", metalness: 0.55, roughness: 0.42, ...fS }),
+  lc = new de({ color: "#b4b7bc", metalness: 0.55, roughness: 0.42, ...fS }),
   R2 = new de({ color: "#2a2b2f", metalness: 0.4, roughness: 0.55 }),
   jr = [];
 {
-  let t = new Pt(Xo(Si, Jn, bi - 0.25 + 0.05, 0.9, 0.22), [lc, lc]);
+  let t = new Pt(Xo(Si, Jn, bi - 0.25 + 0.05, 1.3, 0.22), [lc, lc]);
   (Ss(t), ci.add(t), jr.push(t));
   let e = uS(),
     i = Si - 0.5,
@@ -31885,12 +31777,12 @@ var fS = { normalMap: af("grain_n.webp", 0.3), normalScale: new St(0.13, 0.13) }
       let F = new Qs();
       return (F.moveTo(a, -o), F.lineTo(a, -c), F.lineTo(l, -c), F.lineTo(l, -o), F.closePath(), F);
     },
-    u = hc(Si, Jn, 0.9);
+    u = hc(Si, Jn, 1.3);
   u.holes.push(h());
   let d = new xi(u, { depth: 0.25, bevelEnabled: !1, curveSegments: 14 }).rotateX(-Math.PI / 2),
     f = new Pt(d, lc);
   ((f.position.y = bi - 0.25), Ss(f), ci.add(f), jr.push(f));
-  let _ = hc(i, s, 0.7);
+  let _ = hc(i, s, 1.1);
   _.holes.push(h());
   let y = new Ar(_, 14);
   {
@@ -31955,31 +31847,24 @@ var fS = { normalMap: af("grain_n.webp", 0.3), normalScale: new St(0.13, 0.13) }
     T.setAttribute(F, new ye(j, J));
   ((La = new Pt(T, w)), (La.receiveShadow = !0), (La.raycast = () => {}), ci.add(La), Hu.push(w, p));
   let C = Vs(1024, 64);
-  ((C.g.fillStyle = "#2a2b2f"), C.g.fillRect(0, 0, 1024, 64), (C.g.fillStyle = "#0b0b0d"));
-  for (let F = 0; F < 64; F++) C.g.fillRect(14 + F * 15.6, 12, 8, 40);
+  ((C.g.fillStyle = "#b9bcc1"), C.g.fillRect(0, 0, 1024, 64), (C.g.fillStyle = "#3a3b3f"));
+  C.g.fillRect(0, 40, 1024, 24);
   let U = new Pt(new an(Si * 0.62, bi * 0.55), new de({ map: C.t, roughness: 0.7 }));
   (U.position.set(0, bi * 0.5, -Jn / 2 - 0.005), (U.rotation.y = Math.PI), ci.add(U));
   let O = Vs(1024, 64);
-  ((O.g.fillStyle = "#56575c"), O.g.fillRect(0, 0, 1024, 64));
+  ((O.g.fillStyle = "#b9bcc1"), O.g.fillRect(0, 0, 1024, 64));
   let R = (F, j, J, Y = 4, W = "#0c0c0e") => {
     ((O.g.fillStyle = W), Ca(O.g, F, 32 - J / 2, j, J, Y), O.g.fill());
   };
-  (R(40, 34, 34, 17),
-    R(110, 70, 40, 3),
-    R(210, 74, 26, 4),
-    R(320, 46, 18, 9),
-    R(390, 46, 18, 9),
-    R(470, 64, 22, 3),
-    R(570, 28, 28, 14),
-    (O.g.fillStyle = "#1d1e21"));
-  for (let F = 0; F < 18; F++) O.g.fillRect(660 + F * 18, 18, 9, 28);
+  // MagSafe, two USB-C, headphones
+  (R(60, 96, 20, 10), R(200, 58, 18, 9), R(290, 58, 18, 9), R(900, 24, 24, 12));
   let I = new Pt(new an(Jn * 0.92, bi * 0.6), new de({ map: O.t, roughness: 0.6 }));
   (I.position.set(-Si / 2 - 0.005, bi * 0.5, 0), (I.rotation.y = -Math.PI / 2), ci.add(I));
-  for (let F of [-Si * 0.36, Si * 0.36]) {
-    let j = new Pt(new Ci(0.42, 0.42, 4.2, 24).rotateZ(Math.PI / 2), R2);
-    (j.position.set(F, bi, -Jn / 2 + 0.45), (j.castShadow = !0), ci.add(j));
+  {
+    let j = new Pt(new Ci(0.36, 0.36, Si * 0.8, 24).rotateZ(Math.PI / 2), R2);
+    (j.position.set(0, bi, -Jn / 2 + 0.45), (j.castShadow = !0), ci.add(j));
   }
-  let k = new Pt(new An(Si * 0.25, 0.08, 0.5), R2);
+  let k = new Pt(new An(Si * 0.14, 0.06, 0.36), R2);
   (k.position.set(0, bi - 0.03, Jn / 2 - 0.2), ci.add(k));
 }
 var Vi = new Le();
@@ -31990,19 +31875,19 @@ var yc = new Le();
 yc.position.z = Jn / 2 - 0.45;
 Vi.add(yc);
 var Os = 34.4,
-  ts = 19.35,
-  j2 = 4;
+  ts = 21.5,
+  j2 = 2;
 {
-  let n = new Pt(Xo(Si, Jn, Gu, 0.9, 0.18), [lc, lc]);
+  let n = new Pt(Xo(Si, Jn, Gu, 1.3, 0.18), [lc, lc]);
   Ss(n);
   let t = _r("lid.webp");
   (t.center.set(0.5, 0.5), (t.rotation = Math.PI));
   let e = new Pt(
-    dr(Si - 0.28, Jn - 0.28, 0.8),
+    dr(Si - 0.28, Jn - 0.28, 1.2),
     new de({ map: t, metalness: 0.4, roughness: 0.42, normalMap: af("grain_n.webp", Si * 0.3, Jn * 0.3), normalScale: new St(0.08, 0.08) }),
   );
   ((e.position.y = Gu + 0.004), (e.receiveShadow = !0));
-  let i = new Pt(dr(Si - 0.35, Jn - 0.35, 0.8), new de({ color: "#0b0b0d", roughness: 0.35 }));
+  let i = new Pt(dr(Si - 0.35, Jn - 0.35, 1.2), new de({ color: "#0b0b0d", roughness: 0.35 }));
   ((i.rotation.x = Math.PI), (i.position.y = -0.004));
   let s = new Pt(new oa(0.18, 20), new de({ color: "#1c2130", roughness: 0.1 }));
   ((s.rotation.x = Math.PI / 2), s.position.set(0, -0.01, Jn / 2 - 0.6), yc.add(n, e, i, s), jr.push(n, e));
@@ -32010,7 +31895,7 @@ var Os = 34.4,
 var K0 = k1({
     renderer: gi,
     W: 1920,
-    H: 1080,
+    H: 1200,
     w: Os,
     h: ts,
     anisotropy: Math.min(4, za),
@@ -33685,7 +33570,7 @@ var Oi = (n, t) => {
       badge: () => Oi(ss, new V(0, fe.T, fe.CZ)),
       screen: (n) => {
         let t = gn.center(n);
-        return t && Oi(Ms, new V((t.x / 1920) * Os - Os / 2, ts / 2 - (t.y / 1080) * ts, 0));
+        return t && Oi(Ms, new V((t.x / 1920) * Os - Os / 2, ts / 2 - (t.y / 1200) * ts, 0));
       },
       phoneApp: (n) => {
         let t = Dn.center(n),
