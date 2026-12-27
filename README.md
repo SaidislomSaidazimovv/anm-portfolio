@@ -8,6 +8,7 @@ An interactive 3D desk portfolio. The laptop opens to projects, the folder to ex
 - `src/projects.js`: one browser tab per project (`hidden: true` keeps one out of sight)
 - `assets/`: pictures, such as `photo` (polaroid), `lid` (laptop stickers) and `lanyard`
 - `src/room.js`: the room around the desk (wall, monitor, PC, lamp, books and so on)
+- `coasters` and `KIT` in `src/desk.js`: the coasters under the drink, and what lies in the pouch
 - After changing words, run `npm run text` to refresh the plain-text version in `index.html`
 
 ## Run it
@@ -31,3 +32,16 @@ The PC, monitor, mouse, lamp and pencils are models from Sketchfab, taken from t
 - [Computer mouse.](https://sketchfab.com/3d-models/4a6e2b1cf5d54ed5b97da093ed1e74a4) by kubassa
 - [Simple table lamp](https://sketchfab.com/3d-models/0a46feae77af42c3b37c149b11d35c6a) by ivanrastaman064
 - [Pens with Pencil holder - desk props](https://sketchfab.com/3d-models/1f33e40c27fe451e9efda612c69010ae) by janexx
+
+The key charms, the things in the pouch and two of the coasters come from the same set and the same licence. They were made lighter, posed and rearranged, and the loose flame beside the cat was left out:
+
+- [Cute Cat Model](https://sketchfab.com/3d-models/62b9adea5c7b4e31bb016a902b07fe5c) by squgily3d
+- [( FREE ) Rubik's cube 3D](https://sketchfab.com/3d-models/14bec82dd641417aa4b6a28d317ac18b) by 3Duae
+- [Raspberry Pi Pico](https://sketchfab.com/3d-models/79aba8c863a14b4682e34e241f2159d2) by abdoubouam
+- [USB Stick](https://sketchfab.com/3d-models/b9de9f354d3b4f9eb217ad9e67c3020f) by vaxeon
+- [Air Pods Pro](https://sketchfab.com/3d-models/40b434f607e24f52925dc27877751f1a) by bashoot
+- [Key & Keychain](https://sketchfab.com/3d-models/a552734ef6834a74b3084a89c6dab17d) by tonken
+- [Cork Coaster](https://sketchfab.com/3d-models/8a3dd816ff1c42cbb5090f5f26adce69) by soloconart
+- [7" Vinyl Record](https://sketchfab.com/3d-models/a3b32c49a1044b59a8ee2a0bdb9fd4df) by AleixoAlonso
+
+The other coasters use Terrazzo Tiles, Patterned Slate Tiles and Brown Leather from Poly Haven (CC0). The metal charm is the alien monster from [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT), and so is the skull on the laptop. The coffee cup, raccoon and computer guy stickers come from [Openclipart](https://openclipart.org) (CC0).

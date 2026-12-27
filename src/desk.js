@@ -4,7 +4,6 @@ import { buildRoom } from "./room.js";
 const LIVE = !window.NO_FRAMES; // the single-file preview can't load other sites
 const FOOTER = (p) => (p?.sample ? "Sample project from the template" : "\xA9 2026 " + Wr.signature);
 var Ge = {
-  "charm.webp": "charm.cd6743bd.webp",
   "drink_mojito.webp": "drink_mojito.64185c9d.webp",
   "drink_cola.webp": "drink_cola.eb09eb2c.webp",
   "drink_pepsi.webp": "drink_pepsi.227842db.webp",
@@ -21,14 +20,11 @@ var Ge = {
   "folder_heart.webp": "folder_heart.c1c99696.webp",
   "folder_note.webp": "folder_note.b9e8c93a.webp",
   "grain_n.webp": "grain_n.2c153685.webp",
-  "lanyard.webp": "lanyard.82c2c7c3.webp",
-  "lid.webp": "lid.f6154e4a.webp",
-  "mat.webp": "mat.57b1a7bf.webp",
-  "pencil.webp": "pencil.c1514aaf.webp",
+  "lanyard.webp": "lanyard.e750ff80.webp",
+  "lid.webp": "lid.94eaa729.webp",
   "phone_wall.webp": "phone_wall.430d2c3b.webp",
   "photo.webp": "photo.7eacba66.webp",
-  "pouch_base.webp": "pouch_base.78f1b2f9.webp",
-  "pouch_mid.webp": "pouch_mid.3512d6aa.webp",
+  "pouch_base.webp": "pouch_base.05782fa7.webp",
   "room_keys.webp": "room_keys.3852783a.webp",
   "room_wood.webp": "room_wood.b0410cd9.webp",
   "room_wall.webp": "room_wall.a27a4367.webp",
@@ -49,6 +45,15 @@ var Ge = {
   "room_pc_top.webp": "room_pc_top.0bb77f5b.webp",
   "room_books.webp": "room_books.fde0c320.webp",
   "room_models.bin": "room_models.ed7f7c3d.bin",
+  "kit_pico.webp": "kit_pico.27c93987.webp",
+  "kit_usb.webp": "kit_usb.52972d8e.webp",
+  "kit_key.webp": "kit_key.d96a6c72.webp",
+  "coaster_cork.webp": "coaster_cork.33d37bb4.webp",
+  "coaster_record.webp": "coaster_record.23e25402.webp",
+  "coaster_terrazzo.webp": "coaster_terrazzo.648813e9.webp",
+  "coaster_slate.webp": "coaster_slate.59c436db.webp",
+  "coaster_leather.webp": "coaster_leather.04e581a7.webp",
+  "kit_models.bin": "kit_models.03a39709.bin",
   "scratches.webp": "scratches.1f7a0fa7.webp",
   "fonts/barlow-latin-500-normal.woff2": "fonts/barlow-latin-500-normal.cd759df8.woff2",
   "fonts/barlow-latin-600-normal.woff2": "fonts/barlow-latin-600-normal.4b52ddd4.woff2",
@@ -28292,36 +28297,7 @@ function H1({ tex: n, anisotropy: t = 4 }) {
       let R = n(O);
       return ((R.colorSpace = Cn), R);
     },
-    r = 5.6,
-    a = n("mat.webp"),
-    o = gb(
-      new Tr(
-        [
-          nn(0, 0),
-          ...s0(
-            [
-              nn(5.1, 0),
-              nn(5.36, 0.14),
-              nn(5.55, 0.42),
-              nn(5.58, 0.72),
-              nn(5.44, 0.95),
-              nn(5.22, 1.04),
-              nn(5, 0.98),
-              nn(4.84, 0.78),
-              nn(4.72, 0.5),
-              nn(4.5, 0.42),
-            ],
-            40,
-          ),
-          nn(4.35, 0.42),
-          nn(0, 0.42),
-        ],
-        96,
-      ),
-      r,
-      0.49,
-    );
-  i(o, new Rn({ map: a, bumpMap: a, bumpScale: 1.6, roughness: 0.52, clearcoat: 0.25, clearcoatRoughness: 0.45 }));
+    r = 5.6;
   let l = 0.42,
     c = 8.6,
     h = n("coffee_side.webp"),
@@ -30327,153 +30303,19 @@ var ic = 582,
   Ui = (n) => (n - ic / 2) * mn,
   Fi = (n) => (n - No / 2) * mn,
   { clamp: _0, lerp: ar, smoothstep: pT } = Se,
-  kb = [
-    [376, 367],
-    [386, 362],
-    [394, 365],
-    [540, 465],
-    [548, 474],
-    [547, 488],
-    [543, 496],
-    [364, 752],
-    [354, 762],
-    [342, 759],
-    [192, 650],
-    [185, 641],
-    [187, 628],
-  ],
-  Hb = [
-    [500, 500],
-    [523, 516],
-    [388, 710],
-    [366, 694],
-  ],
-  zb = [
-    [383, 373],
-    [540, 488],
-    [428, 605],
-    [193, 636],
-    [352, 751],
-  ],
-  Vb = [
-    [222, 640],
-    [240, 622],
-    [300, 600],
-    [322, 589],
-    [334, 590],
-    [344, 600],
-    [345, 618],
-    [338, 640],
-    [312, 700],
-    [300, 707],
-    [245, 733],
-    [225, 741],
-    [212, 738],
-    [204, 722],
-    [205, 700],
-    [214, 660],
-  ],
-  Gb = [
-    [142, 576],
-    [168, 573],
-    [173, 600],
-    [178, 628],
-    [181, 655],
-    [180, 678],
-    [214, 678],
-    [222, 700],
-    [214, 722],
-    [190, 722],
-    [172, 728],
-    [160, 733],
-    [140, 725],
-    [132, 708],
-    [136, 692],
-    [150, 682],
-    [160, 678],
-    [152, 640],
-    [148, 600],
-  ],
-  Wb = [
-    [159, 425],
-    [170, 420],
-    [185, 421],
-    [192, 428],
-    [200, 439],
-    [210, 439],
-    [218, 430],
-    [236, 434],
-    [243, 447],
-    [211, 590],
-    [204, 610],
-    [185, 626],
-    [130, 612],
-    [122, 590],
-    [135, 545],
-  ],
-  Xb = [
-    [66, 580],
-    [69, 568],
-    [88, 562],
-    [94, 562],
-    [101, 569],
-    [108, 569],
-    [116, 562],
-    [118, 554],
-    [140, 548],
-    [198, 726],
-    [190, 738],
-    [172, 742],
-    [160, 735],
-    [150, 738],
-    [148, 752],
-    [130, 757],
-    [117, 748],
-  ],
-  qb = [
-    [400, 612],
-    [410, 604],
-    [476, 590],
-    [484, 594],
-    [525, 705],
-    [521, 716],
-    [416, 757],
-    [402, 752],
-    [386, 712],
-  ],
-  Yb = [
-    [172, 214],
-    [524, 214],
-    [533, 223],
-    [533, 762],
-    [525, 770],
-    [172, 770],
-    [163, 762],
-    [163, 223],
-  ],
-  nc = (n) =>
-    n.flatMap((t, e) => {
-      let i = n[(e + 1) % n.length];
-      return [
-        [t[0] * 0.75 + i[0] * 0.25, t[1] * 0.75 + i[1] * 0.25],
-        [t[0] * 0.25 + i[0] * 0.75, t[1] * 0.25 + i[1] * 0.75],
-      ];
-    }),
-  Zb = (n, t, e) => {
-    let i = !1;
-    for (let s = 0, r = n.length - 1; s < n.length; r = s++) {
-      let [a, o] = n[s],
-        [l, c] = n[r];
-      o > e != c > e && t < ((l - a) * (e - o)) / (c - o) + a && (i = !i);
-    }
-    return i;
-  };
+  // What is in the pouch: model, place in cm from the middle, turn, half width, half length, height
+  KIT = [
+    { names: ["case"], x: -3.1, z: 5.9, turn: 0.16, w: 2.5, l: 1.9, h: 1.9 },
+    { names: ["bud1"], x: 1.2, z: 7.1, turn: 1.9, w: 1, l: 1.5, h: 1.3 },
+    { names: ["bud2"], x: 4.5, z: 7.3, turn: 1.2, w: 1, l: 1.5, h: 1.3 },
+    { names: ["pico"], x: -3.9, z: 0.2, turn: 0.2, w: 1.05, l: 2.6, h: 0.36 },
+    { names: ["usb", "usb_metal"], x: -1.5, z: -0.7, turn: -0.12, w: 0.72, l: 2.8, h: 0.72 },
+    { names: ["key"], x: 3.3, z: -3.2, turn: 0.5, size: 0.75, w: 1.4, l: 3.9, h: 0.3 },
+  ];
 function a2({ tex: n }) {
   let t = new Le(),
     e = (G, K = !0) => ((G.castShadow = K), (G.receiveShadow = !0), t.add(G), G),
     i = n("pouch_base.webp"),
-    s = n("pouch_mid.webp"),
-    r = n("pencil.webp"),
     a = (G) => {
       let K = G.attributes.position,
         it = G.attributes.uv;
@@ -30488,69 +30330,16 @@ function a2({ tex: n }) {
     );
   o.position.y = 0.04;
   let l = [];
-  function c(G, K, it, lt, { side: at = "#ffffff", bevel: xt = 0, rough: zt = 0.7, metal: Rt = 0, grid: Wt = 0 } = {}) {
-    let Zt = new ri(G.map(([$t, Q]) => new St(Ui($t), -Fi(Q)))),
-      gt;
-    if (Wt) {
-      let $t = G.map((Ve) => Ve[0]),
-        Q = G.map((Ve) => Ve[1]),
-        je = Math.min(...$t),
-        Me = Math.max(...$t),
-        De = Math.min(...Q),
-        kt = Math.max(...Q);
-      gt = new an((Me - je) * mn, (kt - De) * mn, Wt, Wt).rotateX(-Math.PI / 2).translate(Ui((je + Me) / 2), 0, Fi((De + kt) / 2));
-    } else
-      gt = new xi(Zt, { depth: K - xt * 2, bevelEnabled: xt > 0, bevelThickness: xt, bevelSize: xt, bevelOffset: -xt, bevelSegments: 3 })
-        .rotateX(-Math.PI / 2)
-        .translate(0, xt, 0);
-    let yt = gt.attributes.position;
-    for (let $t = 0; $t < yt.count; $t++) yt.setY($t, yt.getY($t) + it(yt.getX($t) / mn + ic / 2, yt.getZ($t) / mn + No / 2));
-    (a(gt), gt.computeVertexNormals());
-    let Tt = new de({ map: lt, color: "#cfcfd0", envMapIntensity: 0.55, roughness: zt, metalness: Rt, side: Wt ? Je : Ps });
-    e(new Pt(gt, Wt ? Tt : [Tt, new de({ color: at, roughness: zt, metalness: Rt })]));
-    let Bt = G.map(($t) => $t[0]),
-      Nt = G.map(($t) => $t[1]),
-      ue = Math.min(...Bt),
-      jt = Math.max(...Bt),
-      ne = Math.min(...Nt),
-      ce = Math.max(...Nt);
-    l.push(($t, Q) => ($t >= ue && $t <= jt && Q >= ne && Q <= ce && Zb(G, $t, Q) ? it($t, Q) + K : 0));
-  }
-  let h = (G, K) => 0.03 * Math.sin(G * 0.017 + 1) * Math.sin(K * 0.013);
-  (c(Yb, 0.01, (G, K) => 0.13 + h(G, K) + 0.22 * _0((G - 430) / 100, 0, 1) ** 2 * _0((330 - K) / 115, 0, 1) ** 2, i, {
-    grid: 24,
-    rough: 0.85,
-  }),
-    c(qb, 0.05, (G, K) => 0.24 + 6e-4 * (K - 590), s, { side: "#5c5c60" }),
-    c(nc(Wb), 0.03, (G, K) => 0.2 + 35e-5 * (K - 420), s, { side: "#f0a23c" }),
-    c(nc(Xb), 0.03, (G, K) => 0.31 + 2e-4 * (150 - G), s, { side: "#f3ead8" }));
-  let u = 0.32,
-    d = 0.6;
-  (c(kb, d, () => u, s, { side: "#3a3a3e", bevel: 0.05, rough: 0.42 }),
-    c(Hb, 0.13, () => u + d - 0.02, s, { side: "#3a3a3e", bevel: 0.03, rough: 0.42 }),
-    c(nc(Gb), 0.13, () => 0.41, r, { side: "#8f9098", bevel: 0.03, rough: 0.3, metal: 0.35 }));
-  let f = (G, K) => (G - 187) * -0.615 + (K - 635) * 0.79;
-  c(nc(nc(Vb)), 0.2, (G, K) => u + d + 0.05 - f(G, K) * mn * 0.13, r, { side: "#8d8e98", bevel: 0.05, rough: 0.35, metal: 0.25 });
-  let _ = new de({ color: "#55565b", metalness: 0.9, roughness: 0.35 });
-  for (let [G, K] of zb) {
-    let it = u + d + 0.012;
-    e(new Pt(new Ci(0.13, 0.15, 0.05, 20), _), !1).position.set(Ui(G), it, Fi(K));
-    for (let at of [0, Math.PI / 2]) {
-      let xt = e(new Pt(new An(0.17, 0.01, 0.03), new si({ color: "#17171a" })), !1);
-      (xt.position.set(Ui(G), it + 0.024, Fi(K)), (xt.rotation.y = at + G));
-    }
-  }
-  {
-    let G = new de({ color: "#e9e9ea", roughness: 0.45 }),
-      K = new Le(),
-      it = new Pt(new tr(0.38, 0.05, 10, 40).rotateX(Math.PI / 2), G);
-    K.add(it);
-    for (let lt = 0; lt < 6; lt++) {
-      let at = new Pt(new An(0.06, 0.07, 0.14), G),
-        xt = (lt / 6) * Math.PI * 2;
-      (at.position.set(Math.sin(xt) * 0.3, 0, Math.cos(xt) * 0.3), (at.rotation.y = xt), K.add(at));
-    }
-    (K.position.set(Ui(403), u + d + 0.01, Fi(497)), K.children.forEach((lt) => (lt.receiveShadow = !0)), t.add(K));
+  for (let G of KIT) {
+    let K = Math.cos(G.turn),
+      it = Math.sin(G.turn);
+    l.push((lt, at) => {
+      let xt = Ui(lt) - G.x,
+        zt = Fi(at) - G.z,
+        Rt = (xt * K - zt * it) / (G.w + 0.1),
+        Wt = (xt * it + zt * K) / (G.l + 0.1);
+      return Rt ** 4 + Wt ** 4 < 1 ? 0.06 + G.h * Math.sqrt(1 - (Rt ** 4 + Wt ** 4) * 0.45) : 0;
+    });
   }
   let y = 84,
     m = 112,
@@ -30643,20 +30432,6 @@ function a2({ tex: n }) {
   };
   let j = new Pt(k, F);
   ((j.renderOrder = 2), t.add(j));
-  let J = (G, K, it, lt, at) => {
-    let xt = new an((it - G) * mn, (lt - K) * mn, 28, 28).rotateX(-Math.PI / 2).translate(Ui((G + it) / 2), 0, Fi((K + lt) / 2)),
-      zt = xt.attributes.position;
-    if (at)
-      for (let Rt = 0; Rt < zt.count; Rt++) {
-        let Wt = (zt.getX(Rt) - Ui((G + it) / 2)) / (((it - G) * mn) / 2),
-          Zt = (zt.getZ(Rt) - Fi((K + lt) / 2)) / (((lt - K) * mn) / 2);
-        (zt.setX(Rt, Ui((G + it) / 2) + (Wt * Math.sqrt(1 - (Zt * Zt) / 2) * (it - G) * mn) / 2),
-          zt.setZ(Rt, Fi((K + lt) / 2) + (Zt * Math.sqrt(1 - (Wt * Wt) / 2) * (lt - K) * mn) / 2));
-      }
-    for (let Rt = 0; Rt < zt.count; Rt++) zt.setY(Rt, I(zt.getX(Rt) / mn + ic / 2, zt.getZ(Rt) / mn + No / 2) + 0.03);
-    (a(xt), xt.computeVertexNormals(), e(new Pt(xt, new de({ map: r, roughness: 0.5, side: Je }))));
-  };
-  (J(330, 48, 479, 197, !0), J(33, 98, 160, 136, !1));
   let Y = new Rn({ color: "#dfe1e6", roughness: 0.22, clearcoat: 1, transparent: !0, opacity: 0.62 }),
     W = (G, K, it = Y) => e(new Pt(new Ii(new di(G.map(([lt, at, xt]) => new V(Ui(lt), xt, Fi(at)))), G.length * 14, K, 8), it));
   for (let [G, K] of [
@@ -30739,6 +30514,22 @@ function a2({ tex: n }) {
     ),
     {
       root: t,
+      fill(G) {
+        let K = { envMapIntensity: 0.55 },
+          it = (at, xt) => new de({ ...K, map: n(at), color: "#dcdcde", ...xt }),
+          lt = {
+            pico: it("kit_pico.webp", { roughness: 0.55 }),
+            usb: it("kit_usb.webp", { roughness: 0.4, color: "#ffffff" }),
+            usb_metal: new de({ color: "#c9ccd1", metalness: 1, roughness: 0.25 }),
+            key: it("kit_key.webp", { roughness: 0.45, metalness: 0.35 }),
+            white: new de({ ...K, vertexColors: !0, color: "#e4e5e8", roughness: 0.3 }),
+          };
+        for (let at of KIT)
+          for (let xt of at.names) {
+            let zt = e(new Pt(G(xt), lt[xt] || lt.white));
+            (zt.position.set(at.x, 0.06, at.z), (zt.rotation.y = at.turn), zt.scale.setScalar(at.size || 1));
+          }
+      },
       topAt: (G, K) => {
         let it = G / mn + ic / 2,
           lt = K / mn + No / 2;
@@ -31333,34 +31124,35 @@ var V2 = (n, t) => n && n.x >= t.x && n.x <= t.x + t.w && n.y >= t.y && n.y <= t
   );
   ((e.renderOrder = 1), (e.receiveShadow = !0), dn.add(e), (deskMat = e));
 }
-// room_models.bin: gzip of [length][JSON list][positions, normals, uvs, indices], made from the CC0 originals
-var roomModels = (n) => {
-  oc.itemStart("room");
-  (async () => {
-    let t = await fetch(Mi("room_models.bin")),
-      e = await new Response(t.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(),
-      i = new DataView(e).getUint32(0, !0),
-      s = Object.fromEntries(JSON.parse(new TextDecoder().decode(new Uint8Array(e, 4, i))).map((r) => [r.name, r])),
-      o = 4 + i;
-    n((r) => {
-      let a = s[r],
-        l = a.count,
-        c = new Uint16Array(e, o + a.p, l * 3),
-        h = new Int8Array(e, o + a.n, l * 3),
-        u = new Int16Array(e, o + a.u, l * 2),
-        d = new hn();
-      return (
-        d.setAttribute("position", new Kn(Float32Array.from(c, (f, _) => f * a.scale + a.lo[_ % 3]), 3)),
-        d.setAttribute("normal", new Kn(Float32Array.from(h, (f) => f / 127), 3)),
-        d.setAttribute("uv", new Kn(Float32Array.from(u, (f, _) => (_ % 2 ? 1 - f / 8191 : f / 8191)), 2)),
-        d.setIndex([...new (a.wide ? Uint32Array : Uint16Array)(e, o + a.i, a.tris)]),
-        d
-      );
-    });
-  })()
-    .catch((t) => console.warn("room", t))
-    .finally(() => oc.itemEnd("room"));
-};
+// room_models.bin and kit_models.bin: gzip of [length][JSON list][positions, normals, uvs, indices], made from the originals credited in the README
+var loadModels = (file) => (n) => {
+    oc.itemStart(file);
+    (async () => {
+      let t = await fetch(Mi(file)),
+        e = await new Response(t.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(),
+        i = new DataView(e).getUint32(0, !0),
+        s = Object.fromEntries(JSON.parse(new TextDecoder().decode(new Uint8Array(e, 4, i))).map((r) => [r.name, r])),
+        o = 4 + i;
+      n((r) => {
+        let a = s[r],
+          l = a.count,
+          c = new Uint16Array(e, o + a.p, l * 3),
+          h = new Int8Array(e, o + a.n, l * 3),
+          u = new Int16Array(e, o + a.u, l * 2),
+          d = new hn();
+        (d.setAttribute("position", new Kn(Float32Array.from(c, (f, _) => f * a.scale + a.lo[_ % 3]), 3)),
+          d.setAttribute("normal", new Kn(Float32Array.from(h, (f) => f / 127), 3)),
+          d.setAttribute("uv", new Kn(Float32Array.from(u, (f, _) => (_ % 2 ? 1 - f / 8191 : f / 8191)), 2)));
+        // painted models carry a colour per vertex
+        a.c !== undefined &&
+          d.setAttribute("color", new Kn(Float32Array.from(new Uint8Array(e, o + a.c, l * 3), (f) => ((f / 255 + 0.055) / 1.055) ** 2.4), 3));
+        return (d.setIndex([...new (a.wide ? Uint32Array : Uint16Array)(e, o + a.i, a.tris)]), d);
+      });
+    })()
+      .catch((t) => console.warn(file, t))
+      .finally(() => oc.itemEnd(file));
+  },
+  roomModels = loadModels("room_models.bin");
 var deskRoom = buildRoom(
   {
     Group: Le, Mesh: Pt, Geometry: hn, Attr: Kn, Box: An, Lathe: Tr, Tube: Ii, Curve: di, Plane: an, Ring: Tl, Color: pe, V2: St, V3: V,
@@ -31579,7 +31371,7 @@ var X2 = (n, t, e) => Math.max($r(n, t), $r(n + e, t), $r(n - e, t), $r(n, t + e
       M = [],
       b = [],
       S = a * 2 * qr.print,
-      g = 0.53 - (i - 9.15) / S;
+      g = 0.58 - (i - 9.15) / S;
     for (let Y = 0; Y <= t; Y++)
       for (let W = 0; W < p; W++) {
         let $ = W < m ? W : W - m;
@@ -31624,10 +31416,10 @@ var X2 = (n, t, e) => Math.max($r(n, t), $r(n + e, t), $r(n - e, t), $r(n, t + e
         bumpScale: 0.9,
         sheen: 0.5,
         sheenRoughness: 0.45,
-        sheenColor: new pe("#d9e8ff"),
+        sheenColor: new pe("#5a6070"),
         envMapIntensity: 0.6,
       },
-      U = new Pt(v, [new Rn({ ...C, map: T, color: "#dce0e4" }), new Rn({ ...C, color: "#c6d8ec" })]);
+      U = new Pt(v, [new Rn({ ...C, map: T, color: "#e6e8ec" }), new Rn({ ...C, color: "#14161b" })]);
     (Ss(U), Ke.mesh.add(U), (U.userData.ring = p));
     let O = new Float32Array(t + 1),
       R = new Float32Array(t + 1),
@@ -31890,7 +31682,7 @@ var ac = new V(0, 0.22, -0.62),
     Ia.add(
       new Pt(
         r,
-        new Rn({ color: "#6f9fd4", roughness: 0.8, sheen: 0.3, sheenRoughness: 0.45, sheenColor: new pe("#d9e8ff"), envMapIntensity: 0.6 }),
+        new Rn({ color: "#191b21", roughness: 0.8, sheen: 0.3, sheenRoughness: 0.45, sheenColor: new pe("#5a6070"), envMapIntensity: 0.6 }),
       ),
     ));
   let a = new de({ color: "#eef5fd", roughness: 0.8 }),
@@ -31912,56 +31704,48 @@ var E0 = (n, t, e) => {
   Y2 = () => [E0(0.27, 0.16, 0.05), E0(0.27, 0.16, 0.05), E0(0.27, 0.16, 0.05)],
   Z2 = Y2(),
   $2 = Y2(),
-  I0 = (() => {
-    let e = [],
-      i = [],
-      s = [];
-    for (let a = 0; a < 72; a++) {
-      let o = (a / 72) * Math.PI * 2;
-      s.push([(16 * Math.sin(o) ** 3) / 24, -(13 * Math.cos(o) - 5 * Math.cos(2 * o) - 2 * Math.cos(3 * o) - Math.cos(4 * o)) / 24]);
-    }
-    for (let a of [1, -1])
-      for (let o = 0; o <= 14; o++)
-        for (let [l, c] of s) {
-          let h = Math.sin(((o / 14) * Math.PI) / 2);
-          e.push(l * h, a * 0.27 * Math.cos(((o / 14) * Math.PI) / 2) + 0.27, c * h);
-        }
-    for (let a = 0; a < 2; a++)
-      for (let o = 0; o < 14; o++)
-        for (let l = 0; l < 72; l++) {
-          let c = a * 15 * 72,
-            h = c + o * 72 + l,
-            u = c + o * 72 + ((l + 1) % 72),
-            d = h + 72,
-            f = u + 72;
-          a ? i.push(h, d, u, u, d, f) : i.push(h, u, d, u, f, d);
-        }
-    let r = new hn();
-    return (
-      r.setAttribute("position", new ye(e, 3)),
-      r.setIndex(i),
-      r.computeVertexNormals(),
-      new Pt(r, new de({ color: "#e3e5e9", metalness: 1, roughness: 0.13, envMapIntensity: 1.9, side: Je }))
-    );
+  // The eye on a charm: a small ring that its last chain link goes through
+  charmEye = (n, t, e) => {
+    let i = new Pt(new tr(0.15, 0.045, 10, 28).rotateX(Math.PI / 2), aS);
+    return (i.position.set(0, t, e), n.add(i), (n.userData.eye = i.position), Ss(i), n);
+  },
+  // Lay chain links evenly from one ring to another, each one turned against the one before it
+  spanLinks = (() => {
+    let n = new V(),
+      t = new V(0, 0, 1),
+      e = new vn();
+    return (i, s, r) => {
+      let a = n.copy(r).sub(s).length() || 1e-6,
+        o = Math.min(0.15, a / 4);
+      (n.divideScalar(a),
+        i.forEach((l, c) => {
+          (l.position.copy(s).addScaledVector(n, o + ((a - 2 * o) * c) / (i.length - 1)),
+            l.quaternion.setFromUnitVectors(t, n).multiply(e.setFromAxisAngle(t, c % 2 ? -0.5 : 1.05)));
+        }));
+    };
   })(),
-  L0 = (() => {
-    let n = new ri();
-    for (let t = 0; t < 10; t++) {
-      let e = (t / 10) * Math.PI * 2,
-        i = t % 2 ? 0.34 : 0.74;
-      n[t ? "lineTo" : "moveTo"](Math.sin(e) * i, Math.cos(e) * i);
-    }
-    return (
-      n.closePath(),
+  // the outline of the "alien monster" from Fluent Emoji High Contrast
+  ALIEN = [[[[-0.25,0.464],[-0.214,0.464],[-0.203,0.462],[-0.193,0.457],[-0.185,0.45],[-0.18,0.44],[-0.179,0.429],[-0.179,0.378],[-0.18,0.371],[-0.183,0.366],[-0.187,0.361],[-0.193,0.358],[-0.199,0.357],[-0.25,0.357],[-0.261,0.359],[-0.271,0.364],[-0.279,0.372],[-0.284,0.382],[-0.286,0.393],[-0.286,0.429],[-0.284,0.44],[-0.279,0.45],[-0.271,0.457],[-0.261,0.462],[-0.25,0.464]]],[[[-0.143,-0.465],[-0.107,-0.465],[-0.096,-0.464],[-0.086,-0.458],[-0.078,-0.451],[-0.073,-0.441],[-0.071,-0.43],[-0.071,-0.394],[-0.073,-0.383],[-0.078,-0.373],[-0.086,-0.365],[-0.096,-0.36],[-0.107,-0.358],[-0.194,-0.358],[-0.2,-0.359],[-0.206,-0.362],[-0.21,-0.367],[-0.213,-0.372],[-0.214,-0.379],[-0.214,-0.394],[-0.211,-0.417],[-0.201,-0.436],[-0.185,-0.452],[-0.166,-0.462],[-0.143,-0.465]]],[[[0.071,-0.394],[0.071,-0.43],[0.073,-0.441],[0.078,-0.451],[0.086,-0.458],[0.096,-0.464],[0.107,-0.465],[0.144,-0.465],[0.166,-0.462],[0.186,-0.452],[0.201,-0.437],[0.211,-0.417],[0.214,-0.395],[0.214,-0.379],[0.214,-0.375],[0.213,-0.372],[0.212,-0.369],[0.21,-0.367],[0.208,-0.364],[0.206,-0.362],[0.203,-0.36],[0.2,-0.359],[0.197,-0.358],[0.194,-0.358],[0.107,-0.358],[0.096,-0.36],[0.086,-0.365],[0.078,-0.373],[0.073,-0.383],[0.071,-0.394]]],[[[0.286,0.393],[0.286,0.429],[0.284,0.44],[0.279,0.45],[0.271,0.457],[0.261,0.462],[0.25,0.464],[0.214,0.464],[0.203,0.462],[0.193,0.457],[0.185,0.45],[0.18,0.44],[0.179,0.429],[0.179,0.378],[0.18,0.371],[0.183,0.366],[0.187,0.361],[0.193,0.358],[0.199,0.357],[0.25,0.357],[0.261,0.359],[0.271,0.364],[0.279,0.372],[0.284,0.382],[0.286,0.393]]],[[[0.429,0.177],[0.43,0.189],[0.435,0.199],[0.443,0.206],[0.453,0.211],[0.464,0.213],[0.476,0.211],[0.485,0.206],[0.493,0.199],[0.498,0.189],[0.5,0.177],[0.5,0.035],[0.498,0.023],[0.493,0.014],[0.485,0.006],[0.476,0.001],[0.464,-0.001],[0.449,-0.001],[0.446,-0.001],[0.443,-0.002],[0.44,-0.003],[0.437,-0.005],[0.435,-0.007],[0.432,-0.009],[0.431,-0.012],[0.43,-0.015],[0.429,-0.018],[0.429,-0.021],[0.429,-0.038],[0.425,-0.06],[0.415,-0.079],[0.4,-0.095],[0.38,-0.105],[0.358,-0.108],[0.342,-0.108],[0.339,-0.108],[0.335,-0.109],[0.333,-0.11],[0.33,-0.112],[0.327,-0.114],[0.325,-0.117],[0.324,-0.119],[0.322,-0.122],[0.322,-0.125],[0.321,-0.129],[0.321,-0.287],[0.318,-0.31],[0.308,-0.329],[0.292,-0.345],[0.273,-0.355],[0.25,-0.358],[0.235,-0.358],[0.231,-0.358],[0.228,-0.357],[0.225,-0.356],[0.223,-0.354],[0.22,-0.352],[0.218,-0.35],[0.217,-0.347],[0.215,-0.344],[0.215,-0.341],[0.214,-0.338],[0.214,-0.236],[0.214,-0.233],[0.213,-0.229],[0.212,-0.226],[0.21,-0.224],[0.208,-0.221],[0.206,-0.219],[0.203,-0.218],[0.2,-0.216],[0.197,-0.216],[0.194,-0.215],[-0.194,-0.215],[-0.197,-0.216],[-0.2,-0.216],[-0.203,-0.218],[-0.206,-0.219],[-0.208,-0.221],[-0.21,-0.224],[-0.212,-0.226],[-0.213,-0.229],[-0.214,-0.233],[-0.214,-0.236],[-0.214,-0.338],[-0.215,-0.344],[-0.218,-0.35],[-0.223,-0.354],[-0.228,-0.357],[-0.235,-0.358],[-0.25,-0.358],[-0.273,-0.355],[-0.292,-0.344],[-0.308,-0.329],[-0.318,-0.309],[-0.321,-0.287],[-0.321,-0.129],[-0.322,-0.122],[-0.325,-0.117],[-0.33,-0.112],[-0.335,-0.109],[-0.342,-0.108],[-0.357,-0.108],[-0.38,-0.105],[-0.399,-0.094],[-0.415,-0.079],[-0.425,-0.059],[-0.429,-0.037],[-0.429,-0.021],[-0.43,-0.015],[-0.433,-0.009],[-0.437,-0.005],[-0.443,-0.002],[-0.449,-0.001],[-0.464,-0.001],[-0.476,0.001],[-0.485,0.006],[-0.493,0.014],[-0.498,0.023],[-0.5,0.035],[-0.5,0.177],[-0.498,0.189],[-0.493,0.199],[-0.485,0.206],[-0.476,0.211],[-0.464,0.213],[-0.463,0.213],[-0.452,0.211],[-0.442,0.206],[-0.434,0.199],[-0.429,0.189],[-0.428,0.177],[-0.428,0.126],[-0.426,0.12],[-0.424,0.114],[-0.419,0.11],[-0.414,0.107],[-0.407,0.106],[-0.343,0.106],[-0.337,0.107],[-0.331,0.11],[-0.327,0.114],[-0.323,0.119],[-0.321,0.125],[-0.311,0.161],[-0.292,0.194],[-0.265,0.22],[-0.233,0.238],[-0.195,0.248],[-0.19,0.249],[-0.185,0.252],[-0.182,0.257],[-0.179,0.262],[-0.179,0.268],[-0.179,0.337],[-0.178,0.343],[-0.175,0.349],[-0.17,0.353],[-0.164,0.356],[-0.158,0.357],[-0.147,0.357],[-0.123,0.353],[-0.102,0.343],[-0.086,0.326],[-0.075,0.305],[-0.071,0.281],[-0.071,0.269],[-0.07,0.263],[-0.067,0.257],[-0.063,0.253],[-0.057,0.25],[-0.051,0.249],[0.051,0.249],[0.057,0.25],[0.063,0.253],[0.067,0.257],[0.07,0.263],[0.071,0.269],[0.071,0.283],[0.075,0.307],[0.086,0.327],[0.102,0.343],[0.122,0.353],[0.145,0.357],[0.158,0.357],[0.165,0.356],[0.17,0.353],[0.175,0.349],[0.178,0.343],[0.179,0.337],[0.179,0.268],[0.179,0.262],[0.182,0.257],[0.185,0.252],[0.19,0.249],[0.195,0.248],[0.233,0.238],[0.265,0.22],[0.292,0.194],[0.31,0.161],[0.32,0.124],[0.322,0.118],[0.325,0.113],[0.33,0.109],[0.336,0.107],[0.342,0.106],[0.408,0.106],[0.415,0.107],[0.42,0.11],[0.425,0.114],[0.428,0.12],[0.429,0.126]],[[-0.179,-0.036],[-0.173,-0.035],[-0.167,-0.034],[-0.162,-0.032],[-0.157,-0.029],[-0.153,-0.025],[-0.149,-0.021],[-0.147,-0.016],[-0.144,-0.011],[-0.143,-0.005],[-0.143,0.001],[-0.143,0.071],[-0.145,0.082],[-0.15,0.092],[-0.157,0.1],[-0.167,0.105],[-0.179,0.107],[-0.19,0.105],[-0.2,0.1],[-0.207,0.092],[-0.212,0.082],[-0.214,0.071],[-0.214,0.001],[-0.212,-0.011],[-0.207,-0.021],[-0.2,-0.029],[-0.19,-0.034],[-0.179,-0.036]],[[0.143,0.001],[0.145,-0.011],[0.15,-0.021],[0.157,-0.029],[0.167,-0.034],[0.179,-0.036],[0.19,-0.034],[0.2,-0.029],[0.207,-0.021],[0.212,-0.011],[0.214,0.001],[0.214,0.071],[0.212,0.082],[0.207,0.092],[0.2,0.1],[0.19,0.105],[0.179,0.107],[0.167,0.105],[0.157,0.1],[0.15,0.092],[0.145,0.082],[0.143,0.071]]]],
+  alienCharm = (() => {
+    let n = new Le(),
+      t = 1.45,
+      e = ALIEN.map(([i, ...s]) => {
+        let r = (o) => o.map(([l, c]) => new St(l * t, c * t)),
+          a = new ri(r(i));
+        return ((a.holes = s.map((o) => new ri(r(o)))), a);
+      });
+    n.add(
       new Pt(
-        new xi(n, { depth: 0.08, bevelEnabled: !0, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 4 })
+        new xi(e, { depth: 0.14, bevelEnabled: !0, bevelThickness: 0.05, bevelSize: 0.03, bevelSegments: 4 })
           .rotateX(-Math.PI / 2)
-          .translate(0, 0.06, 0),
-        oS,
-      )
+          .translate(0, 0.05, 0),
+        new de({ color: "#dfe4ec", metalness: 0.6, roughness: 0.28, envMapIntensity: 1.6 }),
+      ),
     );
-  })();
-G0.add(Ia, ko, ...Z2, ...$2, I0, L0);
+    return charmEye(n, 0.12, -0.66);
+  })(),
+  cubeCharm = charmEye(new Le(), 0.54, -0.67);
+G0.add(Ia, ko, ...Z2, ...$2, alienCharm, cubeCharm);
 G0.traverse((n) => n.isMesh && Ss(n));
 var J2 = new Le();
 Ke.mesh.add(J2);
@@ -31979,144 +31763,11 @@ var W0 = new Pt(qo(1.25, 0.12, 0.78), ks),
   ((e.position.z = -0.6), lf.add(n, t, e));
 }
 var $0 = new Pt(qo(0.3, 0.06), ks),
-  or = {
-    w: 5,
-    h: (5 * 479) / 496,
-    t: 0.34,
-    pts: [
-      [0.1895, 0.0459],
-      [0.1613, 0.071],
-      [0.1331, 0.1336],
-      [0.131, 0.1608],
-      [0.1391, 0.1879],
-      [0.1512, 0.1879],
-      [0.1532, 0.1816],
-      [0.1593, 0.1942],
-      [0.1452, 0.1962],
-      [0.1431, 0.2046],
-      [0.0726, 0.2693],
-      [0.0726, 0.2777],
-      [0.0524, 0.309],
-      [0.0242, 0.3716],
-      [0.002, 0.4468],
-      [0, 0.5115],
-      [0.0121, 0.572],
-      [0.0383, 0.6326],
-      [0.0907, 0.6931],
-      [0.1331, 0.7286],
-      [0.1351, 0.762],
-      [0.1431, 0.7745],
-      [0.1573, 0.7871],
-      [0.1673, 0.7871],
-      [0.1915, 0.8017],
-      [0.2016, 0.8017],
-      [0.2319, 0.8539],
-      [0.2681, 0.8914],
-      [0.3125, 0.9186],
-      [0.3266, 0.9207],
-      [0.3468, 0.9332],
-      [0.373, 0.9374],
-      [0.379, 0.9436],
-      [0.4093, 0.9478],
-      [0.4133, 0.9415],
-      [0.4415, 0.9478],
-      [0.4819, 0.9499],
-      [0.4899, 0.9666],
-      [0.5081, 0.9666],
-      [0.5121, 0.9708],
-      [0.5323, 0.9708],
-      [0.5464, 0.9645],
-      [0.5665, 0.977],
-      [0.5665, 0.9875],
-      [0.5726, 0.9958],
-      [0.5847, 0.9958],
-      [0.5867, 0.9791],
-      [0.5927, 0.9979],
-      [0.6129, 0.9979],
-      [0.6331, 0.9916],
-      [0.6431, 0.9812],
-      [0.6512, 0.9603],
-      [0.6472, 0.9415],
-      [0.6774, 0.9374],
-      [0.7379, 0.9081],
-      [0.756, 0.9081],
-      [0.7903, 0.8831],
-      [0.8327, 0.8351],
-      [0.8488, 0.8038],
-      [0.8589, 0.7662],
-      [0.8669, 0.7578],
-      [0.873, 0.7578],
-      [0.877, 0.7516],
-      [0.9153, 0.7516],
-      [0.9335, 0.7453],
-      [0.9577, 0.7223],
-      [0.9597, 0.6931],
-      [0.9617, 0.7161],
-      [0.9758, 0.714],
-      [0.9738, 0.6722],
-      [0.9657, 0.6534],
-      [0.9597, 0.6159],
-      [0.9778, 0.5804],
-      [0.996, 0.5219],
-      [0.998, 0.4384],
-      [0.994, 0.4134],
-      [0.9758, 0.3612],
-      [0.9698, 0.3278],
-      [0.9335, 0.263],
-      [0.879, 0.2088],
-      [0.8145, 0.1712],
-      [0.8226, 0.1482],
-      [0.8226, 0.1211],
-      [0.8125, 0.071],
-      [0.7944, 0.0459],
-      [0.7621, 0.0292],
-      [0.7036, 0.0334],
-      [0.6673, 0.0605],
-      [0.6512, 0.0919],
-      [0.623, 0.0939],
-      [0.5867, 0.0877],
-      [0.5685, 0.0793],
-      [0.5685, 0.0271],
-      [0.5524, 0],
-      [0.4718, 0],
-      [0.4698, 0.0188],
-      [0.4819, 0.0731],
-      [0.4738, 0.0772],
-      [0.4617, 0.0668],
-      [0.4516, 0.0459],
-      [0.4536, 0.0397],
-      [0.4597, 0.0397],
-      [0.4577, 0],
-      [0.4395, 0],
-      [0.4294, 0.0146],
-      [0.4073, 0.0814],
-      [0.377, 0.0835],
-      [0.3306, 0.096],
-      [0.3085, 0.0919],
-      [0.2843, 0.0626],
-      [0.2581, 0.048],
-      [0.2379, 0.0418],
-    ],
-  },
-  uc = new Le();
-{
-  let n = new ri(or.pts.map(([o, l]) => new St((o - 0.5) * or.w, (0.5 - l) * or.h))),
-    t = new Pt(
-      new xi(n, { depth: or.t - 0.08, bevelEnabled: !0, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 3, curveSegments: 4 })
-        .rotateX(-Math.PI / 2)
-        .translate(0, 0.04, 0),
-      new de({ color: "#15151a", roughness: 0.75 }),
-    ),
-    e = new Ar(n).rotateX(-Math.PI / 2),
-    i = e.attributes.position,
-    s = e.attributes.uv;
-  for (let o = 0; o < i.count; o++) s.setXY(o, i.getX(o) / or.w + 0.5, -i.getZ(o) / or.h + 0.5);
-  let r = _r("charm.webp"),
-    a = new Pt(e, new de({ map: r, roughness: 0.55, transparent: !0, alphaTest: 0.5 }));
-  ((a.position.y = or.t + 0.004), Ss(t), (a.receiveShadow = !0), uc.add(t, a));
-}
-J2.add(W0, X0, q0, Y0, Z0, lf, $0, uc);
-Ss(W0, X0, q0, Y0, Z0, $0, ...lf.children);
+  or = { half: 2.3, t: 3.48, reach: 1.15 },
+  uc = charmEye(new Le(), 1.25, -2.02),
+  catLinks = [...Y2(), E0(0.27, 0.16, 0.05)];
+J2.add(W0, X0, q0, Y0, Z0, lf, $0, uc, ...catLinks);
+Ss(W0, X0, q0, Y0, Z0, $0, ...lf.children, ...catLinks);
 var Ln = 0,
   J0 = 0,
   Vo = { up: 6, clip: 4.7 },
@@ -32178,16 +31829,20 @@ function _c() {
     f = Math.max(0.55, Math.sqrt(Math.max(0, 1 - (d / u) ** 2))),
     _ = (I) => (Ln ? Math.max(0, d - (I * Math.min(d, u)) / u) / Ln : 0),
     y = (I) => (Ln ? (I * (1 - f)) / Ln : 0);
-  for (let [I, k, F, j, J, Y] of [
-    [Z2, I0, r(-80 + Da.heart.angle * T0), 1.9, 0.94, 0.74],
-    [$2, L0, r(-121 + Da.star.angle * T0), 2.15, 1.07, 0.24],
+  for (let [I, k, F, J, Y] of [
+    [Z2, alienCharm, r(-62 + Da.heart.angle * T0), 0.94, 0.74],
+    [$2, cubeCharm, r(-124 + Da.star.angle * T0), 1.07, 0.24],
   ]) {
-    let W = h(J, Y).addScaledVector(F, -0.62);
-    (I.forEach(($, ct) =>
-      A0($, W, F, 0.82 + ct * (j - 1.62) * 0.5, 0.12, 0.15, 0.5, ct % 2 ? 0.8 : -0.3, _, y(0.82 + ct * (j - 1.62) * 0.5)),
-    ),
-      A0(k, W, F, j, k === I0 ? 0.29 : 0.03, 0.5, 1, 0, _, y(j)),
-      k.rotateY(Math.PI + (k === L0 ? 0.35 : -0.15)));
+    let W = h(J, Y).addScaledVector(F, -0.62),
+      $ = k.userData.eye,
+      ct = new V(J, 0, Y).applyMatrix4(ko.matrix),
+      G = 1.64 - $.z;
+    (A0(k, W, F, G, 0.04, 0.5, 1, 0, _, y(G)), k.rotateY(Math.PI), k.updateMatrix());
+    let K = $.clone().applyMatrix4(k.matrix),
+      it = K.distanceTo(ct) - 1.16;
+    // never let the chain come up short: draw the charm in by what is missing
+    it > 0 && (k.position.addScaledVector(K.clone().sub(ct).normalize(), -it), k.updateMatrix(), K.copy($).applyMatrix4(k.matrix));
+    spanLinks(I, ct, K);
   }
   let m = r(84 + Da.keys.angle * T0),
     p = h(-1.04, 0.5),
@@ -32218,7 +31873,7 @@ function _c() {
     b(Z0, 3.05, 0.08, 0.28),
     b(lf, 4.1, 0.2, 0.7),
     b($0, 5.15, 0.07, 0.25));
-  let S = 5.5 + or.h / 2,
+  let S = 5.43 + or.reach - uc.userData.eye.z,
     g = p.x + m.x * S,
     v = p.y + m.y * S,
     E = [[0, 0]];
@@ -32232,6 +31887,12 @@ function _c() {
     uc.quaternion
       .setFromUnitVectors(new V(0, 1, 0), new V(-O, 1, -R).normalize())
       .multiply(new vn().setFromAxisAngle(new V(0, 1, 0), Math.atan2(m.x, m.y))));
+  (uc.updateMatrix(), $0.updateMatrix());
+  let I = new V(0, 0, -0.28).applyMatrix4($0.matrix),
+    k = uc.userData.eye.clone().applyMatrix4(uc.matrix),
+    F = k.distanceTo(I) - 1.6;
+  F > 0 && (uc.position.addScaledVector(k.clone().sub(I).normalize(), -F), uc.updateMatrix(), k.copy(uc.userData.eye).applyMatrix4(uc.matrix));
+  spanLinks(catLinks, I, k);
 }
 var Ba = a2({ tex: _r });
 dn.add(Ba.root);
@@ -32271,7 +31932,7 @@ var cup = new Le(),
   ],
   drinkAt = 0,
   drinkBusy = !1;
-icedCoffee.add(...xc.children.slice(1));
+icedCoffee.add(...xc.children);
 {
   let n = drinks[0],
     t = _r(n.first);
@@ -32280,7 +31941,71 @@ icedCoffee.add(...xc.children.slice(1));
     i = { ready: Promise.resolve(), group: icedCoffee };
   ((n.load = () => e), (drinks[1].load = () => i), cup.add(e.group));
 }
-(drinkLift.add(cup), xc.add(drinkLift));
+// The coaster under it. A click on its rim puts the next one there.
+var kitGeometry = null,
+  cast = (n) => (Ss(n), n),
+  coasterTop = new Le(),
+  coasterSlot = new Le(),
+  flatCoaster = (n, t) => {
+    let e = 5.45;
+    return gb(new Tr([nn(0, 0), nn(e - 0.1, 0), nn(e, 0.1), nn(e, t - 0.1), nn(e - 0.03, t - 0.03), nn(e - 0.1, t), nn(e - 0.3, t), nn(0, t)], 96), e, n);
+  },
+  squareCoaster = (n) => {
+    let t = Xo(9.8, 9.8, n, 0.35, 0.08),
+      { position: e, uv: i } = t.attributes;
+    for (let s = 0; s < e.count; s++) i.setXY(s, 0.5 + e.getX(s) / 10, 0.5 - e.getZ(s) / 10);
+    return t;
+  },
+  coasters = [
+    { name: "cork", map: "coaster_cork.webp", top: 0.36, shape: () => kitGeometry("cork"), look: { roughness: 0.9 } },
+    { name: "terrazzo", map: "coaster_terrazzo.webp", top: 0.6, shape: () => flatCoaster(0.49, 0.6), look: { roughness: 0.25 } },
+    { name: "record", map: "coaster_record.webp", top: 0.07, shape: () => kitGeometry("record").scale(0.94, 1, 0.94).translate(-0.6, 0, 1.1), look: { roughness: 0.3, color: "#ffffff", envMapIntensity: 2.2 } },
+    { name: "slate", map: "coaster_slate.webp", top: 0.6, shape: () => squareCoaster(0.6), look: { roughness: 0.8 } },
+    { name: "leather", map: "coaster_leather.webp", top: 0.35, shape: () => flatCoaster(0.49, 0.35), look: { roughness: 0.55 } },
+  ].map((n) => ({
+    ...n,
+    load() {
+      return (n.kept ||= ((t) => ({
+        ready: t.ready,
+        mesh: cast(new Pt(n.shape(), new de({ map: t.map, envMapIntensity: 0.6, ...n.look }))),
+      }))(labelMap(n.map)));
+    },
+  })),
+  coasterAt = 0;
+(drinkLift.add(cup), coasterTop.add(drinkLift), xc.add(coasterSlot, coasterTop));
+async function nextCoaster() {
+  if (drinkBusy || !kitGeometry) return;
+  drinkBusy = !0;
+  try {
+    let n = (coasterAt + 1) % coasters.length,
+      t = coasters[n].load(),
+      e = coasterTop.position.y,
+      i = coasters[n].top - 0.42,
+      s = (r) => (coasterSlot.position.set(r * 26, r * 3, -r * 6), (coasterSlot.rotation.y = r * 2));
+    await t.ready;
+    // Lift the drink, swap what is under it, put the drink back down.
+    (await _i(0.24, (r) => (coasterTop.position.y = e + (5 - e) * r), (r) => 1 - (1 - r) ** 2),
+      await _i(0.3, s, (r) => r * r),
+      coasterSlot.clear(),
+      coasterSlot.add(t.mesh),
+      (coasterAt = n));
+    (await _i(0.42, (r) => s(1 - r), (r) => 1 - (1 - r) ** 3), s(0));
+    (await _i(0.3, (r) => (coasterTop.position.y = 5 + (i - 5) * r), (r) => r * r), (coasterTop.position.y = i));
+    Gs("Coaster under the drink: " + coasters[n].name + ".");
+    coasters[(n + 1) % coasters.length].load();
+  } finally {
+    drinkBusy = !1;
+  }
+}
+loadModels("kit_models.bin")((n) => {
+  kitGeometry = n;
+  let t = (e) => new de({ vertexColors: !0, roughness: e, envMapIntensity: 0.6 });
+  (uc.add(cast(new Pt(n("cat"), t(0.55)))), cubeCharm.add(cast(new Pt(n("cube"), t(0.35)))));
+  Ba.fill(n);
+  let e = coasters[0].load();
+  (oc.itemStart("coaster"), e.ready.finally(() => oc.itemEnd("coaster")));
+  (coasterSlot.add(e.mesh), (coasterTop.position.y = coasters[0].top - 0.42));
+});
 // Turn the front of the can to the camera and stand it a little nearer the middle of the desk.
 function faceDrink() {
   let n = drinks[drinkAt].load().group,
@@ -33136,7 +32861,7 @@ function ag(n, t) {
     o = 0;
   return (
     !Ln && Math.abs(r) < fe.W / 2 + 0.6 && Math.abs(a) < fe.D / 2 + 0.6 && (o = e[13] + r * e[1] + a * e[9] + fe.T + 0.3),
-    Math.hypot(n - Bs.charm.x, t - Bs.charm.z) < 2.9 && (o = Math.max(o, Bs.charm.y + or.t + 0.3)),
+    Math.hypot(n - Bs.charm.x, t - Bs.charm.z) < 2.6 && (o = Math.max(o, Bs.charm.y + or.t + 0.3)),
     o
   );
 }
@@ -33750,6 +33475,7 @@ var nf = new Il(),
       if (n === ws) return "folder";
       if (n === Es) return "phone";
       if (n === ss || n === Ke.root) return "badge";
+      if (n === coasterSlot) return "coaster";
       if (n === xc) return "drink";
       if (n === Ba.root) return "prop";
       if (n === gr.mesh) return "tools";
@@ -33893,7 +33619,9 @@ sn.addEventListener("click", (n) => {
             ? en(tf)
             : t.group === "tools"
               ? en(Sc)
-              : t.group === "drink" && (Gn.hint.classList.add("gone"), nextDrink());
+              : t.group === "drink"
+                ? (Gn.hint.classList.add("gone"), nextDrink())
+                : t.group === "coaster" && (Gn.hint.classList.add("gone"), nextCoaster());
     return;
   }
   if (Qt === "badge") {
@@ -34036,6 +33764,7 @@ for (let n of ["pointerup", "pointercancel"])
 Gn.back.addEventListener("click", () => en(as));
 Gn.reset.addEventListener("click", () => en(as));
 document.querySelector("[data-drink]").addEventListener("click", () => Qt === "home" && nextDrink());
+document.querySelector("[data-coaster]").addEventListener("click", () => Qt === "home" && nextCoaster());
 document
   .querySelectorAll("[data-go]")
   .forEach((n) => n.addEventListener("click", () => en({ laptop: ff, folder: bc, tools: Sc, phone: Fa }[n.dataset.go])));
@@ -34303,6 +34032,8 @@ var Oi = (n, t) => {
       scene: dn,
       coffee: xc,
       nextDrink,
+      nextCoaster,
+      charms: { cat: uc, alien: alienCharm, cube: cubeCharm, catLinks, small: [Z2, $2] },
       laptop: pr,
       folder: ws,
       bag: Ba.root,
