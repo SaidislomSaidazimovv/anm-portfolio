@@ -1,6 +1,6 @@
 // The room around the desk: wall, wooden desk top, monitor, keyboard, PC, lamp, books, plant, posters.
 // Everything here is scenery. One unit is one centimetre; the desk top is y = 0 and the wall is at the back (-z).
-// Books, plant, notebook, glasses, clock, postcards, wood and plaster are CC0 models and textures from
+// Books, plant, notebook, glasses, postcards, wood and plaster are CC0 models and textures from
 // polyhaven.com; the PC, monitor, mouse, lamp and pencils are CC BY models from Sketchfab (see README).
 // The lamp is a real light with a switch; for the room's main light the things here only have soft painted shadows.
 export function buildRoom(kit, tex, keys, models) {
@@ -88,8 +88,8 @@ export function buildRoom(kit, tex, keys, models) {
   plaster.wrapS = plaster.wrapT = kit.repeat;
   const wall = picture(back, new Basic({ map: plaster, color: "#3d4756" }), 1000, 200, at(0, 25, -50), [0, 0, 6.5, 1.3]);
   wall.receiveShadow = false;
-  // light on the wall: the strip behind the monitor and the PC (the lamp's is worked out below)
-  for (const [c, a, x, y, w, h] of [["58,132,255", 0.62, -4, 30, 150, 100], ["96,110,255", 0.4, -74, 24, 100, 90]]) {
+  // light on the wall from the strip behind the monitor (the lamp's and the PC's are worked out below)
+  for (const [c, a, x, y, w, h] of [["58,132,255", 0.62, -4, 30, 150, 100]]) {
     const g = picture(back, glow(c, [[0, a], [0.3, a * 0.62], [0.65, a * 0.16], [1, 0]]), w, h, at(x, y, -49.8 + w / 2000));
     (g.receiveShadow = false), (g.renderOrder = 1);
   }
@@ -146,6 +146,33 @@ export function buildRoom(kit, tex, keys, models) {
   const MOUSE = at(23, 0, -23.5, 0, 0.12);
   shade(back, 23, -23.5, 10, 15);
 
+  // How light sources [x, y, z, direction, candela] that shine like a flat panel light up the wall. The picture holds
+  // the pattern, the material's colour its strength, so it can be dimmed or recoloured without working it out again.
+  function onWall(cx, w, h, from, tint) {
+    const W = 64, H = 40, { g, t } = canvas(W, H), img = g.createImageData(W, H), e = new Float32Array(W * H);
+    let top = 0;
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+      const X = cx - w / 2 + ((i + 0.5) / W) * w, Y = h - ((j + 0.5) / H) * h;
+      let s = 0;
+      for (const [x, y, z, nx, ny, nz, f] of from) {
+        const dx = X - x, dy = Y - y, dz = -50 - z, rr = dx * dx + dy * dy + dz * dz, out = dx * nx + dy * ny + dz * nz;
+        out > 0 && (s += (f * out * -dz) / (rr * rr));
+      }
+      top = Math.max(top, (e[j * W + i] = s * Math.min(1, i / 9, (W - 1 - i) / 9, j / 9)));
+    }
+    for (let i = 0; i < e.length; i++) {
+      const v = e[i] / top, s = v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055;
+      img.data.set([s * 255, s * 255, s * 255, 255], i * 4);
+    }
+    g.putImageData(img, 0, 0), (t.needsUpdate = true);
+    const mat = new Basic({ map: t, transparent: true, depthWrite: false, blending: 2 });
+    // wall colour x light / pi, as the wall itself is drawn as if it had an even light of pi on it
+    mat.userData.full = new Color("#3d4756").multiply(tint).multiplyScalar(top / Math.PI);
+    frame = new Matrix();
+    const p = picture(back, mat, w, h, at(cx, h / 2, -49.85));
+    (p.receiveShadow = false), (p.renderOrder = 1);
+    return mat;
+  }
   // --- lamp: stands by the wall, its shade hangs over the desk
   // Its light is worked out from the model: a round frosted bulb (radius 4.2) sits 4.5 behind the 6.4 wide opening of the
   // shade, which points 37 degrees forward. Seen from 22 degrees off its axis the shade starts to hide the bulb, and from
@@ -160,7 +187,7 @@ export function buildRoom(kit, tex, keys, models) {
   beam.position.copy(bulbAt).applyMatrix4(LAMP);
   beam.target.position.copy(bulbAt).add(axis).applyMatrix4(LAMP);
   beam.castShadow = true;
-  beam.size = BULB.r; // how wide the source is decides how soft its shadows are
+  beam.shadow.radius = BULB.r; // how wide the source is decides how soft its shadows are
   back.add(beam, beam.target);
   // The lit part of the desk sends light back up. Each patch of the desk is a small dim light for the wall behind it.
   const pool = { x: 0, z: 0, flux: 0 };
@@ -174,27 +201,7 @@ export function buildRoom(kit, tex, keys, models) {
       patches.push([x, z, f]), (pool.flux += f), (pool.x += x * f), (pool.z += z * f);
     }
     (pool.x /= pool.flux), (pool.z /= pool.flux);
-    const W = 64, H = 40, w = 150, h = 90, cx = 40, { c, g, t } = canvas(W, H), img = g.createImageData(W, H), e = new Float32Array(W * H);
-    let top = 0;
-    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
-      const X = cx - w / 2 + ((i + 0.5) / W) * w, Y = h - ((j + 0.5) / H) * h;
-      let s = 0;
-      for (const [x, z, f] of patches) { const d = z + 50, rr = (x - X) ** 2 + d * d + Y * Y; s += (f * d * Y) / (rr * rr); }
-      const edge = Math.min(1, i / 9, (W - 1 - i) / 9, j / 9);
-      top = Math.max(top, (e[j * W + i] = (s / Math.PI) * edge));
-    }
-    for (let i = 0; i < e.length; i++) {
-      const v = e[i] / top, s = v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055;
-      img.data.set([s * 255, s * 255, s * 255, 255], i * 4);
-    }
-    g.putImageData(img, 0, 0), (t.needsUpdate = true);
-    const mat = new Basic({ map: t, transparent: true, depthWrite: false, blending: 2 });
-    // wall colour x light / pi, as the wall itself is drawn as if it had an even light of pi on it
-    mat.userData.full = new Color("#3d4756").multiply(BULB.tint).multiplyScalar(top / Math.PI);
-    frame = new Matrix();
-    const p = picture(back, mat, w, h, at(cx, h / 2, -49.85));
-    (p.receiveShadow = false), (p.renderOrder = 1);
-    return mat;
+    return onWall(40, 150, 90, patches.map(([x, z, f]) => [x, 0, z, 0, 1, 0, f / Math.PI]), BULB.tint);
   })();
   // ...and for the things around it, one soft light from under the lit spot (it can't touch the desk itself)
   const fill = new Point(BULB.tint, 0, 90, 2);
@@ -267,8 +274,40 @@ export function buildRoom(kit, tex, keys, models) {
   const PC = at(-72, 0, -32, 0, 1.25);
   shade(back, -72, -32, 28, 54, 1.25);
   frame = PC;
-  picture(back, glow("150,110,255", [[0, 0.42], [0.4, 0.17], [1, 0]]), 40, 32, at(0, 0.05, 30, -Math.PI / 2)).receiveShadow = false;
   picture(back, new Physical({ color: "#0c1a2c", transparent: true, opacity: 0.16, roughness: 0.04, metalness: 0, envMapIntensity: 2, depthWrite: false }), 37.6, 38.6, at(-9.72, 21.9, -1.6, 0, -Math.PI / 2)).receiveShadow = false;
+  // The case lights: every fan is a glowing disc, and its light is a real one. The colour travels slowly up the case, and
+  // the lights below take the colour that their fans have at that moment. Three fans look forward, the glass side lets
+  // the inner ones out, the top ones shine up at the wall. Strength in candela, in centimetres, like the lamp.
+  const LED = { front: 1900, side: 1000, up: 900, wave: 0.011, spread: 0.3, turn: 26 };
+  const hue = { value: 0 };
+  const led = (y, out) => {
+    // the mean colour of a fan at height y: its hues run over `spread`, and its middle is white
+    out.setRGB(0, 0, 0);
+    for (let i = 0; i < 6; i++) C.setHSL((hue.value + y * LED.wave + ((i + 0.5) / 6) * LED.spread) % 1, 1, 0.5), out.add(C);
+    return out.multiplyScalar(0.92 / 6).addScalar(0.08);
+  };
+  const spotFrom = (power, reach, x, y, z, dx, dy, dz, size) => {
+    const s = new Spot("#fff", power, reach, Math.PI / 2, 1, 2);
+    s.position.set(x, y, z).applyMatrix4(PC), s.target.position.set(x + dx, y + dy, z + dz).applyMatrix4(PC);
+    if (size) (s.castShadow = true), (s.shadow.radius = size), s.shadow.mapSize.setScalar(512);
+    back.add(s, s.target);
+    return s;
+  };
+  const caseLights = [
+    { light: spotFrom(LED.front, 80, -0.24, 17, 19.2, 0, 0, 1, 7), y: 17 },
+    { light: spotFrom(LED.side, 80, -11, 20, -2, -1, 0, 0, 9), y: 16 },
+    { light: spotFrom(LED.up, 70, -1.8, 42.5, 0, 0, 1, 0), y: 40 },
+  ];
+  const caseWall = (() => {
+    const from = [[-1.83, 41.5, 10.26, 0, 1, 0, LED.up / 3], [-1.83, 41.5, -11.96, 0, 1, 0, LED.up / 3], [-1.83, 41.5, -0.68, 0, 1, 0, LED.up / 3], [-2.97, 31.88, -20, 0, 0, -1, LED.front / 3]];
+    return onWall(-72, 150, 100, from.map(([x, y, z, a, b, c, f]) => { const p = new V3(x, y, z).applyMatrix4(PC), n = new V3(a, b, c).transformDirection(PC); return [p.x, p.y, p.z, n.x, n.y, n.z, f]; }), new Color("#fff"));
+  })();
+  const tone = new Color();
+  function caseGlow() {
+    for (const { light, y } of caseLights) led(y, light.color);
+    caseWall.color.copy(caseWall.userData.full).multiply(led(38, tone));
+  }
+  caseGlow();
   // the spinning part of each fan: [x, y, z, axis]
   const FANS = [[-0.24, 7.96, 17.83, "z"], [-0.24, 19.79, 17.83, "z"], [-0.24, 31.36, 17.83, "z"], [-2.97, 31.88, -18.14, "z"], [-1.83, 39.3, 10.26, "y"], [-1.83, 39.3, -11.96, "y"], [-1.83, 39.3, -0.68, "y"], [-0.42, 11.68, 8.63, "y"], [-0.42, 11.68, -2.93, "y"], [-0.42, 11.68, -14.49, "y"], [7.34, 26.7, 8.44, "x"], [7.34, 15.37, 8.44, "x"]];
   const FILE = [3, 4, 5, 2, 0, 1, 11, 6, 7, 8, 9, 10]; // the matching meshes in the model file
@@ -337,7 +376,6 @@ export function buildRoom(kit, tex, keys, models) {
     ["pencils", "pencils", root, CUP],
     ["plant", "plant", root, at(-86, 0, -3, 0, 0.6)],
     ["notebook", "notebook", root, NOTEBOOK],
-    ["clock", "clock", back, at(24, 66, -49.6), { arm: 1 }],
     ["glasses", "glasses", root, new Matrix().multiplyMatrices(pile, at(0, 12.73, 7.4, -0.026, -0.1)), { arm: 1 }],
     ["cards", "cards", back, at(-70, 50, -71.7)],
     ...shelf,
@@ -357,7 +395,24 @@ export function buildRoom(kit, tex, keys, models) {
   };
   for (const [, pic, , , look] of list) material(pic, look); // ask for the pictures at once
   const plain = (color, roughness, metalness = 0) => new Standard({ color, roughness, metalness, envMapIntensity: 1.6 });
-  const pcLit = new Basic({ map: tex("room_pc.webp"), side: 2 }), screenMat = new Basic({ map: kit.screen, toneMapped: false, fog: false });
+  const pcLit = new Basic({ map: tex("room_pc.webp"), side: 2 });
+  // the glowing parts keep their brightness and white spots, only the hue follows the case's colour
+  pcLit.onBeforeCompile = (sh) => {
+    sh.uniforms.caseHue = hue;
+    sh.vertexShader = sh.vertexShader.replace("void main() {", "varying float caseY;\nvoid main() {\n  caseY = (modelMatrix * vec4(position, 1.0)).y;");
+    sh.fragmentShader = sh.fragmentShader.replace("void main() {", "varying float caseY;\nuniform float caseHue;\nvoid main() {").replace("#include <map_fragment>", `#include <map_fragment>
+      {
+        vec3 c = diffuseColor.rgb;
+        float hi = max(c.r, max(c.g, c.b)), lo = min(c.r, min(c.g, c.b)), d = hi - lo;
+        if (d > 0.004) {
+          float h = hi == c.r ? (c.g - c.b) / d : hi == c.g ? 2.0 + (c.b - c.r) / d : 4.0 + (c.r - c.g) / d;
+          h = abs(fract(h / 6.0) * 2.0 - 1.0); // there and back, so no seam
+          h = caseHue + caseY * ${LED.wave.toFixed(4)} + h * ${LED.spread.toFixed(2)};
+          diffuseColor.rgb = lo + d * clamp(abs(fract(h + vec3(0.0, 2.0 / 3.0, 1.0 / 3.0)) * 6.0 - 3.0) - 1.0, 0.0, 1.0);
+        }
+      }`);
+  };
+  const screenMat = new Basic({ map: kit.screen, toneMapped: false, fog: false });
   const grille = new Standard({ color: "#101317", roughness: 0.6, alphaMap: tex("room_pc_top.webp"), transparent: true, depthWrite: false, side: 2 });
   grille.alphaMap.colorSpace = "";
   models((get) => {
@@ -372,7 +427,7 @@ export function buildRoom(kit, tex, keys, models) {
     const blocks = (mesh) => ((mesh.castShadow = mesh.userData.lampOnly = true), mesh);
     for (const [name, pic, where, m, look] of list)
       if (name === "lamp") buildLamp(get(name), material(pic, look), add);
-      else { const mesh = add(name, material(pic, look), where, m); /^book|pencils|glasses/.test(name) && blocks(mesh); }
+      else { const mesh = add(name, material(pic, look), where, m); /^book|pencils|glasses|plant|notebook/.test(name) && blocks(mesh); }
     lampBlocks.forEach(blocks);
     blocks(add("mouse", plain("#dfe5ec", 0.42), back, MOUSE));
     add("mouse_dark", plain("#39424e", 0.5), back, MOUSE);
@@ -407,11 +462,12 @@ export function buildRoom(kit, tex, keys, models) {
 
   let screen;
   const eye = new V3();
-  let turn = 0, wait = 0;
+  let turn = 0, wait = 0, pace = 16;
   return {
     root,
     hits: () => (back.visible ? [lampLook.hit, screen].filter(Boolean) : []), // what can be clicked
     screen: {
+      get mesh() { return screen; },
       get shown() { return !!screen && back.visible; },
       at: (v) => v.set(-4, 28.4, -39.6 + back.position.z),
       // where a point of the picture is in the room (for tests)
@@ -437,12 +493,20 @@ export function buildRoom(kit, tex, keys, models) {
         return lampOn;
       },
     },
-    // turns the fans while the PC is on the screen, thirty times a second at most
-    spin(dt, camera) {
+    // Turns the fans and lets the case's colour travel. Thirty times a second while the fans are in view, eight times when
+    // only their light is, and less often on a computer that is slow to draw. `quiet`: only while the fans are in view.
+    spin(dt, camera, quiet) {
+      pace += (dt * 1000 - pace) * 0.08;
       wait += dt;
-      if (!rotors.length || !back.visible || wait < 0.03) return;
+      const gap = pace > 24 ? (pace * 4) / 1000 : 0.03;
+      if (!rotors.length || !back.visible || wait < gap) return;
       eye.setFromMatrixPosition(rotors[1].rotor.matrixWorld).project(camera);
-      if (Math.abs(eye.x) < 1.3 && Math.abs(eye.y) < 1.5 && eye.z < 1) {
+      const seen = Math.abs(eye.x) < 1.3 && Math.abs(eye.y) < 1.5 && eye.z < 1;
+      if (!seen && (quiet || wait < 0.125)) return;
+      const step = Math.min(wait, 0.5);
+      hue.value = (hue.value + step / LED.turn) % 1;
+      caseGlow();
+      if (seen) {
         turn += Math.min(wait, 0.1);
         for (const { rotor, axis, speed } of rotors) rotor.rotation[axis] = turn * speed;
       }

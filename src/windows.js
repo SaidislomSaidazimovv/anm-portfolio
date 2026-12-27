@@ -16,7 +16,8 @@ const LOCK_WALL = "win_hills.webp";
 const BAR = 48;
 
 export function buildWindows({ canvas, url, open, say, person, bio, sheets, tools, links, cv, projects, touch }) {
-  const g = canvas.getContext("2d");
+  const screen = canvas.getContext("2d");
+  let g = screen;
   const last = (a) => a[a.length - 1];
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   let small = false, tall = false, k = 1, W = 1440, H = 626, S = { x: 0, w: 1440 }; // S: the part of the screen a phone shows
@@ -33,14 +34,22 @@ export function buildWindows({ canvas, url, open, say, person, bio, sheets, tool
 
   // --- pictures and type
   const store = new Map();
+  let loaded = 0;
   function image(key, src) {
     let e = store.get(key);
     if (!e) {
       const i = new Image();
       e = { i, ok: false };
       store.set(key, e);
-      i.onload = () => ((e.ok = true), redraw());
       i.src = src();
+      // unpacked in the background, so a big picture never holds up a frame
+      i.decode().then(() => {
+        if (key.startsWith("svg:")) {
+          const c = document.createElement("canvas");
+          (c.width = c.height = 96), c.getContext("2d").drawImage(i, 0, 0, 96, 96), (e.i = c);
+        }
+        (e.ok = true), loaded++, redraw();
+      }, () => {});
     }
     return e.ok ? e.i : null;
   }
@@ -95,23 +104,49 @@ export function buildWindows({ canvas, url, open, say, person, bio, sheets, tool
   const rr = (x, y, w, h, r) => (g.beginPath(), g.roundRect(x, y, w, h, r));
   const fill = (x, y, w, h, r, c) => (rr(x, y, w, h, r), (g.fillStyle = c), g.fill());
   const stroke = (x, y, w, h, r, c, lw = 1) => (rr(x + 0.5, y + 0.5, w - 1, h - 1, r), (g.strokeStyle = c), (g.lineWidth = lw), g.stroke());
+  // window shadows are blurred once, then stretched to any size from their nine parts
+  const blurs = new Map();
   function shadow(x, y, w, h, r, blur, a) {
-    g.save(), (g.shadowColor = `rgba(0,0,0,${a})`), (g.shadowBlur = blur * k), (g.shadowOffsetY = blur * 0.35 * k);
-    fill(x, y, w, h, r, "#000"), g.restore();
+    const key = `${blur} ${a} ${r} ${k}`, m = blur * 1.6, c = m + blur + r + 2, size = c * 2 + 2;
+    let b = blurs.get(key);
+    if (!b) {
+      (b = document.createElement("canvas")).width = b.height = Math.ceil(size * k);
+      const d = b.getContext("2d"), far = size * k * 2;
+      d.scale(k, k), (d.shadowColor = `rgba(0,0,0,${a})`), (d.shadowBlur = blur * k), (d.shadowOffsetX = far), (d.shadowOffsetY = blur * 0.35 * k);
+      d.beginPath(), d.roundRect(m - far / k, m, size - m * 2, size - m * 2, r), d.fill();
+      blurs.set(key, b);
+    }
+    const X = [x - m, x - m + c, x + w + m - c, x + w + m], Y = [y - m, y - m + c, y + h + m - c, y + h + m], U = [0, c * k, (size - c) * k, size * k];
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) (i === 1 && j === 1) || g.drawImage(b, U[i], U[j], U[i + 1] - U[i], U[j + 1] - U[j], X[i], Y[j], X[i + 1] - X[i], Y[j + 1] - Y[j]);
   }
+  // a picture cropped to fill a box; the result is kept at the size it is shown
+  const fitted = new Map();
   function cover(i, x, y, w, h) {
-    const f = Math.max(w / i.width, h / i.height), a = w / f, b = h / f;
-    g.drawImage(i, (i.width - a) / 2, (i.height - b) / 2, a, b, x, y, w, h);
+    const W1 = Math.max(1, Math.round(w * k)), H1 = Math.max(1, Math.round(h * k)), key = `${i.src} ${W1} ${H1}`;
+    let c = fitted.get(key);
+    if (!c) {
+      const f = Math.max(W1 / i.width, H1 / i.height), a = W1 / f, b = H1 / f;
+      ((c = document.createElement("canvas")).width = W1), (c.height = H1);
+      const d = c.getContext("2d");
+      (d.imageSmoothingQuality = "high"), d.drawImage(i, (i.width - a) / 2, (i.height - b) / 2, a, b, 0, 0, W1, H1);
+      fitted.size > 40 && fitted.delete(fitted.keys().next().value);
+    } else fitted.delete(key);
+    fitted.set(key, c);
+    g.drawImage(c, x, y, w, h);
   }
-  // frosted glass: a tiny copy of the wallpaper stretched back up
+  // frosted glass: a tiny copy of the wallpaper stretched back up, kept at full size so drawing it is a plain copy
   const soft = new Map();
+  const piece = (b, x, y, w, h) => {
+    const X = Math.max(0, Math.floor(x * k)), Y = Math.max(0, Math.floor(y * k)), a = Math.min(b.width, Math.ceil((x + w) * k)) - X, c = Math.min(b.height, Math.ceil((y + h) * k)) - Y;
+    a > 0 && c > 0 && g.drawImage(b, X, Y, a, c, X / k, Y / k, a / k, c / k);
+  };
   function frost(key) {
     const i = asset(key);
     if (!i) return null;
     if (!soft.has(key)) {
       let c = document.createElement("canvas"), d;
       (c.width = 300), (c.height = 130), (d = c.getContext("2d")).drawImage(i, 0, 0, 300, 130);
-      for (const [w, h] of [[96, 42], [30, 14], [96, 42], [300, 130]]) {
+      for (const [w, h] of [[96, 42], [30, 14], [96, 42], [300, 130], [canvas.width, canvas.height]]) {
         const n = document.createElement("canvas");
         (n.width = w), (n.height = h), (d = n.getContext("2d")), (d.imageSmoothingQuality = "high"), d.drawImage(c, 0, 0, w, h), (c = n);
       }
@@ -122,7 +157,7 @@ export function buildWindows({ canvas, url, open, say, person, bio, sheets, tool
   function glass(x, y, w, h, r, tint) {
     const b = frost(WALLS[wall][1]);
     g.save(), rr(x, y, w, h, r), g.clip();
-    b ? g.drawImage(b, 0, 0, W, H) : ((g.fillStyle = "#24344e"), g.fillRect(x, y, w, h));
+    b ? piece(b, x, y, w, h) : ((g.fillStyle = "#24344e"), g.fillRect(x, y, w, h));
     (g.fillStyle = tint), g.fillRect(x, y, w, h), g.restore();
   }
 
@@ -348,7 +383,9 @@ export function buildWindows({ canvas, url, open, say, person, bio, sheets, tool
       say("Unlocked. The Windows desktop is open: Projects, Documents, Pictures, Contact, Edge, Visual Studio Code and more.");
     });
   }
-  let fade = 0;
+  let fade = 0, fontsIn = 0;
+  const backdrop = { key: null, c: document.createElement("canvas") };
+  backdrop.g = backdrop.c.getContext("2d");
   function lock() {
     (mode = "lock"), (stage = 0), (slide = 0), (pass = ""), (start = false), (flyout = ctx = null), (hover = over = null), redraw(), say("Locked.");
   }
@@ -358,20 +395,32 @@ export function buildWindows({ canvas, url, open, say, person, bio, sheets, tool
   }
 
   function drawDesk() {
-    const pic = asset(WALLS[wall][1]), area = H - BAR;
-    (g.fillStyle = "#16324f"), g.fillRect(0, 0, W, H), pic && cover(pic, 0, 0, W, H);
+    const area = H - BAR;
     zone("desk", 0, 0, W, H, { click: () => ((picked = null), closeAll()), menu: deskMenu });
-    // icons
     const cw = small ? 78 : 84, ch = small ? 80 : 88, rows = Math.floor((area - 8) / ch);
+    const spot = (i) => [S.x + 6 + ((i / rows) | 0) * cw, 6 + (i % rows) * ch];
     DESK.forEach((f, i) => {
-      const x = S.x + 6 + ((i / rows) | 0) * cw, y = 6 + (i % rows) * ch, id = "d" + i;
-      const hot = zone(id, x, y, cw - 4, ch - 4, { click: () => ((picked = id), closeAll()), dbl: () => openItem(f), menu: () => ((picked = id), [["Open", "open", () => openItem(f)]]) });
-      if (hot || picked === id) fill(x, y, cw - 4, ch - 4, 4, picked === id ? "rgba(255,255,255,.22)" : "rgba(255,255,255,.12)"), picked === id && stroke(x, y, cw - 4, ch - 4, 4, "rgba(255,255,255,.28)");
-      fileIcon(f, x + (cw - 4) / 2 - 21, y + 7, 42);
-      g.save(), (g.shadowColor = "rgba(0,0,0,.9)"), (g.shadowBlur = 5 * k), (g.shadowOffsetY = k);
-      const l = wrap(f.name, cw - 3, 12).slice(0, 2);
-      l.forEach((v, j) => text(v.s.trim(), x + (cw - 4) / 2, y + 62 + j * 14, 12, { a: "center", c: "#fff" })), g.restore();
+      const id = "d" + i;
+      zone(id, ...spot(i), cw - 4, ch - 4, { click: () => ((picked = id), closeAll()), dbl: () => openItem(f), menu: () => ((picked = id), [["Open", "open", () => openItem(f)]]) });
     });
+    // the wallpaper with its icons is painted once and kept until something on it changes
+    const own = (id) => (/^d\d+$/.test(id) ? id : ""), key = [wall, own(picked), own(hover), loaded, fontsIn, k, S.x].join();
+    if (key !== backdrop.key) {
+      backdrop.key = key;
+      (backdrop.c.width = canvas.width), (backdrop.c.height = canvas.height);
+      (g = backdrop.g), g.setTransform(k, 0, 0, k, 0, 0);
+      const pic = asset(WALLS[wall][1]);
+      (g.fillStyle = "#16324f"), g.fillRect(0, 0, W, H), pic && cover(pic, 0, 0, W, H);
+      DESK.forEach((f, i) => {
+        const [x, y] = spot(i), on = picked === "d" + i;
+        if (on || hover === "d" + i) fill(x, y, cw - 4, ch - 4, 4, on ? "rgba(255,255,255,.22)" : "rgba(255,255,255,.12)"), on && stroke(x, y, cw - 4, ch - 4, 4, "rgba(255,255,255,.28)");
+        fileIcon(f, x + (cw - 4) / 2 - 21, y + 7, 42);
+        g.save(), (g.shadowColor = "rgba(0,0,0,.9)"), (g.shadowBlur = 5 * k), (g.shadowOffsetY = k);
+        wrap(f.name, cw - 3, 12).slice(0, 2).forEach((v, j) => text(v.s.trim(), x + (cw - 4) / 2, y + 62 + j * 14, 12, { a: "center", c: "#fff" })), g.restore();
+      });
+      g = screen;
+    }
+    g.drawImage(backdrop.c, 0, 0, W, H);
     for (const w of wins) w.min || drawWin(w);
     drawBar();
     start && drawStart();
@@ -973,6 +1022,6 @@ export function buildWindows({ canvas, url, open, say, person, bio, sheets, tool
       return true;
     },
     launch, lock,
-    fonts: () => redraw(),
+    fonts: () => (fontsIn++, redraw()),
   };
 }

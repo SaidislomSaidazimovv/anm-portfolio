@@ -31,8 +31,6 @@ var Ge = {
   "room_wall.webp": "room_wall.a27a4367.webp",
   "room_plant.webp": "room_plant.c8eedc1e.webp",
   "room_notebook.webp": "room_notebook.cb26a11b.webp",
-  "room_clock.webp": "room_clock.001d45c0.webp",
-  "room_clock_arm.webp": "room_clock_arm.72cde564.webp",
   "room_glasses.webp": "room_glasses.9c327200.webp",
   "room_glasses_arm.webp": "room_glasses_arm.33510ddc.webp",
   "room_cards.webp": "room_cards.8c815a67.webp",
@@ -12695,7 +12693,7 @@ IncidentLight directLight;
 		#undef SPOT_LIGHT_MAP_INDEX
 		#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_SPOT_LIGHT_SHADOWS )
 		spotLightShadow = spotLightShadows[ i ];
-		directLight.color *= ( directLight.visible && receiveShadow ) ? getShadow( spotShadowMap[ i ], spotLightShadow.shadowMapSize, spotLightShadow.shadowIntensity, spotLightShadow.shadowBias, spotLightShadow.shadowRadius, vSpotLightCoord[ i ] ) : 1.0;
+		directLight.color *= ( directLight.visible && receiveShadow && dot( directLight.direction, geometryNormal ) > 0.0 && max( directLight.color.r, max( directLight.color.g, directLight.color.b ) ) > 0.05 ) ? getShadow( spotShadowMap[ i ], spotLightShadow.shadowMapSize, spotLightShadow.shadowIntensity, spotLightShadow.shadowBias, spotLightShadow.shadowRadius, vSpotLightCoord[ i ] ) : 1.0;
 		#endif
 		RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
 	}
@@ -28523,30 +28521,37 @@ function z1({ light: n = !1 } = {}) {
       "float getShadow(",
       `
     #if NUM_SPOT_LIGHT_SHADOWS > 0
-    float getLampShadow( sampler2DShadow m, float bias, vec4 c ) {
-      const float near = 4.6, far = 230.0, half_ = 2.7475, bulb = 4.2;
+    float getLampShadow( sampler2DShadow m, float bulb, vec4 c ) {
+      const float near = 4.6, far = 230.0, half_ = 2.7475;
       if ( c.w <= near ) return 1.0;
       vec2 at = c.xy / c.w;
       vec2 e = abs( at - 0.5 );
       if ( max( e.x, e.y ) > 0.495 ) return 1.0;
-      float z = c.w - 0.12 - bias, wide = bulb / ( z * 2.0 * half_ );
+      float z = c.w - 0.12, wide = bulb / ( z * 2.0 * half_ );
       #define LAMP_DEPTH( d ) ( ( 1.0 / near - 1.0 / ( d ) ) / ( 1.0 / near - 1.0 / far ) )
       float seen = 0.0, sum = 0.0;
-      for ( int k = 0; k < 4; k ++ ) {
-        float d = z * ( 0.985 - 0.13 * float( k ) ), reach = wide * ( 0.05 + 0.17 * float( k ) );
+      // the loops end by a value the driver cannot know beforehand, so it really skips them instead of unrolling them
+      int rings = c.w > near ? ( bulb > 5.0 ? 2 : 4 ) : 0; // the soft light of the PC makes do with fewer
+      float every = bulb > 5.0 ? 2.2 : 1.0;
+      for ( int n = 0; n < rings; n ++ ) {
+        float k = float( n ) * every, d = z * ( 0.985 - 0.13 * k ), reach = wide * ( 0.05 + 0.17 * k );
         for ( int i = 0; i < 4; i ++ ) {
-          float a = float( i ) * 1.5708 + float( k ) * 0.7;
+          float a = float( i ) * 1.5708 + k * 0.7;
           float b = 1.0 - texture( m, vec3( at + vec2( cos( a ), sin( a ) ) * reach, LAMP_DEPTH( d ) ) );
-          sum += b * ( 0.03 + 0.13 * float( k ) ); seen += b;
+          sum += b * ( 0.03 + 0.13 * k ); seen += b;
         }
       }
-      float gap = seen > 0.0 ? sum / seen : 0.03; // share of the way from here to the lamp
+      if ( seen <= 0.0 ) return 1.0; // nothing in the way: most of the desk stops here
+      float all_ = float( rings * 4 ) - 0.01;
+      if ( seen >= all_ ) return 0.0;
+      float gap = sum / seen; // share of the way from here to the lamp
       float soft = max( wide * gap / ( 1.0 - gap ), 0.0011 ), lit = 0.0;
-      for ( int i = 0; i < ${n ? 12 : 20}; i ++ ) {
-        float a = float( i ) * 2.3999632; vec2 o = vec2( cos( a ), sin( a ) ) * sqrt( ( float( i ) + 0.5 ) / ${n ? "12.0" : "20.0"} ) * soft;
+      int taps = seen > 0.0 && seen < all_ ? ( bulb > 5.0 ? 8 : ${n ? 12 : 20} ) : 0;
+      for ( int i = 0; i < taps; i ++ ) {
+        float a = float( i ) * 2.3999632; vec2 o = vec2( cos( a ), sin( a ) ) * sqrt( ( float( i ) + 0.5 ) / float( taps ) ) * soft;
         lit += texture( m, vec3( at + o, LAMP_DEPTH( z - length( o ) / wide * 0.35 ) ) );
       }
-      return lit / ${n ? "12.0" : "20.0"};
+      return lit / float( taps );
     }
     #endif
     float getShadow(`,
@@ -28554,8 +28559,10 @@ function z1({ light: n = !1 } = {}) {
     yb(
       "lights_fragment_begin",
       "getShadow( spotShadowMap[ i ], spotLightShadow.shadowMapSize, spotLightShadow.shadowIntensity, spotLightShadow.shadowBias, spotLightShadow.shadowRadius, vSpotLightCoord[ i ] )",
-      "getLampShadow( spotShadowMap[ i ], spotLightShadow.shadowBias, vSpotLightCoord[ i ] )",
+      "getLampShadow( spotShadowMap[ i ], spotLightShadow.shadowRadius, vSpotLightCoord[ i ] )",
     ),
+    // a spot or point light that doesn't reach this point is not worked out any further
+    (we.lights_fragment_begin = we.lights_fragment_begin.replace(/(#if \( NUM_(?:POINT|SPOT)_LIGHTS > 0 \)[\s\S]*?)RE_Direct\(/g, "$1if ( directLight.visible && dot( directLight.direction, geometryNormal ) > 0.0 && max( directLight.color.r, max( directLight.color.g, directLight.color.b ) ) > 0.0005 ) RE_Direct(")),
     yb(
       "aomap_fragment",
       "#ifdef USE_AOMAP",
@@ -29978,9 +29985,12 @@ function n2({ renderer: n, scene: t, camera: e, light: i, onShade: s }) {
   let g,
     v,
     E,
+    it0 = null, // a material whose picture is redrawn by itself (the big monitor)
+    cam = 0,
+    moving = 0,
     T = (K) => {
       ((g +=
-        (K.opacity * 1009 + (K.emissiveIntensity || 0) * 2003 + (K.color ? K.color.r * 4001 : 0) + (K.map ? K.map.version * 31 : 0)) *
+        (K.opacity * 1009 + (K.emissiveIntensity || 0) * 2003 + (K.color ? K.color.r * 4001 : 0) + (K.map && K !== it0 ? K.map.version * 31 : 0)) *
         (1 + (E % 53))),
         K.alphaTest && K.map && (v += K.map.version * E));
     };
@@ -29994,7 +30004,7 @@ function n2({ renderer: n, scene: t, camera: e, light: i, onShade: s }) {
         lt = K.geometry.attributes.position.version * 131;
       for (let at = 0; at < 15; at++) (at & 3) !== 3 && (lt += Math.round(it[at] * e2) * (at * 6 + 5));
       ((lt *= 1 + (E % 61)), (g += lt), K.castShadow && (v += lt), Array.isArray(K.material) ? K.material.forEach(T) : T(K.material));
-    } else K.isLight && (g += Math.round(K.intensity * 1e3) * 3);
+    } else K.isLight && (g += Math.round(K.intensity * 1e3) * 3 + K.color.r * 7001 + K.color.g * 5003 + K.color.b * 9007);
     for (let it of K.children) C(it);
   }
   function U(K) {
@@ -30041,6 +30051,9 @@ function n2({ renderer: n, scene: t, camera: e, light: i, onShade: s }) {
       (p = !0));
   }
   return {
+    ownPicture(K) {
+      it0 = K;
+    },
     invalidate() {
       ((u = Math.max(u, 1)), o() && ((c = Math.min(c, r.length - 1)), (j = Math.min(j, r.length - 1)), U(r[c])));
     },
@@ -30050,7 +30063,10 @@ function n2({ renderer: n, scene: t, camera: e, light: i, onShade: s }) {
     frame(K, it) {
       (t.updateMatrixWorld(), e.updateMatrixWorld(), (g = v = E = 0), C(t));
       let lt = e.matrixWorld.elements;
-      for (let xt = 0; xt < 15; xt++) g += Math.round(lt[xt] * e2) * (xt * 11 + 3);
+      let eye = 0;
+      for (let xt = 0; xt < 15; xt++) eye += Math.round(lt[xt] * e2) * (xt * 11 + 3);
+      // speed is judged only while the camera moves; slow things like the fans are drawn less often on purpose
+      ((moving = eye !== cam ? moving + 1 : 0), (cam = eye), (g += eye));
       let at = g !== d;
       if ((v !== f && (s?.(), (n.shadowMap.needsUpdate = !0), (f = v), (u = Math.max(u, 1))), !at && !u && it?.on && it.moved)) {
         let xt = K - W;
@@ -30058,7 +30074,7 @@ function n2({ renderer: n, scene: t, camera: e, light: i, onShade: s }) {
           xt < 120 && ((J += xt), ++Y >= 30 && (J / Y > 24 && j < r.length - 1 && j++, (J = Y = 0))),
           U(r[j]),
           p ? n.render(I, e) : (n.render(t, e), G()),
-          it.draw(),
+          it.draw(!0),
           $++,
           (y = j === 0),
           (_ = K));
@@ -30068,7 +30084,7 @@ function n2({ renderer: n, scene: t, camera: e, light: i, onShade: s }) {
         !y && K - _ > 180 && (U(r[0]), n.render(t, e), (p = !1), it?.on && it.draw(), m++, (y = !0));
         return;
       }
-      (at && (c && ((y = !1), U(r[c])), K - _ < 700 && R(K - _, K)),
+      (at && (c && ((y = !1), U(r[c])), moving > 1 && K - _ < 700 && R(K - _, K)),
         (d = g),
         (_ = K),
         u && u--,
@@ -33570,7 +33586,45 @@ async function openPc() {
     Va("pc"),
     pcWin.use(!0),
     await ki(pcView(), 1.4),
+    (pcFar = null),
     Gs(pcWin.locked ? "The computer is locked. Press any key, then type the password." : "The computer is unlocked."));
+}
+// While someone works at the monitor the room around it is a still picture; only the monitor's part of the page is drawn.
+var pcFar = null, // what doesn't touch that part, or is behind the screen
+  pcRect = null;
+function pcDraw(n) {
+  if (!n) return;
+  let t = deskRoom.screen.mesh;
+  if (!pcFar) {
+    let r = new V(),
+      box = (l) => {
+        let c = l.geometry.boundingBox || (l.geometry.computeBoundingBox(), l.geometry.boundingBox),
+          h = [1 / 0, 1 / 0, -1 / 0, -1 / 0, -1 / 0, 1 / 0];
+        for (let u = 0; u < 8; u++) {
+          r.set(u & 1 ? c.max.x : c.min.x, u & 2 ? c.max.y : c.min.y, u & 4 ? c.max.z : c.min.z).applyMatrix4(l.matrixWorld).applyMatrix4(xn.matrixWorldInverse);
+          if (r.z > -1) return null;
+          let g = r.z;
+          r.applyMatrix4(xn.projectionMatrix);
+          let d = ((r.x + 1) / 2) * innerWidth,
+            f = ((r.y + 1) / 2) * innerHeight;
+          h = [Math.min(h[0], d), Math.min(h[1], f), Math.max(h[2], d), Math.max(h[3], f), Math.max(h[4], g), Math.min(h[5], g)];
+        }
+        return h;
+      };
+    let [a, e, i, s, , back] = box(t);
+    pcRect = [Math.max(0, Math.floor(a)), Math.max(0, Math.floor(e)), Math.min(innerWidth, Math.ceil(i)), Math.min(innerHeight, Math.ceil(s))];
+    pcFar = [];
+    dn.traverse((l) => {
+      if (!l.isMesh || l === t || l.isInstancedMesh || !l.geometry.attributes.position) return;
+      let c = box(l);
+      c && (c[2] < pcRect[0] || c[0] > pcRect[2] || c[3] < pcRect[1] || c[1] > pcRect[3] || c[4] < back) && pcFar.push(l);
+    });
+  }
+  let [a, e, i, s] = pcRect,
+    o = pcFar.map((l) => l.layers.mask);
+  for (let l of pcFar) l.layers.mask = 0;
+  (gi.setScissor(a, e, i - a, s - e), gi.setScissorTest(!0), (gi.autoClearColor = !1), gi.render(dn, xn), (gi.autoClearColor = !0), gi.setScissorTest(!1));
+  pcFar.forEach((l, c) => (l.layers.mask = o[c]));
 }
 var pcKeys = Ra("#pc-keys"),
   pcAt = (n) => {
@@ -33966,6 +34020,7 @@ function rp() {
     e = getComputedStyle(Gn.loader);
   ((pc = { t: parseFloat(e.paddingTop) || 0, l: parseFloat(e.paddingLeft) || 0, b: parseFloat(e.paddingBottom) || 0 }),
     mc.invalidate(),
+    (pcFar = null),
     gi.setSize(n, t, !1),
     (xn.aspect = n / t),
     xn.updateProjectionMatrix(),
@@ -34153,11 +34208,13 @@ function wg(n) {
       : (xn.position.copy(Nn.pos), xn.lookAt(Nn.target)));
   sitDown(t);
   deskRoom.clear(Qt === "laptop" && xn.position.z < -6);
-  deskRoom.screen.shown && pcWin.update(n) && (pcArt.t.needsUpdate = !0);
-  $o || deskRoom.spin(t, xn);
+  let atPc = Qt === "pc" && !Un,
+    typed = deskRoom.screen.shown && pcWin.update(n);
+  typed && ((pcArt.t.needsUpdate = !0), mc.ownPicture(deskRoom.screen.mesh.material), atPc || mc.invalidate());
+  $o || atPc || deskRoom.spin(t, xn, Qt !== "home");
   let r = i > 0 && Ms.visible;
   placeSite();
-  (mc.frame(n, { on: r, moved: e || i !== H2, draw: HS }), (H2 = i), requestAnimationFrame(wg));
+  (mc.frame(n, atPc ? { on: !0, moved: typed, draw: pcDraw } : { on: r, moved: e || i !== H2, draw: HS }), (H2 = i), requestAnimationFrame(wg));
 }
 oc.onLoad = async () => {
   dn.traverse((s) => {
