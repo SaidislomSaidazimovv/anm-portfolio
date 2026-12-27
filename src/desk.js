@@ -79,17 +79,16 @@ var Ge = {
   "work/hotspot-2.webp": "work/hotspot-2.92af2f36.webp",
   "work/hotspot-3.webp": "work/hotspot-3.d1908a5a.webp",
   "work/hotspot-4.webp": "work/hotspot-4.ce4d31e2.webp",
-  "work/mirror-1.webp": "work/mirror-1.af27d886.webp",
-  "work/mirror-2.webp": "work/mirror-2.62ef4f8c.webp",
-  "work/candy-1.webp": "work/candy-1.5e32c52c.webp",
-  "work/candy-2.webp": "work/candy-2.e77ea040.webp",
-  "work/mirror-p1.webp": "work/mirror-p1.d4dffc7a.webp",
-  "work/mirror-p2.webp": "work/mirror-p2.34ac3563.webp",
-  "work/mirror-p3.webp": "work/mirror-p3.08e5b955.webp",
-  "work/mirror-p4.webp": "work/mirror-p4.36c34cc6.webp",
-  "work/mirror-p5.webp": "work/mirror-p5.76a09e02.webp",
-  "work/candy-p1.webp": "work/candy-p1.99ac38b0.webp",
-  "work/candy-p5.webp": "work/candy-p5.855aed05.webp",
+  "work/mirror-1.webp": "work/mirror-1.ec362801.webp",
+  "work/mirror-2.webp": "work/mirror-2.dd5c759e.webp",
+  "work/candy-1.webp": "work/candy-1.9cad7a00.webp",
+  "work/candy-2.webp": "work/candy-2.658f4e1b.webp",
+  "work/mirror-p1.webp": "work/mirror-p1.559bdaaa.webp",
+  "work/mirror-p2.webp": "work/mirror-p2.825c3eb9.webp",
+  "work/mirror-p3.webp": "work/mirror-p3.6861ca53.webp",
+  "work/mirror-p4.webp": "work/mirror-p4.738fae99.webp",
+  "work/mirror-p5.webp": "work/mirror-p5.d1a5ca69.webp",
+  "work/candy-p5.webp": "work/candy-p5.385d25f5.webp",
   "work/candy-w1.webp": "work/candy-w1.a36b32b4.webp",
   "work/candy-w2.webp": "work/candy-w2.dde74e93.webp",
   "work/candy-w3.webp": "work/candy-w3.a2fd35d9.webp",
@@ -98,33 +97,33 @@ var Ge = {
   "themes/office3d.webp": "themes/office3d.feae9a95.webp",
   "themes/candy3d.webp": "themes/candy3d.beefbf28.webp",
   "themes/bug3d.webp": "themes/bug3d.0df89df3.webp",
-  "work/back-1.webp": "work/back-1.9fcce7f1.webp",
-  "work/back-2.webp": "work/back-2.3aff09e2.webp",
-  "work/back-3.webp": "work/back-3.6c307e28.webp",
-  "work/back-4.webp": "work/back-4.0eddfb77.webp",
-  "work/maze-1.webp": "work/maze-1.5cf8892a.webp",
-  "work/maze-3.webp": "work/maze-3.6aabba48.webp",
-  "work/maze-4.webp": "work/maze-4.1b797550.webp",
-  "work/maze-5.webp": "work/maze-5.fe0fb473.webp",
-  "work/spiral-1.webp": "work/spiral-1.b50bc2bf.webp",
-  "work/spiral-2.webp": "work/spiral-2.bc7e339b.webp",
-  "work/spiral-3.webp": "work/spiral-3.1b5a078d.webp",
-  "work/spiral-4.webp": "work/spiral-4.52ff528e.webp",
-  "work/fly-1.webp": "work/fly-1.c7c1a473.webp",
-  "work/fly-2.webp": "work/fly-2.ece62b99.webp",
-  "work/viz-1.webp": "work/viz-1.02002960.webp",
-  "work/viz-2.webp": "work/viz-2.b8f1a0ed.webp",
-  "work/game-p5.webp": "work/game-p5.1e5439ad.webp",
-  "work/game-p4.webp": "work/game-p4.ace1ed38.webp",
-  "work/game-p2.webp": "work/game-p2.a1eeba6a.webp",
-  "work/fly-p1.webp": "work/fly-p1.ab30d127.webp",
-  "work/fly-p2.webp": "work/fly-p2.92e8115f.webp",
-  "work/fly-p4.webp": "work/fly-p4.4edce255.webp",
-  "work/fly-p5.webp": "work/fly-p5.8756248f.webp",
-  "work/viz-p1.webp": "work/viz-p1.37f036ca.webp",
-  "work/viz-p2.webp": "work/viz-p2.0e6732eb.webp",
-  "work/viz-p3.webp": "work/viz-p3.1118d91e.webp",
-  "work/viz-p5.webp": "work/viz-p5.75ccb0a0.webp",
+  "work/back-1.webp": "work/back-1.feb1d078.webp",
+  "work/back-2.webp": "work/back-2.aae0f5cf.webp",
+  "work/back-3.webp": "work/back-3.7b2530d4.webp",
+  "work/back-4.webp": "work/back-4.4f34f1b3.webp",
+  "work/maze-1.webp": "work/maze-1.44c9867e.webp",
+  "work/maze-3.webp": "work/maze-3.0f283b7e.webp",
+  "work/maze-4.webp": "work/maze-4.7d0b7d9f.webp",
+  "work/maze-5.webp": "work/maze-5.78d5de2a.webp",
+  "work/spiral-1.webp": "work/spiral-1.ad2fba0f.webp",
+  "work/spiral-2.webp": "work/spiral-2.f74fe370.webp",
+  "work/spiral-3.webp": "work/spiral-3.dc957e2c.webp",
+  "work/spiral-4.webp": "work/spiral-4.33dbcdbb.webp",
+  "work/fly-1.webp": "work/fly-1.57e5015c.webp",
+  "work/fly-2.webp": "work/fly-2.21819991.webp",
+  "work/viz-1.webp": "work/viz-1.e7aeb91e.webp",
+  "work/viz-2.webp": "work/viz-2.57697dd4.webp",
+  "work/game-p5.webp": "work/game-p5.d90dc78e.webp",
+  "work/game-p4.webp": "work/game-p4.4b860306.webp",
+  "work/game-p2.webp": "work/game-p2.72b4f1ae.webp",
+  "work/fly-p1.webp": "work/fly-p1.5dabdfc5.webp",
+  "work/fly-p2.webp": "work/fly-p2.1d96ec6c.webp",
+  "work/fly-p4.webp": "work/fly-p4.e1a54906.webp",
+  "work/fly-p5.webp": "work/fly-p5.a96107f1.webp",
+  "work/viz-p1.webp": "work/viz-p1.68c143c9.webp",
+  "work/viz-p2.webp": "work/viz-p2.70eb7c43.webp",
+  "work/viz-p3.webp": "work/viz-p3.6f6af5d1.webp",
+  "work/viz-p5.webp": "work/viz-p5.b50b8ab3.webp",
   "themes/fly3d.webp": "themes/fly3d.30580927.webp",
   "themes/specs3d.webp": "themes/specs3d.75413285.webp",
   "themes/tape3d.webp": "themes/tape3d.44bcbb28.webp",
@@ -25721,8 +25720,8 @@ var rb = 640,
   lb = 40,
   xs = matchMedia("(prefers-reduced-motion: reduce)").matches,
   P1 = 960,
-  I1 = 1440,
-  cb = { words: [9, 30, 1], picture: [16, 20, 0.92], thing: [12, 90, 0.94] },
+  I1 = 1280,
+  cb = { words: [0, 16, 1], picture: [0, 0, 1], thing: [0, 24, 1] },
   L1 = (n, t, e) => n + (t - n) * e;
 function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, say: o = () => {} }) {
   let l = 1920,
@@ -25745,7 +25744,7 @@ function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, s
     },
     x = (A, B, Z, N, L = 0) => {
       let X = Z === "title";
-      ((A.font = `${X && B.last && L ? B.last + " " : ""}${X ? B.weight : Z === "strong" ? B.strong : 400} ${N}px ${X ? B.title : B.body}`),
+      ((A.font = `${X ? B.weight : Z === "strong" ? B.strong : 400} ${N}px ${X ? B.title : B.body}`),
         (A.letterSpacing = (X ? B.tight : -0.012) * N + "px"));
     },
     w = (A, B, Z, N, L, X, nt, ot = "left") => {
@@ -26004,14 +26003,14 @@ function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, s
       Qe = B ? 408 : 474,
       Ie = B ? 440 : 600,
       We = B ? 45 : 79;
-    for (let [, z] of [...N.tour.screens, ...(N.pick?.tiles || [])]) typeof z == "string" && m(z);
+    
     let He = (z, q, st, vt = "words", ut = 0, ft = nt, Ct = {}) => Et.push({ y: z, h: q, draw: st, kind: vt, x: [ut, ft], pad: 14, ...Ct }),
       ze = (z, q, st, vt, ut, ft, Ct) => He(z, q, null, vt, ut, ft, { live: st, ...Ct }),
       hi = N.url ? (/github\.com/.test(N.url) ? "See the code" : "Visit the site") : "Contact me",
       Ce = N.url ? () => i(N.url) : () => r("phone");
     function tn(z, q, st, vt, { size: ut, kind: ft = X, lh: Ct = 1.36, color: Lt = L.soft, mid: Ht }) {
       x(_t, L, ft, ut);
-      let dt = (Ht ? b : M)(_t, z, vt),
+      let dt = (Ht || ft === "title" ? b : M)(_t, z, vt),
         wt = Ct * ut,
         te = (mt, Jt, Ft) => {
           (x(mt, L, ft, ut, Ft), w(mt, Jt, q, st + Ft * wt, wt, ut, Lt, Ht ? "center" : "left"));
@@ -26069,7 +26068,7 @@ function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, s
           st,
           Ht,
           (It, se) => {
-            (ft || T(It, L, "button", L.accent[0], q, st, te, Ht, L.round), Gt(It, se.warm(vt), ft ? L.ink : L.accent[1]));
+            (ft || S(It, L.accent[0], q, st, te, Ht, Math.min(L.round, Ht / 2)), Gt(It, se.warm(vt), ft ? L.ink : L.accent[1]));
           },
           "words",
           q,
@@ -26130,593 +26129,210 @@ function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, s
         ),
         Fn(hi, nt - We, B ? 11 : 20, "nav-link", Ce, { plain: !0 }));
     }
-    let ee;
+    let ee, Jo;
+    // The page itself: a title, the facts, then the blocks listed in `page` (src/projects.js), in that order.
+    let cw = nt - 2 * We,
+      gap = B ? 24 : 28,
+      small = 16 * (B ? 1.38 : 1),
+      text = (z, q, st, vt, ut = ve, ft = L.soft, Ct = X) => tn(z, q, st, vt, { size: ut, kind: Ct, lh: 1.45, color: ft });
+    function shot(z, q, st, vt, ut, ft) {
+      m(z);
+      He(
+        st,
+        ut,
+        (Ct) => {
+          let Lt = m(z);
+          (Ct.save(), ie(Ct, q, st, vt, ut, ft), Ct.clip(), (Ct.fillStyle = L.tray), Ct.fillRect(q, st, vt, ut));
+          if (To(Lt)) {
+            let Ht = Math.max(vt / Lt.naturalWidth, ut / Lt.naturalHeight),
+              dt = Lt.naturalWidth * Ht;
+            ((Ct.imageSmoothingQuality = "high"), Ct.drawImage(Lt, q + (vt - dt) / 2, st, dt, Lt.naturalHeight * Ht));
+          }
+          (Ct.restore(),
+            ft && ((Ct.globalAlpha = 0.16), (Ct.strokeStyle = L.ink), (Ct.lineWidth = 1), ie(Ct, q + 0.5, st + 0.5, vt - 1, ut - 1, ft), Ct.stroke(), (Ct.globalAlpha = 1)));
+        },
+        "thing",
+        q,
+        q + vt,
+        { pad: 2 },
+      );
+      return st + ut;
+    }
+    let line = (z, q = We, st = cw) =>
+      He(
+        z,
+        1,
+        (vt) => {
+          ((vt.globalAlpha = 0.22), (vt.fillStyle = L.ink), vt.fillRect(q, z, st, 1), (vt.globalAlpha = 1));
+        },
+        "words",
+        q,
+        q + st,
+        { pad: 2 },
+      );
+    let head = (z, q, st, vt, ut = 0.62) =>
+        tn(z, q, st, vt, { size: he * ut, kind: "title", lh: Math.max(1.08, L.lead), color: L.ink }),
+      cap = (z, q, st, vt) => (z ? text(z, q, st + 14, vt, small) : st);
+    let blocks = {
+      wide(z, q) {
+        ee = cap(q, We, shot(z, We, ee, cw, cw / 1.5, 6), cw * 0.6);
+      },
+      full(z, q) {
+        ee = cap(q, We, shot(z, 0, ee, nt, nt / 1.6, 0), cw * 0.6);
+      },
+      pair(z, q, st = 0.58) {
+        if (B) {
+          (blocks.wide(...z), (ee += 44), blocks.wide(...q));
+          return;
+        }
+        let vt = (cw - gap) * st,
+          ut = cw - gap - vt,
+          ft = Math.max(vt, ut) / 1.5,
+          Ct = cap(z[1], We, shot(z[0], We, ee + ft - vt / 1.5, vt, vt / 1.5, 6), vt * 0.9);
+        ee = Math.max(Ct, cap(q[1], We + vt + gap, shot(q[0], We + vt + gap, ee + ft - ut / 1.5, ut, ut / 1.5, 6), ut * 0.95));
+      },
+      phones(...z) {
+        let q = B ? 24 : 44,
+          st = Math.min(B ? 400 : 330, (cw - q * (z.length - 1)) / z.length),
+          vt = ee;
+        z.forEach(([ut, ft], Ct) => {
+          let Lt = We + Ct * (st + q);
+          ee = Math.max(ee, cap(ft, Lt, shot(ut, Lt, vt, st, st * 2.164, st * 0.09), st * 0.96));
+        });
+      },
+      row(...z) {
+        let q = B ? 16 : 20,
+          st = (cw - q * (z.length - 1)) / z.length,
+          vt = ee;
+        z.forEach(([ut, ft], Ct) => {
+          let Lt = We + Ct * (st + q);
+          ee = Math.max(ee, cap(ft, Lt, shot(ut, Lt, vt, st, st * 1.5, 6), st));
+        });
+      },
+      text(z, q) {
+        if (B) {
+          (z && (ee = head(z, We, ee, cw) + 16), (ee = text(q, We, ee, cw)));
+          return;
+        }
+        let st = z ? head(z, We, ee, cw * 0.38) : ee;
+        ee = Math.max(st, text(q, We + cw * 0.45, ee + 6, cw * 0.52));
+      },
+      side(z, q, st, vt = "left") {
+        let ut = !N.laptop,
+          ft = B ? (ut ? 380 : cw) : ut ? 340 : cw * 0.6,
+          Ct = ut ? ft * 2.164 : ft / 1.5,
+          Lt = B && !ut,
+          Ht = vt === "left" ? We : We + cw - ft,
+          dt = vt === "left" ? We + ft + (B ? 40 : ut ? 100 : 48) : We,
+          wt = cw - ft - (B ? 40 : ut ? 100 : 48);
+        if (Lt) {
+          ((ee = shot(z, We, ee, cw, Ct, 6) + 26), blocks.text(q, st));
+          return;
+        }
+        let te = head(q, dt, ee + (ut ? 40 : 4), Math.min(wt, 520)) + 16;
+        ee = Math.max(shot(z, Ht, ee, ft, Ct, ut ? ft * 0.09 : 6), text(st, dt, te, Math.min(wt, 500)));
+      },
+    };
     {
       let z = L.picture,
-        q = B && Z > 520,
-        st = q && Z > 800,
-        vt = q ? Math.max(0.5, Math.min(1.35, 840 / z.w, (Z - (st ? 455 : 405)) / z.h)) : B ? 0.72 : 1,
-        ut = z.w * vt,
-        ft = z.h * vt,
-        Ct = fn(N.title, st ? 850 : B ? 620 : 860, Yt * (st ? 1.4 : B ? 1 : 1.12)),
-        Lt = 2 * Ct * L.lead,
-        Ht = B ? 14 : 22,
-        dt = 29 * (B ? 1.2 : 1),
-        wt = 14.5 * ht,
-        te = q ? 96 : B ? 0 : 74,
-        Gt = ft + Ht + Lt + (B ? 16 : 24) + 52 * ht + te;
-      ee = Math.max(B ? 66 : 62, 50 + (Z - 50 - Gt) / 2);
-      {
-        let oe = ee;
-        ze(
-          oe,
-          ft,
-          (Pe) => {
-            let Ue = 1 - Zn((Pe.age - 0.05) / 1.7),
-              ge = Pe.time,
-              re = xs ? 0 : 1;
-            re && Pe.again(0);
-            let Ae = {
-              x: tt - ut / 2,
-              y: oe + Math.sin(ge * 1.15) * 5 * re,
-              w: ut,
-              h: ft,
-              turn: -Ue * 1.1 + Pe.look.x * 0.8 + Math.sin(ge * 0.55) * 0.22 * re + Qn(Pe.top / Z) * 0.7,
-              tip: -Pe.look.y * 0.1,
-            };
-            z.live ? z.live(Pe, Ae) : k(Pe, z, Ae.x, Ae.y, Ae.w, Ae.h, Ae.turn, { tip: Ae.tip, drop: z.drop });
-          },
-          "picture",
-          tt - ut / 2,
-          tt + ut / 2,
-          { far: -0.06 },
-        );
-      }
-      ((ee = tn(N.title, tt, ee + ft + Ht, nt, { size: Ct, kind: "title", lh: L.lead, color: L.ink, mid: !0 })),
-        (ee = Fn(N.url ? N.link : "Ask me about it", tt, ee + (B ? 16 : 24), "proj-" + A, Ce, { mid: !0 })));
-      let It = ee + (B ? 40 : 28),
-        se = N.facts.map(([oe, Pe]) => {
-          x(_t, L, "title", dt * (0.5 + L.size / 2));
-          let Ue = _t.measureText(oe).width;
-          return (x(_t, L, X, wt), Math.max(Ue, _t.measureText(Pe).width));
-        }),
-        mt = B ? 52 : 68,
-        Jt = se.reduce((oe, Pe) => oe + Pe, 0) + mt * 2,
-        Ft = Math.min(1, (nt - (B ? 60 : 480)) / Jt),
-        xe = tt - (Jt * Ft) / 2;
-      (N.facts.forEach(([oe, Pe], Ue) => {
-        let ge = xe + (se[Ue] * Ft) / 2,
-          re = xe - (mt * Ft) / 2,
-          Ae = dt * Ft * (0.5 + L.size / 2);
-        (He(
-          It,
-          56,
-          (Xe) => {
-            (Ue && (Xe.save(), (Xe.globalAlpha = 0.28), (Xe.fillStyle = L.ink), Xe.fillRect(re, It + 4, 1.2, B ? 48 : 42), Xe.restore()),
-              x(Xe, L, "title", Ae),
-              w(Xe, oe, ge, It, 28, Ae, L.ink, "center"),
-              x(Xe, L, X, wt * Ft),
-              w(Xe, Pe, ge, It + (B ? 33 : 30), 20, wt * Ft, L.soft, "center"));
-          },
-          "words",
-          re,
-          xe + se[Ue] * Ft + 4,
-        ),
-          (xe += (se[Ue] + mt) * Ft));
-      }),
-        (ee = Math.max(Z, It + 80)));
-    }
-    let yn = !!N.laptop,
-      Jo;
-    {
-      let z = N.tour.screens,
-        q = $[A];
-      ee = Ne(N.tour.title, tt, ee + 104 * (B ? 0.6 : 1), nt - 40, !0) + 28;
-      let st = 15 * ht,
-        vt = 43 * (B ? 1.25 : 1),
-        ut = 20 * (B ? 1.2 : 1);
-      x(_t, L, "strong", st);
-      let ft = z.map((mt) => _t.measureText(mt[0]).width + 2 * ut),
-        Ct = ft.reduce((mt, Jt) => mt + Jt + 4, 4),
-        Lt = ee,
-        Ht = ft.map((mt, Jt) => tt - Ct / 2 + 4 + ft.slice(0, Jt).reduce((Ft, xe) => Ft + xe + 4, 0));
-      (He(
-        Lt,
-        vt + 8,
-        (mt, Jt) => {
-          let Ft = lt(q),
-            xe = L1(Ht[q.from], Ht[q.n], Ft),
-            oe = L1(ft[q.from], ft[q.n], Ft);
-          (T(mt, L, "tray", L.tray, tt - Ct / 2, Lt, Ct, vt + 8, L.round + 4),
-            T(mt, L, "tab", L.accent[0], xe, Lt + 4, oe, vt, L.round),
-            x(mt, L, "strong", st));
-          let Pe = (ge, re) =>
-              z.forEach((Ae, Xe) => w(ge, Ae[0], Ht[Xe] + ft[Xe] / 2, Lt + 4, vt, st, typeof re == "string" ? re : re(Xe), "center")),
-            Ue = L.trayInk || L.soft;
-          (Pe(mt, (ge) => (Jt.warm("gal-" + ge) > 0.5 ? L.trayInk || L.ink : Ue)),
-            mt.save(),
-            ie(mt, xe, Lt + 4, oe, vt, Math.min(L.round, vt / 2)),
-            mt.clip(),
-            T(mt, L, "tab", L.accent[0], xe, Lt + 4, oe, vt, L.round),
-            Pe(mt, L.accent[1]),
-            mt.restore());
-        },
-        "words",
-        tt - Ct / 2,
-        tt + Ct / 2,
-        {
-          pad: 20,
-          key: (mt) => {
-            let Jt = lt(q);
-            return (Jt < 1 && mt.again(0), `${q.from} ${q.n} ${Jt.toFixed(3)} ${z.map((Ft, xe) => +(mt.warm("gal-" + xe) > 0.5))}`);
-          },
-          hits: (mt) => z.forEach((Jt, Ft) => mt.hit(Ht[Ft], Lt, ft[Ft], vt + 8, "gal-" + Ft, () => K(A, Ft))),
-        },
-      ),
-        (ee += vt + 8 + 17));
-      let dt = B ? 26 : 20,
-        wt = B ? 620 : 458,
-        te = z.map((mt) => (x(_t, L, X, dt), b(_t, mt[2], wt))),
-        Gt = ee,
-        It = dt * 1.3 * 2;
-      (ze(
-        Gt,
-        It,
-        (mt) => {
-          let Jt = lt(q),
-            Ft = (xe, oe) =>
-              mt.art(
-                "cap" + xe,
-                tt - wt / 2 - 20,
-                Gt - 8,
-                wt + 40,
-                It + 16,
-                (Pe) => {
-                  (x(Pe, L, X, dt), te[xe].forEach((Ue, ge) => w(Pe, Ue, wt / 2 + 20, 8 + ge * dt * 1.3, dt * 1.3, dt, L.soft, "center")));
-                },
-                oe,
-              );
-          Jt >= 1
-            ? Ft(q.n)
-            : Jt < 0.5
-              ? Ft(q.from, { alpha: 1 - Jt * 2, blur: Jt * 16 })
-              : Ft(q.n, { alpha: Jt * 2 - 1, blur: (1 - Jt) * 16 });
-        },
-        "words",
-        tt - wt / 2,
-        tt + wt / 2,
-      ),
-        (ee += It + 36));
-      let se = e0[N.tour.figure];
-      if (se) {
-        let [mt, Jt] = B && se.small ? se.small : [se.w, se.h],
-          Ft = tt - mt / 2,
-          xe = ee;
-        ((Jo = { y: Lt, h: xe + Jt - Lt }),
-          ze(
-            xe,
-            Jt,
-            (oe) => {
-              (se.draw(oe, Ft, xe, mt, Jt, yt(L, q, z)), oe.hit(Ft, xe, mt, Jt, "gal-pic", () => K(A, q.n + 1)));
-            },
-            "thing",
-            Ft,
-            Ft + mt,
-          ),
-          (ee += Jt + 20),
-          N.tour.note && (ee = tn(N.tour.note, tt, ee, nt - 60, { size: 15 * ht, mid: !0 })),
-          (ee += B ? 80 : 110));
-      } else {
-        let mt = yn ? (B ? 640 : 860) : B ? 300 : 370,
-          Jt = yn ? Yd(mt) : ql(mt),
-          Ft = tt - mt / 2,
-          xe = ee;
-        ((Jo = { y: Lt, h: xe + Jt - Lt }),
-          ze(
-            xe,
-            Jt,
-            (oe) => {
-              (On(
-                oe,
-                "tour" + yn,
-                Ft,
-                xe,
-                mt,
-                Jt,
-                yn,
-                q,
-                z.map((Pe) => Pe[1]),
-              ),
-                oe.hit(Ft, xe, mt, Jt, "gal-pic", () => K(A, q.n + 1)));
-            },
-            "thing",
-            Ft,
-            Ft + mt,
-          ),
-          (ee += Jt + (B ? 90 : 130)));
-      }
-    }
-    let xr = B ? 240 : 252,
-      Ts = yn && B,
-      D = Ts ? 640 : yn ? 540 : xr,
-      et = yn ? Yd(D) : ql(D),
-      pt = yn ? 20 : 74;
-    if (N.pick) {
-      let z = ct[A],
-        q = N.pick.tiles,
-        st = B ? 108 : 112,
-        vt = B ? 40 : 36,
-        ut = q.length * (st + vt) - vt,
-        ft = yn ? et + 48 + st : et,
-        Ct = Ts ? tt - D / 2 : B ? Be + 20 : Be + pt,
-        Lt = ee + 20;
-      if (Ts) Lt = tn(N.pick.text, tt, Ne(N.pick.title, tt, Lt, nt - 40, !0) + 14, 640, { size: ve, mid: !0 }) + 50;
-      else {
-        let wt = Fe(N.pick.title, Ie, he, "title") + 14 + Fe(N.pick.text, Qe - 40, ve, X);
-        tn(N.pick.text, Re, Ne(N.pick.title, Re, Lt + (ft - wt) / 2, Ie) + 14, Qe - 40, { size: ve });
-      }
+        q = B ? 300 : 370,
+        st = Math.min(q / z.w, q / z.h, 1.1),
+        vt = z.w * st,
+        ut = z.h * st,
+        ft = Yt * (B ? 1.02 : 0.98),
+        Ct = B ? 104 : 116,
+        Lt = nt - We - vt,
+        Ht = cw - vt - (B ? 30 : 70);
       ze(
-        Lt,
-        et,
-        (wt) =>
-          On(
-            wt,
-            "pick",
-            Ct,
-            Lt,
-            D,
-            et,
-            yn,
-            z,
-            q.map((te) => te[1]),
-          ),
-        "thing",
         Ct,
-        Ct + D,
-        { lean: Ts ? 0 : -0.5 },
-      );
-      let Ht = (wt) =>
-          yn ? [Ct + (D - ut) / 2 + wt * (st + vt), Lt + et + 48] : [B ? nt - 53 - st : 1165, Lt + (et - ut) / 2 + wt * (st + vt)],
-        dt = (wt) => {
-          let te = lt(z);
-          return (z.n === wt ? te : 0) + (z.from === wt && z.from !== z.n ? 1 - te : 0);
-        };
-      (q.forEach(([wt, te], Gt) => {
-        let [It, se] = Ht(Gt),
-          mt = "tile-" + Gt,
-          Jt = Math.min(L.round, st * 0.22),
-          Ft = 36,
-          xe = B ? 17 : 15;
-        ze(
-          se,
-          st,
-          (oe) => {
-            let Pe = dt(Gt),
-              Ue = Math.max(Pe, oe.warm(mt) * 0.6);
-            (lt(z) < 1 && oe.again(0),
-              oe.art(
-                "tile" + Gt,
-                It - Ft,
-                se - Ft,
-                st + 2 * Ft,
-                st + 2 * Ft,
-                (ge) => {
-                  (T(ge, L, "tile", L.tile[0], Ft, Ft, st, st, Jt),
-                    ge.save(),
-                    ie(ge, Ft, Ft, st, st, Jt),
-                    ge.clip(),
-                    x(ge, L, "strong", xe),
-                    w(ge, wt, Ft + 13, Ft + 12, 17, xe, L.tile[1]));
-                  let re = m(te);
-                  if (!To(re)) {
-                    ge.restore();
-                    return;
-                  }
-                  let Ae = st * (yn ? 1.02 : 0.62),
-                    Xe = yn ? Ae / 1.5 : st,
-                    rn = yn ? 2 : 8;
-                  (ge.translate(Ft + st * (yn ? 0.17 : 0.3), Ft + st * 0.42),
-                    ge.rotate(-0.1),
-                    (ge.shadowColor = "rgba(0,0,0,.45)"),
-                    (ge.shadowBlur = 14 * ot),
-                    (ge.shadowOffsetY = 4 * ot),
-                    S(ge, "#1a1416", 0, 0, Ae, Xe, rn),
-                    (ge.shadowColor = "transparent"),
-                    ie(ge, 0, 0, Ae, Xe, rn),
-                    ge.clip(),
-                    (ge.imageSmoothingQuality = "high"),
-                    yn
-                      ? ge.drawImage(re, 0, 0, Ae, Xe)
-                      : ge.drawImage(
-                          re,
-                          re.naturalWidth * 0.12,
-                          re.naturalWidth * 0.62,
-                          re.naturalWidth * 0.76,
-                          re.naturalWidth * 1.225,
-                          0,
-                          0,
-                          Ae,
-                          Ae * 1.612,
-                        ),
-                    ge.restore());
-                },
-                { size: 0.95 + Ue * 0.13, alpha: 0.82 + Ue * 0.18, swing: oe.look.x * 0.2, tip: -oe.look.y * 0.12 },
-              ),
-              oe.hit(It, se, st, st, mt, () => it(A, Gt)));
-          },
-          "words",
-          It,
-          It + st,
-        );
-      }),
-        (ee = Lt + ft + 110));
-    }
-    {
-      let z = B ? 132 : 120,
-        q = 14;
-      ee = tn("Made with", tt, ee, nt, { size: ve, mid: !0 }) + 24;
-      let st = N.tools.length,
-        vt = st > 4 ? 3 : st;
-      (N.tools.forEach((ut, ft) => {
-        let Ct = Math.floor(ft / vt),
-          Lt = Math.min(vt, st - Ct * vt),
-          Ht = tt - (Lt * (z + q) - q) / 2 + (ft % vt) * (z + q),
-          dt = ee + Ct * (z + q);
-        He(
-          dt,
-          z,
-          (wt) => {
-            let te = Math.min(L.round, z * 0.22);
-            (T(wt, L, "tile", L.tile[0], Ht, dt, z, z, te), wt.save());
-            let Gt = A1[ut][1],
-              It = (z * 0.46) / 24;
-            (wt.translate(Ht + z * 0.27, dt + z * 0.37),
-              wt.scale(It, It),
-              (wt.shadowColor = "rgba(0,0,0,.3)"),
-              (wt.shadowBlur = 8 * ot),
-              (wt.shadowOffsetY = 3 * ot),
-              (wt.fillStyle = L.tile[1]),
-              wt.fill(new Path2D(Gt)),
-              wt.restore());
-            let se = B ? 18 : 15;
-            do x(wt, L, "strong", se);
-            while (wt.measureText(ut).width > z - 20 && --se > 9);
-            w(wt, ut, Ht + z / 2, dt + 12, 17, se, L.tile[1], "center");
-          },
-          "words",
-          Ht,
-          Ht + z,
-          { pad: 36, face: 0.22 },
-        );
-      }),
-        (ee += Math.ceil(st / vt) * (z + q) + 100));
-    }
-    if (
-      ((N.stories || []).forEach(([z, q, st], vt) => {
-        let ut = e0[st.figure],
-          ft = B ? 390 : 450,
-          Ct = vt % 2 === 0,
-          Lt = Ct ? Be : Re,
-          Ht = yn && !ut,
-          dt = Ht ? D : xr,
-          wt = Ht ? et : ql(xr),
-          te = Ht && Ts ? tt - dt / 2 : Ct ? Re + (B ? 60 : Ht ? -70 : 156) : Be + (Ht ? 20 : 74),
-          Gt = ee + 20;
-        if (Ht && Ts) Gt = tn(q, tt, Ne(z, tt, Gt, nt - 40, !0) + 14, 660, { size: ve, mid: !0 }) + 50;
-        else {
-          let It = Fe(z, Ie, he, "title") + 14 + Fe(q, Qe, ve, X);
-          tn(q, Lt, Ne(z, Lt, Gt + (wt - It) / 2, Ie) + 14, Qe, { size: ve });
-        }
-        (ut
-          ? ze(
-              Gt + (wt - ft) / 2,
-              ft,
-              (It) => ut.draw(It, te + xr / 2 - ft / 2 + (Ct ? -1 : 1) * (B ? 12 : 48), Gt + (wt - ft) / 2, ft, ft, yt(L)),
-              "thing",
-              te + xr / 2 - ft / 2,
-              te + xr / 2 + ft / 2,
-            )
-          : ze(Gt, wt, (It) => On(It, "story" + vt, te, Gt, dt, wt, Ht, null, [st]), "thing", te, te + dt, {
-              lean: Ht && Ts ? 0 : Ct ? 0.5 : -0.5,
-            }),
-          (ee = Gt + wt + (ut ? 20 : Ht ? 110 : 80)));
-      }),
-      N.stories && (ee += 40),
-      N.scores)
-    ) {
-      ((ee = Ne(N.scores.title, tt, ee, nt - 40, !0, he * 0.8) + 14),
-        (ee = tn(N.scores.text, tt, ee, B ? 700 : 620, { size: ve, mid: !0 }) + 50));
-      let z = B ? 84 : 88,
-        q = B ? 280 : 300,
-        st = ee;
-      (N.scores.list.forEach(([vt, ut, ft], Ct) => {
-        let Lt = tt + (Ct - (N.scores.list.length - 1) / 2) * q;
-        x(_t, L, X, 14.5 * ht);
-        let Ht = b(_t, ft, q - 44);
-        He(
-          st,
-          z * 2 + 100,
-          (dt, wt) => {
-            let te = Zn(wt.k * 1.02),
-              Gt = (se, mt, Jt) => {
-                ((dt.strokeStyle = se), (dt.lineWidth = mt), dt.beginPath(), dt.arc(Lt, st + z, z - 10, -Math.PI / 2, Jt), dt.stroke());
-              },
-              It = -Math.PI / 2 + Math.PI * 2 * vt * te + 0.001;
-            ((dt.lineCap = "round"),
-              Gt("rgba(0,0,0,.32)", 19, 7),
-              Gt("rgba(255,255,255,.07)", 15, 7),
-              dt.save(),
-              (dt.shadowColor = "rgba(0,0,0,.45)"),
-              (dt.shadowBlur = 10 * ot),
-              (dt.shadowOffsetY = 3 * ot),
-              Gt(L.ring, 15, It),
-              dt.restore(),
-              dt.save(),
-              dt.translate(0, -3),
-              Gt("rgba(255,255,255,.35)", 3, It),
-              dt.restore(),
-              x(dt, L, "title", 46),
-              w(dt, (vt * te).toFixed(2), Lt, st + z - 25, 50, 46, L.ink, "center"),
-              x(dt, L, "strong", 17 * ht),
-              w(dt, ut, Lt, st + 2 * z + 18, 24, 17 * ht, L.ink, "center"),
-              x(dt, L, X, 14.5 * ht),
-              Ht.forEach((se, mt) => w(dt, se, Lt, st + 2 * z + 48 + mt * 20 * ht, 20 * ht, 14.5 * ht, L.soft, "center")));
-          },
-          "words",
-          Lt - q / 2 + 14,
-          Lt + q / 2 - 14,
-          { key: (dt) => dt.k.toFixed(2) },
-        );
-      }),
-        (ee = tn(N.scores.note, tt, st + 2 * z + (B ? 124 : 112), B ? 720 : 640, { size: 14.5 * ht, lh: 1.5, mid: !0 }) + 110));
-    }
-    if (N.prints) {
-      ((ee = Ne(N.prints.title, tt, ee + 20, nt - 40, !0) + 16),
-        (ee = tn(N.prints.text, tt, ee, B ? 640 : 592, { size: ve, mid: !0 }) + 46));
-      let z = B ? 440 : 470,
-        q = (z - 24) / 1.5,
-        st = q + 12 + 47,
-        vt = tt - (2 * z - 36) / 2,
-        ut = ee,
-        ft = 60;
-      (N.prints.list.forEach(([Ct, Lt], Ht) => {
-        let dt = vt + Ht * (z - 36),
-          wt = ut + Ht * 40;
-        (m(Ct),
-          ze(
-            wt,
-            st,
-            (te) =>
-              te.art(
-                "print" + Ht,
-                dt - ft,
-                wt - ft,
-                z + 2 * ft,
-                st + 2 * ft,
-                (Gt) => {
-                  (Gt.translate(ft, ft), T(Gt, L, "frame", L.frame[0], 0, 0, z, st, Math.min(L.round, 16)));
-                  let It = m(Ct);
-                  ((Gt.fillStyle = "#d9d9d9"),
-                    Gt.fillRect(12, 12, z - 24, q),
-                    (Gt.imageSmoothingQuality = "high"),
-                    To(It) && Gt.drawImage(It, 12, 12, z - 24, q),
-                    x(Gt, L, X, 14 * ht),
-                    w(Gt, Lt, z / 2, q + 24, 21, 14 * ht, L.frame[1], "center"));
-                },
-                {
-                  rot: (L.tilt ? (Ht ? 0.06 : -0.05) : 0) * te.k,
-                  swing: te.look.x * 0.16 + (1 - te.k) * (Ht ? 0.5 : -0.5),
-                  tip: -te.look.y * 0.1 + te.where * 0.2,
-                },
-              ),
-            "thing",
-            dt,
-            dt + z,
-          ));
-      }),
-        (ee += st + 40 + (N.says ? 70 : 90)));
-    }
-    if (N.says) {
-      N.prints || (ee += 30);
-      let z = B ? 390 : 479,
-        q = 40 * (0.45 + L.size * 0.55),
-        st = B ? 22 : 17,
-        vt = ee;
-      (N.says.forEach(([ut, ft], Ct) => {
-        let Lt = N.says.length < 2 ? tt : tt + (Ct ? 1 : -1) * (B ? 218 : 272);
-        vt = Math.max(
-          vt,
-          tn(ft, Lt, tn(ut, Lt, ee, z, { size: q, kind: "title", lh: 1.04, color: L.ink, mid: !0 }) + 12, z - 60, {
-            size: st,
-            lh: 1.45,
-            mid: !0,
-          }),
-        );
-      }),
-        (ee = vt + 130));
-    }
-    {
-      ee = Ne("My other projects", tt, ee, nt, !0) + 44;
-      let z = B ? 1.35 : 1,
-        q = 330 * z,
-        st = 306 * z,
-        vt = q + 24,
-        ut = 26 * z,
-        ft = 56 * z,
-        Ct = t.map((Gt, It) => It).filter((Gt) => Gt !== A),
-        Lt = ee,
-        Ht = 0,
-        dt = 0,
-        wt = 1,
-        te = (Gt) =>
-          xt(at, `card${Gt}${B}`, q + 2 * ft, st + 2 * ft, ot, (It) => {
-            let se = t[Gt],
-              mt = _s[se.theme],
-              Jt = mt.picture,
-              Ft = 33 * z * (0.45 + mt.size * 0.55);
-            for (x(It, mt, "title", Ft); It.measureText(se.name).width > q - 2 * ut && --Ft > 10;) x(It, mt, "title", Ft);
-            It.translate(ft, ft);
-            let xe = Math.min(mt.round, 28) * z;
-            (T(It, mt, "card", mt.card[0], 0, 0, q, st, xe), It.save(), ie(It, 0, 0, q, st, xe), It.clip());
-            let oe = It.createRadialGradient(q * 0.5, st * 0.8, 0, q * 0.5, st * 0.8, q * 0.7);
-            (oe.addColorStop(0, "rgba(255,255,255,.17)"),
-              oe.addColorStop(1, "rgba(255,255,255,0)"),
-              (It.fillStyle = oe),
-              It.fillRect(0, 0, q, st),
-              x(It, mt, "title", Ft),
-              w(It, se.name, ut, 24 * z, Ft * 1.1, Ft, mt.card[1]),
-              x(It, mt, X, 16 * z));
-            let Pe = M(It, se.intro, q - 2 * ut),
-              Ue = 24 * z + Ft * 1.1 + 10 * z;
-            Pe.forEach((Ae, Xe) => w(It, Ae, ut, Ue + Xe * 23 * z, 23 * z, 16 * z, mt.card[2]));
-            let ge = st - Ue - Pe.length * 23 * z - ut * 0.7 - 12 * z,
-              re = Math.min(ge / Jt.h, (q - 2 * ut) / Jt.w);
-            (F(It, mt, (q - Jt.w * re) / 2, st - ut * 0.7 - Jt.h * re, Jt.w * re, Jt.h * re),
-              It.restore(),
-              g(It, q - ut - 13 * z, st - ut - 13 * z, 13 * z, mt.card[1]));
-          });
-      (ze(
-        Lt,
-        st,
+        ut,
         (Gt) => {
-          let It = W(),
-            se = Gt.hover?.startsWith("next-"),
-            mt = Math.min(60, It - dt);
-          ((wt += ((se ? 0 : 1) - wt) * (1 - Math.exp(-mt / 180))), !xs && !Gt.dry && (Ht += mt * 0.031 * wt), (dt = It));
-          let Jt = vt * Ct.length,
-            Ft = (Ht + Gt.top * 0.12) % Jt;
-          for (let xe = 0; xe < Ct.length * 2; xe++) {
-            let oe = 104 + xe * vt - Ft - vt;
-            if (!Gt.dry && (oe > nt + ft || oe + q < -ft)) continue;
-            if (Gt.dry && xe >= Ct.length) break;
-            let Pe = Ct[xe % Ct.length],
-              Ue = Gt.warm("next-" + Pe);
-            Gt.put(te(Pe), oe - ft, Lt - ft - Ue * 10, q + 2 * ft, st + 2 * ft, {
-              size: 1 + Ue * 0.03,
-              swing: ((oe + q / 2) / nt - 0.5) * 0.35 + Ue * Gt.look.x * 0.12,
-              tip: -Ue * Gt.look.y * 0.16,
-            });
-            let ge = Math.max(0, oe),
-              re = Math.min(nt, oe + q);
-            re - ge > 60 && Gt.hit(ge, Lt, re - ge, st, "next-" + Pe, () => s(Pe));
-          }
-          xs || Gt.again(0);
+          let It = 1 - Zn((Gt.age - 0.05) / 1.2);
+          (It > 0.001 && Gt.age < 1.4 && Gt.again(0),
+            k(Gt, z, Lt, Ct, vt, ut, -It * 0.9 + Gt.look.x * 0.8 + Qn(Gt.top / Z) * 0.7, { tip: -Gt.look.y * 0.1, drop: z.drop }));
         },
-        "thing",
-      ),
-        (ee += st + 120));
+        "picture",
+        Lt,
+        Lt + vt,
+      );
+      ee = tn(N.title, We, Ct, Ht, { size: ft, kind: "title", lh: Math.max(1.06, L.lead), color: L.ink }) + 20;
+      ee = text(N.intro, We, ee, Math.min(Ht, 640), ve * 1.02);
+      x(_t, L, "strong", 17 * ht);
+      ee = Fn(N.link, We + _t.measureText(N.link).width + 74 * ht, ee + 26, "proj-" + A, Ce, {});
+      ee = Math.max(ee, Ct + ut) + (B ? 40 : 34);
+      // what it is made with, in one line
+      let dt = 15.5 * ht,
+        wt = We,
+        te = ee;
+      (line(te), x(_t, L, X, dt));
+      N.tools.forEach((Gt) => {
+        let It = _t.measureText(Gt).width + dt * 1.75;
+        wt + It > nt - We && ((wt = We), (te += dt * 2));
+        let se = wt,
+          mt = te + 16;
+        He(
+          mt,
+          dt * 1.5,
+          (Jt) => {
+            (Jt.save(),
+              Jt.translate(se, mt + dt * 0.18),
+              Jt.scale((dt * 1.14) / 24, (dt * 1.14) / 24),
+              (Jt.fillStyle = L.ink),
+              Jt.fill(new Path2D(A1[Gt][1])),
+              Jt.restore(),
+              x(Jt, L, X, dt),
+              w(Jt, Gt, se + dt * 1.6, mt, dt * 1.5, dt, L.soft));
+          },
+          "words",
+          se,
+          se + It,
+        );
+        wt += It + dt * 1.5;
+      });
+      ee = te + 16 + dt * 1.5 + (B ? 44 : 40);
+      Jo = { y: ee, h: Z };
     }
+    (N.page || []).forEach(([z, ...q], st, vt) => {
+      (blocks[z](...q), (ee += (B ? 84 : 104) - (vt[st + 1]?.[0] === z ? 24 : 0)));
+    });
     {
-      let z = 18 * ht;
-      ((ee = Ne(N.fine[0], tt, ee, nt - 40, !0, he * 0.62) + 14),
-        (ee = tn(N.fine[1], tt, ee, B ? 720 : 560, { size: z, lh: 1.5, mid: !0 })),
-        (ee = Fn(N.url ? N.link : "Ask me about it", tt, ee + 30, "end-" + A, Ce, { mid: !0 }) + 110));
+      ee = head("Other things I made", We, ee + 10, cw, 0.5) + 26;
+      let z = B ? 128 : 104;
+      (t.forEach((q, st) => {
+        if (st === A) return;
+        let vt = ee,
+          ut = _s[q.theme],
+          ft = "next-" + st;
+        (line(vt),
+          He(
+            vt + 1,
+            z - 1,
+            (Ct, Lt) => {
+              let Ht = Lt.warm(ft),
+                dt = z - 26,
+                wt = We + dt * 1.35 + 24;
+              (F(Ct, ut, We, vt + 13, dt * 1.35, dt),
+                x(Ct, L, "title", 27 * ht * (0.5 + L.size / 2)),
+                w(Ct, q.name, wt + Ht * 8, vt, B ? z * 0.62 : z, 27 * ht * (0.5 + L.size / 2), L.ink),
+                x(Ct, L, X, small),
+                w(Ct, q.short, B ? wt : We + cw * 0.46, vt + (B ? z * 0.46 : 0), B ? z * 0.42 : z, small, L.soft),
+                g(Ct, nt - We - 16 * ht + Ht * 3, vt + z / 2 - 6 * ht - Ht * 3, 12 * ht, L.ink));
+            },
+            "words",
+            We,
+            nt - We,
+            { key: (Ct) => Ct.warm(ft).toFixed(2), hits: (Ct) => Ct.hit(We, vt, cw, z, ft, () => s(st)) },
+          ),
+          (ee += z));
+      }),
+        line(ee),
+        (ee += 70));
     }
     {
       let z = ee,
         q = 15.5 * ht,
         st = 13.5 * ht,
-        vt = B ? 53 : 254,
+        vt = We,
         ut = [
           ["About", "folder"],
           ["Tools", "tools"],
@@ -26725,7 +26341,7 @@ function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, s
       x(_t, L, "strong", q);
       let ft = ut.map(([dt]) => _t.measureText(dt).width),
         Ct = ft.reduce((dt, wt) => dt + wt, 48),
-        Lt = B ? nt - 53 - Ct : tt + 40 - Ct / 2,
+        Lt = B ? nt - We - Ct : tt + 40 - Ct / 2,
         Ht = ft.map((dt) => {
           let wt = Lt;
           return ((Lt += dt + 24), wt);
@@ -26969,7 +26585,7 @@ function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, s
       (rt.hover = nt),
       Object.assign(Dt, { dry: !1, fade: 1 - ot, mist: ot * 12, zoom: 1 + ot * 0.05 }),
       rt.age < 2.6 && kt(0),
-      ht.back(rt));
+      rt.at(rt.flat(ht.ground), 0, 0, Dt.W, Dt.v));
     let Be = Z < 4,
       Qe = Z > he - 4;
     return (
@@ -27025,7 +26641,7 @@ function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, s
     return ((Dt.dry = !1), X.todo.size || (X.done = u), X.todo.size > 0);
   }
   function Mt(A, B) {
-    for (let Z of [$[A], ct[A]]) {
+    for (let Z of []) {
       let N = { ...Z },
         L = Z === $[A] ? t[A].tour.screens : t[A].pick?.tiles;
       if (L) {
@@ -27042,7 +26658,7 @@ function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, s
     fetchAll: (A) => {
       let B = _s[t[A].theme];
       for (let Z of [B.picture.file, ...(B.needs || [])]) Z && p(Z);
-      for (let [, Z] of [...t[A].tour.screens, ...(t[A].pick?.tiles || [])]) typeof Z == "string" && m(Z);
+      for (let Z of JSON.stringify(t[A].page || []).match(/"[a-z]+-[a-z]?\d"/g) || []) m(JSON.parse(Z));
       d = !1;
     },
     dark: (A) => /^#[0-6]/.test(_s[t[A].theme].ground),
@@ -27051,7 +26667,7 @@ function D1({ layers: n, work: t, badge: e, open: i, show: s, go: r, moved: a, s
       return De;
     },
     calm: xs,
-    slide: (A, B) => K(A, $[A].n + B),
+    slide: () => !1,
     forget: Nt,
     ground: (A) => _s[t[A].theme].ground,
     set span(A) {
@@ -27717,7 +27333,7 @@ void main() {
   pb = `
 uniform sampler2D map; uniform vec4 cellA, cellB, clip, mask; uniform vec2 texel, span; uniform float blend, alpha, blur, lit, round; uniform vec4 ink;
 varying vec2 vUv; varying vec3 vP;
-vec4 cell(vec4 r, vec2 u, float lod) { vec2 e = texel * .5; vec2 q = clamp(r.xy + u * r.zw, r.xy + e, r.xy + r.zw - e); return lod < 0. ? texture2D(map, q) : textureLod(map, q, lod); }
+vec4 cell(vec4 r, vec2 u, float lod) { vec2 e = texel * .5; vec2 q = clamp(r.xy + u * r.zw, r.xy + e, r.xy + r.zw - e); return lod < 0. ? texture2D(map, q, -.6) : textureLod(map, q, lod); }
 vec4 take(vec2 u, float lod) { vec4 a = cell(cellA, u, lod); return blend > .002 ? mix(a, cell(cellB, u, lod), blend) : a; }
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 void main() {
@@ -29666,10 +29282,10 @@ function n2({ renderer: n, scene: t, camera: e, light: i, onShade: s }) {
   let r,
     a = 0;
   function o() {
-    let K = Math.min(devicePixelRatio, 2, Math.max(1, Math.sqrt(88e5 / (innerWidth * innerHeight))));
+    let K = Math.min(Math.max(devicePixelRatio, 1.5), 2, Math.max(1, Math.sqrt(88e5 / (innerWidth * innerHeight))));
     return Math.abs(K - a) < 0.01
       ? !1
-      : ((a = K), (r = [1, 0.8, 0.65, 0.5].map((it) => Math.max(0.7, a * it)).filter((it, lt, at) => !lt || it < at[lt - 1] - 0.05)), !0);
+      : ((a = K), (r = [1, 0.8, 0.65, 0.5].map((it) => Math.max(Math.min(1, devicePixelRatio), a * it)).filter((it, lt, at) => !lt || it < at[lt - 1] - 0.05)), !0);
   }
   o();
   let c =
@@ -32221,7 +31837,7 @@ var K0 = k1({
     H: 1200,
     w: Os,
     h: ts,
-    anisotropy: Math.min(4, za),
+    anisotropy: Math.min(8, za),
     shrink: Math.min(innerWidth, innerHeight) * Math.min(devicePixelRatio, 2) < 900 ? 0.6 : 1,
   }),
   gn = B1({
@@ -33025,7 +32641,7 @@ function B0() {
     return { pos: c.clone().addScaledVector(t, a), target: c };
   }
   let i = n.clone().addScaledVector(e, -ts * 0.035),
-    s = is(Os * 1.1, ts * 1.42);
+    s = is(Os * 1.05, ts * 1.24);
   return {
     pos: i
       .clone()
@@ -33729,7 +33345,7 @@ function rp() {
     let s = B0(),
       r = (Os / (2 * Math.tan(Se.degToRad(xn.fov / 2)) * s.pos.distanceTo(s.target))) * t,
       a = (r * Math.min(devicePixelRatio, 2)) / 1920;
-    ((Sg = 1920 / r), (gn.sharp = Math.round(Se.clamp(a, 0.7, Ee.small ? 1.25 : 1.5) * 4) / 4));
+    ((Sg = 1920 / r), (gn.sharp = Math.round(Se.clamp(a * 1.5, 1, 1.5) * 4) / 4));
   }
   let i = wi().pos.length();
   ((dn.fog.near = i * 1.25),
