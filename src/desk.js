@@ -32726,7 +32726,7 @@ function sg(n) {
           laptop: a(607.9, i - 232.3, -3.7, 0, Math.PI),
           folderOn: a(604, i - 220, 2.25, l),
           coffee: o(),
-          badge: a(320, e - 618, 6),
+          badge: a(415, e - 618, 6),
           phone: a(940, e - 330.4, 7, 0.52),
           bag: a(385, i - 842, 86),
           toolsIn: a(957, e - 338, 6.9, 0.03),
