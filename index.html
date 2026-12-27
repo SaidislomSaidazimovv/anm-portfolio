@@ -27,6 +27,7 @@
 <body data-state="home">
 <canvas id="scene" aria-label="Interactive 3D desk. Drag to look around; use the buttons to open the laptop, the folder, the tools or the phone, or click the ID card to read and flip it."></canvas>
 <div class="vignette" aria-hidden="true"></div>
+<textarea id="pc-keys" aria-hidden="true" tabindex="-1" autocomplete="off" autocapitalize="off" spellcheck="false" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px;resize:none;pointer-events:none"></textarea>
 <nav class="go" aria-label="Desk">
   <button data-go="laptop">Work</button>
   <button data-go="folder">Experience</button>
@@ -34,6 +35,8 @@
   <button data-go="phone">Contact</button>
   <button data-drink>Change the drink</button>
   <button data-coaster>Change the coaster</button>
+  <button data-lamp aria-pressed="true">Desk lamp</button>
+  <button data-go="pc">Computer (locked)</button>
 </nav>
 <button id="back" class="act" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>Back to desk</button>
 <button id="reset" class="act" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4v5.5H9M4 9.5a8.6 8.6 0 1 1-.6 4.2"/></svg>Reset view</button>

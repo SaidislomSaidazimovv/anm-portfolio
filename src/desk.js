@@ -1,6 +1,7 @@
 import { intro as ec, sheets as Do, contactNote as r2, cv as p0, tools as m0, links as g0, me as Wr } from "./content.js";
 import { projects as d0 } from "./projects.js";
 import { buildRoom } from "./room.js";
+import { buildWindows } from "./windows.js";
 const LIVE = !window.NO_FRAMES; // the single-file preview can't load other sites
 const FOOTER = (p) => (p?.sample ? "Sample project from the template" : "\xA9 2026 " + Wr.signature);
 var Ge = {
@@ -35,13 +36,17 @@ var Ge = {
   "room_glasses.webp": "room_glasses.9c327200.webp",
   "room_glasses_arm.webp": "room_glasses_arm.33510ddc.webp",
   "room_cards.webp": "room_cards.8c815a67.webp",
+  "win_hills.webp": "win_hills.a3b8d874.webp",
+  "win_sunset.webp": "win_sunset.a3f7a5ac.webp",
+  "win_coast.webp": "win_coast.5f16ff99.webp",
+  "win_folder.webp": "win_folder.e0ee1e16.webp",
+  "win_bin.webp": "win_bin.2a30511e.webp",
   "room_screen.webp": "room_screen.cfdf1a35.webp",
   "room_lamp.webp": "room_lamp.42dc54a6.webp",
   "room_lamp_arm.webp": "room_lamp_arm.dd935031.webp",
   "room_pencils.webp": "room_pencils.594f33fb.webp",
   "room_pc.webp": "room_pc.be9a0284.webp",
   "room_pc_arm.webp": "room_pc_arm.98528bf8.webp",
-  "room_lamp_lit.webp": "room_lamp_lit.b1f5e650.webp",
   "room_pc_top.webp": "room_pc_top.0bb77f5b.webp",
   "room_books.webp": "room_books.fde0c320.webp",
   "room_models.bin": "room_models.ed7f7c3d.bin",
@@ -10597,6 +10602,19 @@ var Xf = class extends Cl {
     toJSON(t) {
       let e = super.toJSON(t);
       return ((e.object.shadow = this.shadow.toJSON()), (e.object.target = this.target.uuid), e);
+    }
+  };
+// a lamp with a shade: light in a cone, from a source of some size
+var SpotShadow = class extends Cl {
+    constructor() {
+      (super(new ii(140, 1, 4.6, 230)), (this.isSpotLightShadow = !0));
+    }
+  },
+  Spot = class extends mo {
+    constructor(t, e, i = 0, s = Math.PI / 3, r = 0, a = 2) {
+      (super(t, e), (this.isSpotLight = !0), (this.type = "SpotLight"), this.position.copy(qn.DEFAULT_UP), this.updateMatrix());
+      (this.target = new qn()), Object.assign(this, { distance: i, angle: s, penumbra: r, decay: a, map: null, shadow: new SpotShadow() });
+      this.shadow.mapSize.setScalar(matchMedia("(pointer: coarse)").matches ? 1024 : 2048);
     }
   };
 var to = -90,
@@ -28499,6 +28517,45 @@ function z1({ light: n = !1 } = {}) {
     shadow *= texture2D( sunPattern, shadowCoord.xy ).r;
     ` +
         i.slice(r)),
+    // The desk lamp's shadows: look for what stands in the way at a few depths, then blur by how far it is from here,
+    // as a bulb of this size would (near things have sharp shadows, far things soft ones).
+    (we.shadowmap_pars_fragment = we.shadowmap_pars_fragment.replace(
+      "float getShadow(",
+      `
+    #if NUM_SPOT_LIGHT_SHADOWS > 0
+    float getLampShadow( sampler2DShadow m, float bias, vec4 c ) {
+      const float near = 4.6, far = 230.0, half_ = 2.7475, bulb = 4.2;
+      if ( c.w <= near ) return 1.0;
+      vec2 at = c.xy / c.w;
+      vec2 e = abs( at - 0.5 );
+      if ( max( e.x, e.y ) > 0.495 ) return 1.0;
+      float z = c.w - 0.12 - bias, wide = bulb / ( z * 2.0 * half_ );
+      #define LAMP_DEPTH( d ) ( ( 1.0 / near - 1.0 / ( d ) ) / ( 1.0 / near - 1.0 / far ) )
+      float seen = 0.0, sum = 0.0;
+      for ( int k = 0; k < 4; k ++ ) {
+        float d = z * ( 0.985 - 0.13 * float( k ) ), reach = wide * ( 0.05 + 0.17 * float( k ) );
+        for ( int i = 0; i < 4; i ++ ) {
+          float a = float( i ) * 1.5708 + float( k ) * 0.7;
+          float b = 1.0 - texture( m, vec3( at + vec2( cos( a ), sin( a ) ) * reach, LAMP_DEPTH( d ) ) );
+          sum += b * ( 0.03 + 0.13 * float( k ) ); seen += b;
+        }
+      }
+      float gap = seen > 0.0 ? sum / seen : 0.03; // share of the way from here to the lamp
+      float soft = max( wide * gap / ( 1.0 - gap ), 0.0011 ), lit = 0.0;
+      for ( int i = 0; i < ${n ? 12 : 20}; i ++ ) {
+        float a = float( i ) * 2.3999632; vec2 o = vec2( cos( a ), sin( a ) ) * sqrt( ( float( i ) + 0.5 ) / ${n ? "12.0" : "20.0"} ) * soft;
+        lit += texture( m, vec3( at + o, LAMP_DEPTH( z - length( o ) / wide * 0.35 ) ) );
+      }
+      return lit / ${n ? "12.0" : "20.0"};
+    }
+    #endif
+    float getShadow(`,
+    )),
+    yb(
+      "lights_fragment_begin",
+      "getShadow( spotShadowMap[ i ], spotLightShadow.shadowMapSize, spotLightShadow.shadowIntensity, spotLightShadow.shadowBias, spotLightShadow.shadowRadius, vSpotLightCoord[ i ] )",
+      "getLampShadow( spotShadowMap[ i ], spotLightShadow.shadowBias, vSpotLightCoord[ i ] )",
+    ),
     yb(
       "aomap_fragment",
       "#ifdef USE_AOMAP",
@@ -28611,6 +28668,12 @@ function a0({ size: n, marks: t = null, ripple: e = 0, shine: i = 1, rim: s = 0.
       }`,
   });
 }
+// Room things block the lamp but not the main light: for that one they are folded up to nothing.
+function lampOnly(n) {
+  if (!n.userData.lampOnly || n.userData.folds) return;
+  n.userData.folds = !0;
+  n.onBeforeShadow = (t, e, i, s) => s.isOrthographicCamera && n.modelViewMatrix.makeScale(0, 0, 0);
+}
 function W1({ renderer: n, scene: t, camera: e, held: i = () => [] }) {
   if (!n.extensions.has("EXT_color_buffer_float") && !n.extensions.has("EXT_color_buffer_half_float")) return { update() {} };
   let s = 256,
@@ -28695,8 +28758,8 @@ function W1({ renderer: n, scene: t, camera: e, held: i = () => [] }) {
       }
       (t.traverse((I) => {
         if (!I.isMesh && !I.isLine && !I.isPoints) return;
-        if (!I.castShadow) {
-          I.layers.mask && (O.push([I, I.layers.mask]), (I.layers.mask = 0));
+        if (!I.castShadow || I.userData.lampOnly) {
+          lampOnly(I), I.layers.mask && (O.push([I, I.layers.mask]), (I.layers.mask = 0));
           return;
         }
         let k = I.matrixWorld.elements[13];
@@ -31153,13 +31216,34 @@ var loadModels = (file) => (n) => {
       .finally(() => oc.itemEnd(file));
   },
   roomModels = loadModels("room_models.bin");
+// the big monitor: a locked Windows desktop, see windows.js
+var pcArt = Vs(2400, 1044),
+  pcWin = buildWindows({
+    canvas: pcArt.c,
+    url: Mi,
+    open: (n) => np(n),
+    say: (n) => Gs(n),
+    person: Wr,
+    bio: ec,
+    sheets: Do,
+    tools: m0,
+    links: g0,
+    cv: p0,
+    projects: d0,
+    touch: V0,
+  });
+Kl.then(() =>
+  Promise.allSettled(
+    [300, 400, 600].map((n) => new FontFace("Selawik WinUI", sr(`selawik-latin-${n}-normal`), { weight: String(n) }).load().then((t) => document.fonts.add(t))),
+  ).then(pcWin.fonts),
+);
 var deskRoom = buildRoom(
   {
     Group: Le, Mesh: Pt, Geometry: hn, Attr: Kn, Box: An, Lathe: Tr, Tube: Ii, Curve: di, Plane: an, Ring: Tl, Color: pe, V2: St, V3: V,
     Matrix: ke, Euler: qi, Quat: vn, Standard: de, Physical: Rn, Basic: si, repeat: Ri,
     rounded: (n, t, e, i, s, r) => Xo(n, t, e, i, s, r),
     canvas: (n, t) => Vs(n, t),
-    fonts: Kl, hand: bn,
+    fonts: Kl, hand: bn, Spot, Point: Pl, screen: pcArt.t, adapt: (n) => (gi.toneMappingExposure = 1.22 - 0.12 * n),
   },
   _r,
   KEYS,
@@ -33059,6 +33143,7 @@ function cg() {
 function SS() {
   ((Ee = sg(tp())),
     deskRoom.fit(Ee.portrait),
+    pcWin.fit(Ee.small, Ee.portrait),
     lr(pr, Ee.laptop),
     lr(Es, Ee.phone),
     lr(xc, Ee.coffee),
@@ -33252,6 +33337,7 @@ async function en(n) {
   }
 }
 async function as() {
+  Qt === "pc" && (pcWin.use(!1), pcKeys.blur());
   if (Qt === "laptop")
     (gn.powerOff(), await Promise.all([ki(wi(), 1.2), dg(0, 1)]), await ep(ws, Ee.folderOn, 1, 5), await ju(Ee.badge, 0));
   else if (Qt === "folder") {
@@ -33467,6 +33553,63 @@ async function Fa() {
     await Promise.all([fg(Es, ef(Vn, Pn, 1.3, 1.16, -0.35, mi), 0.95, 6), ki(wi(), 0.95)]),
     Gs("Phone picked up. Links: " + g0.map((n) => n.app).join(", ") + "."));
 }
+function switchLamp() {
+  let n = deskRoom.lamp.toggle(_i);
+  document.querySelector("[data-lamp]")?.setAttribute("aria-pressed", n);
+  Gs(n ? "The lamp is on." : "The lamp is off.");
+}
+// the view of someone sitting in front of the big monitor; a tall phone sees the middle of it
+function pcView() {
+  let n = deskRoom.screen.at(new V()),
+    t = Ee.portrait ? is(30, 0) : is(75, 35.5);
+  return { pos: n.clone().add(new V(0, 0, t)), target: n };
+}
+async function openPc() {
+  Qt !== "pc" &&
+    (Qt !== "home" && (await as()),
+    Va("pc"),
+    pcWin.use(!0),
+    await ki(pcView(), 1.4),
+    Gs(pcWin.locked ? "The computer is locked. Press any key, then type the password." : "The computer is unlocked."));
+}
+var pcKeys = Ra("#pc-keys"),
+  pcAt = (n) => {
+    let t = df(n);
+    return t?.target === "pc" ? zo(t.uv, pcArt.c) : null;
+  };
+// a phone shows its keyboard only for a real text field
+function pcFocus() {
+  V0 && (!pcWin.locked && pcWin.typing ? pcKeys.focus({ preventScroll: !0 }) : pcKeys.blur());
+}
+pcKeys.addEventListener("beforeinput", (n) => {
+  n.preventDefault();
+  let t = n.inputType === "deleteContentBackward" ? ["Backspace"] : n.inputType === "insertLineBreak" ? ["Enter"] : [...(n.data || "")];
+  for (let e of t) pcWin.key({ key: e });
+});
+sn.addEventListener("pointerdown", (n) => {
+  if (Qt !== "pc" || Un || n.button) return;
+  let t = pcAt(n);
+  t && pcWin.down(t, n.pointerType === "touch");
+});
+sn.addEventListener("pointermove", (n) => {
+  if (Qt !== "pc" || Un || !(n.buttons || n.pointerType === "touch")) return;
+  let t = pcAt(n);
+  t && pcWin.move(t, n.pointerType === "touch");
+});
+for (let n of ["pointerup", "pointercancel"]) sn.addEventListener(n, () => Qt === "pc" && (pcWin.up(), (ip = null)));
+sn.addEventListener("contextmenu", (n) => {
+  if (Qt !== "pc") return;
+  n.preventDefault();
+  let t = pcAt(n);
+  t && pcWin.menu(t);
+});
+addEventListener(
+  "wheel",
+  (n) => {
+    Qt === "pc" && (n.preventDefault(), pcWin.wheel(n.deltaY * (n.deltaMode ? 32 : 1) * 1.4));
+  },
+  { passive: !1 },
+);
 var nf = new Il(),
   sf = new St(),
   CS = (n) => {
@@ -33479,6 +33622,8 @@ var nf = new Il(),
       if (n === xc) return "drink";
       if (n === Ba.root) return "prop";
       if (n === gr.mesh) return "tools";
+      if (n.userData.target === "lamp") return "lamp";
+      if (n.userData.target === "pc") return "pc";
     }
     return null;
   };
@@ -33486,7 +33631,7 @@ function df(n) {
   let t = sn.getBoundingClientRect();
   (sf.set(((n.clientX - t.left) / t.width) * 2 - 1, -((n.clientY - t.top) / t.height) * 2 + 1), nf.setFromCamera(sf, xn));
   let e = nf
-    .intersectObjects([pr, ws, Es, Ke.root, ss, xc, Ba.root, gr.mesh], !0)
+    .intersectObjects([pr, ws, Es, Ke.root, ss, xc, Ba.root, gr.mesh, ...deskRoom.hits()], !0)
     .find((i) => !(i.object.material?.opacity < 0.5) || i.object.userData.idCard);
   return e
     ? {
@@ -33525,7 +33670,8 @@ function IS(n) {
   let i = null,
     s = !1;
   if (
-    (t && Qt === "laptop" && t.target === "screen" ? ((s = !0), U0(zo(t.uv, gn.canvas))) : U0(null),
+    (Qt === "pc" && pcWin.move(t?.target === "pc" ? zo(t.uv, pcArt.c) : null),
+    t && Qt === "laptop" && t.target === "screen" ? ((s = !0), U0(zo(t.uv, gn.canvas))) : U0(null),
     t && Qt === "phone" && t.target === "phoneScreen" ? Dn.pointer(zo(t.uv, Dn.canvas)) && (e = !0) : Dn.pointer(null),
     (dc = Qt === "folder" && t?.target === "paper" ? t.paper : -1),
     (dc >= 0 || (Qt === "folder" && t?.target === "photo")) && (e = !0),
@@ -33541,6 +33687,10 @@ function IS(n) {
     t?.object === Ze.mesh && !$o && (Qt === "home" || Qt === "badge"))
   ) {
     sn.style.cursor = "grab";
+    return;
+  }
+  if (Qt === "pc" && t?.target === "pc") {
+    sn.style.cursor = pcWin.cursor;
     return;
   }
   sn.style.cursor = s ? "none" : e ? "pointer" : Qt === "home" ? "grab" : "default";
@@ -33621,11 +33771,19 @@ sn.addEventListener("click", (n) => {
               ? en(Sc)
               : t.group === "drink"
                 ? (Gn.hint.classList.add("gone"), nextDrink())
-                : t.group === "coaster" && (Gn.hint.classList.add("gone"), nextCoaster());
+                : t.group === "coaster"
+                  ? (Gn.hint.classList.add("gone"), nextCoaster())
+                  : t.group === "lamp"
+                    ? (Gn.hint.classList.add("gone"), switchLamp())
+                    : t.group === "pc" && en(openPc);
     return;
   }
   if (Qt === "badge") {
     en(t?.card ? Mg : as);
+    return;
+  }
+  if (Qt === "pc") {
+    t?.target === "pc" ? (pcWin.click(zo(t.uv, pcArt.c), n.pointerType === "touch"), pcFocus()) : t?.group === "lamp" ? switchLamp() : en(as);
     return;
   }
   if (Qt === "laptop" && t?.target === "screen") {
@@ -33656,6 +33814,12 @@ sn.addEventListener("click", (n) => {
   (t && t.group === Qt) || en(as);
 });
 addEventListener("keydown", (n) => {
+  if (Qt === "pc" && !n.metaKey && !n.ctrlKey && !n.altKey && n.target !== pcKeys) {
+    if (!Un && pcWin.key(n)) {
+      n.preventDefault();
+      return;
+    }
+  }
   if (n.key === "Escape" && rs >= 0) {
     en(Qu);
     return;
@@ -33765,13 +33929,14 @@ Gn.back.addEventListener("click", () => en(as));
 Gn.reset.addEventListener("click", () => en(as));
 document.querySelector("[data-drink]").addEventListener("click", () => Qt === "home" && nextDrink());
 document.querySelector("[data-coaster]").addEventListener("click", () => Qt === "home" && nextCoaster());
+document.querySelector("[data-lamp]").addEventListener("click", () => Qt === "home" && switchLamp());
 document
   .querySelectorAll("[data-go]")
-  .forEach((n) => n.addEventListener("click", () => en({ laptop: ff, folder: bc, tools: Sc, phone: Fa }[n.dataset.go])));
+  .forEach((n) => n.addEventListener("click", () => en(FS[n.dataset.go])));
 var mc = n2({ renderer: gi, scene: dn, camera: xn, light: iS, onShade: sS.update }),
   Sg = 2.2,
   N2 = 0,
-  FS = { laptop: ff, folder: bc, tools: Sc, phone: Fa, badge: tf };
+  FS = { laptop: ff, folder: bc, tools: Sc, phone: Fa, badge: tf, pc: openPc };
 function U2() {
   let n = Qt,
     t = Ee?.small;
@@ -33834,7 +33999,9 @@ function rp() {
             ? (Oo(wi()), (Go = ef(Ta, Gr, 1.25, 1.2, 1)), Ha())
             : Qt === "phone" && !Un
               ? (Oo(wi()), lr(Es, ef(Vn, Pn, 1.3, 1.16, -0.35, mi)))
-              : Qt === "badge" && Oo(xg()));
+              : Qt === "badge"
+                ? Oo(xg())
+                : Qt === "pc" && !Un && Oo(pcView()));
 }
 rp();
 addEventListener("resize", rp);
@@ -33986,6 +34153,7 @@ function wg(n) {
       : (xn.position.copy(Nn.pos), xn.lookAt(Nn.target)));
   sitDown(t);
   deskRoom.clear(Qt === "laptop" && xn.position.z < -6);
+  deskRoom.screen.shown && pcWin.update(n) && (pcArt.t.needsUpdate = !0);
   $o || deskRoom.spin(t, xn);
   let r = i > 0 && Ms.visible;
   placeSite();
@@ -34025,6 +34193,16 @@ var Oi = (n, t) => {
       laptopOS: gn,
       phoneOS: Dn,
       pacer: mc,
+      room: deskRoom,
+      pc: pcWin,
+      lampSpot: () => {
+        let e = deskRoom.lamp.hit.getWorldPosition(new V()).project(xn);
+        return [((e.x + 1) / 2) * innerWidth, ((1 - e.y) / 2) * innerHeight];
+      },
+      pcSpot: (n, t) => {
+        let e = deskRoom.screen.spot(n / 2400, t / 1044).project(xn);
+        return [((e.x + 1) / 2) * innerWidth, ((1 - e.y) / 2) * innerHeight];
+      },
       renderer: gi,
       layers: K0,
       lace: es,
