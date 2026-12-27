@@ -39,11 +39,11 @@ export function buildWindows({ canvas, url, open, say, person, bio, sheets, tool
     let e = store.get(key);
     if (!e) {
       const i = new Image();
-      e = { i, ok: false };
+      e = { i, ok: false, done: null };
       store.set(key, e);
       i.src = src();
       // unpacked in the background, so a big picture never holds up a frame
-      i.decode().then(() => {
+      e.done = i.decode().then(() => {
         if (key.startsWith("svg:")) {
           const c = document.createElement("canvas");
           (c.width = c.height = 96), c.getContext("2d").drawImage(i, 0, 0, 96, 96), (e.i = c);
@@ -917,6 +917,13 @@ export function buildWindows({ canvas, url, open, say, person, bio, sheets, tool
     canvas,
     get cursor() { const z = pointer && find(pointer); return z?.cursor || (z && (z.click || z.dbl || z.press) && !/^(desk|w|back)/.test(z.id) ? "pointer" : "default"); },
     get typing() { return typing(); },
+    // loads what the desktop shows, so that nothing pops in later
+    preload() {
+      for (const w of WALLS) asset(w[1]);
+      asset(LOCK_WALL), asset("photo.webp"), asset("win_folder.webp"), asset("win_bin.webp");
+      for (const n of Object.keys(pictures)) image("svg:" + n, () => "data:image/svg+xml," + encodeURIComponent(pictures[n]));
+      return Promise.all([...store.values()].map((e) => e.done));
+    },
     get locked() { return mode === "lock"; },
     // small: phones get bigger letters; tall: only the middle of the monitor is in view
     fit(s, h, part = 0.42) {

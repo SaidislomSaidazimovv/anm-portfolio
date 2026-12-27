@@ -493,23 +493,21 @@ export function buildRoom(kit, tex, keys, models) {
         return lampOn;
       },
     },
-    // Turns the fans and lets the case's colour travel. Thirty times a second while the fans are in view, eight times when
-    // only their light is, and less often on a computer that is slow to draw. `quiet`: only while the fans are in view.
-    spin(dt, camera, quiet) {
+    // Turns the fans and lets the case's colour travel, thirty times a second and less often on a computer that is slow to
+    // draw. Only while the case is in view: seen from above the desk is a still picture, and nothing has to be drawn again.
+    spin(dt, camera) {
       pace += (dt * 1000 - pace) * 0.08;
       wait += dt;
       const gap = pace > 24 ? (pace * 4) / 1000 : 0.03;
       if (!rotors.length || !back.visible || wait < gap) return;
       eye.setFromMatrixPosition(rotors[1].rotor.matrixWorld).project(camera);
       const seen = Math.abs(eye.x) < 1.3 && Math.abs(eye.y) < 1.5 && eye.z < 1;
-      if (!seen && (quiet || wait < 0.125)) return;
+      if (!seen) return;
       const step = Math.min(wait, 0.5);
       hue.value = (hue.value + step / LED.turn) % 1;
       caseGlow();
-      if (seen) {
-        turn += Math.min(wait, 0.1);
-        for (const { rotor, axis, speed } of rotors) rotor.rotation[axis] = turn * speed;
-      }
+      turn += Math.min(wait, 0.1);
+      for (const { rotor, axis, speed } of rotors) rotor.rotation[axis] = turn * speed;
       wait = 0;
     },
     // the open laptop is seen from the wall side, so what stands there gets out of the way

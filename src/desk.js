@@ -30051,6 +30051,11 @@ function n2({ renderer: n, scene: t, camera: e, light: i, onShade: s }) {
       (p = !0));
   }
   return {
+    // starts at the sharpness this computer can move smoothly, given how long one full frame took (ms)
+    tune(K) {
+      c = Math.max(c, r.findIndex((it, lt) => lt === r.length - 1 || K * (it / r[0]) ** 2 <= 20));
+      j = Math.max(j, c);
+    },
     ownPicture(K) {
       it0 = K;
     },
@@ -34211,10 +34216,44 @@ function wg(n) {
   let atPc = Qt === "pc" && !Un,
     typed = deskRoom.screen.shown && pcWin.update(n);
   typed && ((pcArt.t.needsUpdate = !0), mc.ownPicture(deskRoom.screen.mesh.material), atPc || mc.invalidate());
-  $o || atPc || deskRoom.spin(t, xn, Qt !== "home");
+  $o || atPc || deskRoom.spin(t, xn);
   let r = i > 0 && Ms.visible;
   placeSite();
   (mc.frame(n, atPc ? { on: !0, moved: typed, draw: pcDraw } : { on: r, moved: e || i !== H2, draw: HS }), (H2 = i), requestAnimationFrame(wg));
+}
+// While the page says "Setting up the desk": everything that can be opened, turned to or swapped later is loaded and drawn
+// once, out of sight, so the graphics card has it all before the first look.
+async function warmUp() {
+  let n = [...drinks, ...coasters].map((o) => o.load()),
+    t = Promise.all([pcWin.preload(), ...n.map((o) => o.ready)]).catch(() => {});
+  await Promise.race([t, new Promise((o) => setTimeout(o, 8e3))]);
+  pcWin.update(performance.now()) && (pcArt.t.needsUpdate = !0);
+  let e = n.map((o) => o.group || o.mesh).filter((o) => o && !o.parent);
+  dn.add(...e);
+  dn.updateMatrixWorld(!0);
+  await gi.compileAsync(dn, xn);
+  let i = [];
+  dn.traverse((o) => {
+    if (o.isLight) return;
+    (i.push([o, o.visible, o.frustumCulled]), (o.visible = !0), (o.frustumCulled = !1));
+    for (let l of [].concat(o.material || [])) for (let c of Object.values(l)) c?.isTexture && c.image && gi.initTexture(c);
+  });
+  (gi.setScissor(0, 0, 2, 2), gi.setScissorTest(!0), gi.render(dn, xn), gi.setScissorTest(!1));
+  for (let [o, l, c] of i) ((o.visible = l), (o.frustumCulled = c));
+  dn.remove(...e);
+  // how long does one frame take here? (reading a point back waits until it is really drawn)
+  let s = gi.getContext(),
+    r = new Uint8Array(4),
+    a = () => {
+      let o = performance.now();
+      (gi.render(dn, xn), s.readPixels(0, 0, 1, 1, s.RGBA, s.UNSIGNED_BYTE, r));
+      return performance.now() - o;
+    };
+  let o = a();
+  await new Promise((l) => setTimeout(l));
+  o = a();
+  o < 200 && (o = Math.min(o, a(), a()));
+  mc.tune(o);
 }
 oc.onLoad = async () => {
   dn.traverse((s) => {
@@ -34232,6 +34271,7 @@ oc.onLoad = async () => {
   for (let s of e) (gi.initTexture(s), performance.now() - i > 12 && (await n(), (i = performance.now())));
   (await t,
     await gS,
+    await warmUp(),
     (rf = performance.now()),
     wg(rf),
     requestAnimationFrame(() => {
