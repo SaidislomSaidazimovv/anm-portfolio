@@ -4,6 +4,10 @@ const LIVE = !window.NO_FRAMES; // the single-file preview can't load other site
 const FOOTER = (p) => (p?.sample ? "Sample project from the template" : "\xA9 2026 " + Wr.signature);
 var Ge = {
   "charm.webp": "charm.cd6743bd.webp",
+  "drink_mojito.webp": "drink_mojito.64185c9d.webp",
+  "drink_cola.webp": "drink_cola.eb09eb2c.webp",
+  "drink_pepsi.webp": "drink_pepsi.227842db.webp",
+  "drink_monster.webp": "drink_monster.c19ce69e.webp",
   "coffee_ice.webp": "coffee_ice.e94872d2.webp",
   "coffee_side.webp": "coffee_side.eda425eb.webp",
   "coffee_side_n.webp": "coffee_side_n.eed4b219.webp",
@@ -28408,6 +28412,47 @@ function H1({ tex: n, anisotropy: t = 4 }) {
   }
   return e;
 }
+// A closed drink can standing on the coaster: printed body, bare metal neck, lid and pull tab.
+function makeCan({ map: n, r: t, h: e, turn: i }) {
+  let s = new Le(),
+    r = 0.42,
+    a = (_, y, m = 0) => {
+      let p = new Pt(_, y);
+      return ((p.position.y = r + m), (p.castShadow = p.receiveShadow = !0), s.add(p), p);
+    },
+    o = new de({ color: "#c9ccd0", metalness: 1, roughness: 0.3, envMapIntensity: 1.5 }),
+    l = t * 0.83,
+    c = 0.55,
+    h = e - 1.35,
+    u = s0([nn(t - 0.42, c - 0.32), nn(t - 0.08, c), nn(t, c + 0.34), nn(t, c + 0.9), nn(t, h - 0.7), nn(t, h - 0.2), nn(t - 0.09, h + 0.24), nn(l + 0.1, h + 0.86)], 90),
+    d = new Tr(u, 96),
+    f = d.attributes;
+  for (let _ = 0; _ < f.position.count; _++) f.uv.setXY(_, f.uv.getX(_) + i, (f.position.getY(_) - c + 0.32) / (h + 1.18 - c));
+  a(d, new Rn({ map: n, metalness: 0.28, roughness: 0.34, clearcoat: 0.7, clearcoatRoughness: 0.14, envMapIntensity: 0.75 }));
+  a(new Tr([nn(0, 0.3), nn(t - 0.9, 0.22), nn(t - 0.62, 0), nn(t - 0.5, 0.06), nn(t - 0.4, c - 0.3)], 72), o);
+  a(
+    new Tr(
+      s0([nn(l + 0.1, h + 0.86), nn(l + 0.03, h + 1.02), nn(l + 0.13, h + 1.14), nn(l + 0.17, h + 1.26), nn(l + 0.08, h + 1.36), nn(l - 0.06, h + 1.33), nn(l - 0.16, h + 1.16), nn(l - 0.24, h + 0.9), nn(l - 0.36, h + 0.84), nn(l - 0.46, h + 0.96), nn(l - 0.56, h + 1.0)], 70),
+      96,
+    ),
+    o,
+  );
+  let _ = h + 1.0,
+    y = new de({ color: "#b9bdc2", metalness: 1, roughness: 0.42, envMapIntensity: 1.3 });
+  a(new Tl(0, l - 0.54, 72).rotateX(-Math.PI / 2), y, _);
+  // The scored mouth and the pull tab.
+  let m = (M, b) => new di(Array.from({ length: 28 }, (S, g) => new V(Math.cos((g / 28) * 2 * Math.PI) * M, 0, Math.sin((g / 28) * 2 * Math.PI) * b)), !0),
+    p = a(new Ii(m(0.62, 0.78), 60, 0.035, 6, !0), o, _ + 0.012);
+  p.position.z = l * 0.42;
+  let x = hc(1.05, 2.1, 0.5),
+    w = new Qs();
+  (w.absellipse(0, 0.48, 0.3, 0.36, 0, Math.PI * 2), x.holes.push(w));
+  let M = a(new xi(x, { depth: 0.07, bevelEnabled: !0, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 3, curveSegments: 16 }).rotateX(-Math.PI / 2), o, _ + 0.1);
+  M.position.z = 0.32;
+  let b = a(new Tr([nn(0, 0.2), nn(0.16, 0.18), nn(0.2, 0.06), nn(0.2, 0)], 24), o, _ + 0.08);
+  b.position.z = 0.62;
+  return s;
+}
 var Co = [50, 78, -43],
   Po = 120,
   _b = 10,
@@ -32133,6 +32178,70 @@ var N0 = (n, t) => {
   K2 = () => 0,
   xc = H1({ tex: _r, anisotropy: za });
 dn.add(xc);
+// The drink on the coaster. A click puts the next one down.
+var cup = new Le(),
+  labelMap = (n) => {
+    let t = new Tn();
+    ((t.colorSpace = Bn), (t.anisotropy = za), (t.wrapS = Ri));
+    let e = C1(Mi(n)).then(({ im: i, flipped: s }) => ((t.flipY = !s), (t.image = i), (t.needsUpdate = !0), gi.initTexture(t)));
+    return { map: t, ready: e.catch(() => {}) };
+  },
+  canDrink = (n, t, e, i) => {
+    let s = null;
+    return {
+      name: n,
+      load() {
+        return (s ||= ((r) => ({ ready: r.ready, group: makeCan({ map: r.map, r: e, h: i, turn: CAN_TURN }) }))(labelMap(t)));
+      },
+    };
+  },
+  CAN_TURN = 0.1,
+  icedCoffee = new Le(),
+  drinkLift = new Le(),
+  drinks = [
+    { name: "Mojito", first: "drink_mojito.webp", r: 3.05, h: 12.6 },
+    { name: "Iced coffee" },
+    canDrink("Coca-Cola", "drink_cola.webp", 3.3, 11.6),
+    canDrink("Pepsi", "drink_pepsi.webp", 3.3, 11.6),
+    canDrink("Monster Energy Ultra", "drink_monster.webp", 3.35, 13.4),
+  ],
+  drinkAt = 0,
+  drinkBusy = !1;
+icedCoffee.add(...xc.children.slice(1));
+{
+  let n = drinks[0],
+    t = _r(n.first);
+  t.wrapS = Ri;
+  let e = { ready: Promise.resolve(), group: makeCan({ map: t, r: n.r, h: n.h, turn: CAN_TURN }) },
+    i = { ready: Promise.resolve(), group: icedCoffee };
+  ((n.load = () => e), (drinks[1].load = () => i), cup.add(e.group));
+}
+(drinkLift.add(cup), xc.add(drinkLift));
+// Turn the front of the can to the camera and stand it a little nearer the middle of the desk.
+function faceDrink() {
+  let n = drinks[drinkAt].load().group,
+    t = Math.atan2(-xc.position.x, -xc.position.z);
+  n !== icedCoffee && ((n.rotation.y = t + 2.4), n.position.set(Math.sin(t) * 1.2, 0, Math.cos(t) * 1.2));
+}
+async function nextDrink() {
+  if (drinkBusy) return;
+  drinkBusy = !0;
+  try {
+    let n = (drinkAt + 1) % drinks.length,
+      t = drinks[n].load();
+    await t.ready;
+    // Lift the old one out over the edge of the desk, bring the new one in the same way.
+    let e = (i) => {
+      (cup.position.set(i * 24, i * 15, -i * 20), (cup.rotation.y = i * 1.5), (cup.rotation.z = -i * 0.22));
+    };
+    (await _i(0.34, e, (i) => i * i * i), cup.clear(), cup.add(t.group), (drinkAt = n), faceDrink());
+    (await _i(0.62, (i) => e(1 - i), (i) => 1 - (1 - i) ** 3), e(0));
+    Gs("Drink on the desk: " + drinks[n].name + ".");
+    drinks[(n + 1) % drinks.length].load();
+  } finally {
+    drinkBusy = !1;
+  }
+}
 var Si = 35.4,
   Jn = 24.9,
   bi = 1.65,
@@ -32838,7 +32947,7 @@ function sg(n) {
       : {
           laptop: a(871, 542.5, -3.7, 0, Math.PI),
           folderOn: a(866.6, 538.1, 2.25, l),
-          coffee: a(1698, 195),
+          coffee: a(1680, 200),
           badge: a(351.5, 520.5, 0),
           phone: a(1728.3, 760.1, 6.76, 0.52),
           bag: a(-23.6, 521, 3.51),
@@ -33163,6 +33272,7 @@ function SS() {
     lr(pr, Ee.laptop),
     lr(Es, Ee.phone),
     lr(xc, Ee.coffee),
+    faceDrink(),
     lr(Ba.root, Ee.bag),
     (ka = Na = 0),
     Ha(),
@@ -33572,7 +33682,8 @@ var nf = new Il(),
       if (n === ws) return "folder";
       if (n === Es) return "phone";
       if (n === ss || n === Ke.root) return "badge";
-      if (n === xc || n === Ba.root) return "prop";
+      if (n === xc) return "drink";
+      if (n === Ba.root) return "prop";
       if (n === gr.mesh) return "tools";
     }
     return null;
@@ -33712,7 +33823,9 @@ sn.addEventListener("click", (n) => {
           ? en(Fa)
           : t.group === "badge"
             ? en(tf)
-            : t.group === "tools" && en(Sc);
+            : t.group === "tools"
+              ? en(Sc)
+              : t.group === "drink" && (Gn.hint.classList.add("gone"), nextDrink());
     return;
   }
   if (Qt === "badge") {
@@ -33854,6 +33967,7 @@ for (let n of ["pointerup", "pointercancel"])
   });
 Gn.back.addEventListener("click", () => en(as));
 Gn.reset.addEventListener("click", () => en(as));
+document.querySelector("[data-drink]").addEventListener("click", () => Qt === "home" && nextDrink());
 document
   .querySelectorAll("[data-go]")
   .forEach((n) => n.addEventListener("click", () => en({ laptop: ff, folder: bc, tools: Sc, phone: Fa }[n.dataset.go])));
@@ -33932,8 +34046,9 @@ var OS = {
     folder: { folder: 0.9, badge: 0.9 },
     phone: { phone: 1.1 },
     badge: { badge: 0.7 },
+    drink: { drink: 0.7 },
   },
-  ap = { laptop: ci, folder: ur, phone: Hi, badge: Ke.mesh },
+  ap = { laptop: ci, folder: ur, phone: Hi, badge: Ke.mesh, drink: drinkLift },
   z0 = Object.fromEntries([...Object.keys(ap), "tools", "screen"].map((n) => [n, { x: 0, v: 0 }])),
   F2 = null,
   O2 = 0,
@@ -34099,6 +34214,7 @@ var Oi = (n, t) => {
       camera: xn,
       scene: dn,
       coffee: xc,
+      nextDrink,
       laptop: pr,
       folder: ws,
       bag: Ba.root,
