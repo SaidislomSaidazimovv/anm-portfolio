@@ -1,373 +1,183 @@
 // One browser tab each. `theme` picks the look of the page.
+// Pictures live in assets/work: phone screens are 640 x 1385, laptop screens 1080 x 720 (set `laptop: true`).
 export const projects = [
-    {
-      sample: true, // still the template author's project: replace it
-      name: "Blink Booth",
-      theme: "booth",
-      icon: "camera",
-      color: "#c8433a",
-      url: "https://www.blinkbooth.online/",
-      link: "Visit blinkbooth.online",
-      tools: ["React", "Vite", "MediaPipe"],
-      facts: [
-        ["20,000", "users in one week"],
-        ["Free", "and no account needed"],
-        ["Private", "photos are never uploaded"],
-      ],
-      title: `A photo booth
-in your browser.`,
-      intro: "My photo booth got 20,000 users in one week. No app to install.",
-      tour: {
-        title: `Four poses,
-one strip.`,
-        screens: [
-          ["Home", "blinkbooth-p1", "Step in from any phone. There is no app to install."],
-          ["How it works", "blinkbooth-p5", "Five steps, from choosing a frame to saving the strip."],
-          ["Frames", "blinkbooth-p7", "Look through the frames before you start."],
-        ],
-      },
-      pick: {
-        title: `Pick a frame.
-Then pose.`,
-        text: "The booth counts down and takes one to four photos.",
-        tiles: [
-          ["All packs", "blinkbooth-p2"],
-          ["One pack", "blinkbooth-p6"],
-          ["Live sky", "blinkbooth-p3"],
-        ],
-      },
-      stories: [
-        [
-          `Pose in
-the clouds.`,
-          "Or in the middle of a fire. MediaPipe finds you in the camera picture, so the background can change while you pose.",
-          "blinkbooth-p8",
-        ],
-        [
-          `Your photos
-stay yours.`,
-          "Everything happens on your own device. The photos are never uploaded, and ads never load inside the booth.",
-          "blinkbooth-p4",
-        ],
-      ],
-      prints: {
-        title: `It had to feel
-like a real booth.`,
-        text: "I wanted the page to open like a curtain. That\u2019s where the dark red and the cream paper come from.",
-        list: [
-          ["blinkbooth-1", "The home page"],
-          ["blinkbooth-3", "Inside the booth"],
-        ],
-      },
-      fine: [
-        "Not happy with one?",
-        "You can retake a photo, mirror it, turn it or change the order. Then you decorate the strip and save it.",
+  {
+    name: "Mirror",
+    theme: "mirror",
+    icon: "mic",
+    color: "#17181a",
+    url: "https://mirroraii.vercel.app",
+    link: "Try mirroraii.vercel.app",
+    tools: ["React", "TypeScript", "Vite", "Tailwind CSS", "Python", "MediaPipe"],
+    facts: [
+      ["48", "sentences to practise"],
+      ["UZ + RU", "speakers it is made for"],
+      ["0", "recordings kept on a server"],
+    ],
+    title: "See which syllable\nwent wrong.",
+    intro: "Mandarin pronunciation practice that shows your tones.",
+    tour: {
+      title: "Say it once.\nFix one thing.",
+      screens: [
+        ["Practice", "mirror-p1", "Every syllable shows the tone it should have. Tap the circle and speak."],
+        ["Sentences", "mirror-p2", "48 everyday sentences, or you can write your own."],
+        ["Lips", "mirror-p3", "A model mouth moves next to your camera, one slow syllable at a time."],
       ],
     },
-    {
-      sample: true, // still the template author's project: replace it
-      name: "GlassDesk",
-      theme: "glass",
-      laptop: !0,
-      icon: "window",
-      color: "#6377f0",
-      url: "",
-      note: "Not public yet",
-      tools: ["Rust", "Tauri", "React"],
-      facts: [
-        ["30", "widgets built in"],
-        ["No code", "to make your own"],
-        ["Windows 11", "still in testing"],
+    stories: [
+      [
+        "The part you\ncan\u2019t see.",
+        "The tongue is drawn from the side for every sound, and MediaPipe follows your lips to compare them with the model.",
+        "mirror-p4",
       ],
-      title: `Widgets that live
-behind your windows.`,
-      intro: "30 see-through widgets for a Windows desktop.",
-      tour: {
-        title: `Your desktop,
-but glass.`,
-        screens: [
-          ["Widgets", "glassdesk-1", "Nine of the widgets, showing sample data."],
-          ["Gallery", "glassdesk-2", "Where you find and install more."],
-          ["Studio", "glassdesk-3", "Start from a blank widget or a template."],
-          ["Editor", "glassdesk-4", "Drag in text, shapes, charts or live data."],
-        ],
-      },
-      says: [
-        [
-          "They stay out of the way.",
-          "Clicks go through everywhere else. The widgets keep their place after a restart or a change of monitor.",
-        ],
-        ["They match your wallpaper.", "Each widget takes its colors from the picture behind it."],
+      [
+        "Hard syllables\ncome back.",
+        "The ones you find difficult are kept on your own device and return until they stay right.",
+        "mirror-p5",
       ],
-      prints: {
-        title: `Don\u2019t see it?
-Make it.`,
-        text: "Widget Studio lets you build a widget without writing code, and see it on glass as you work.",
-        list: [
-          ["glassdesk-3", "Widget Studio"],
-          ["glassdesk-4", "Editing a clock"],
-        ],
-      },
-      fine: [
-        "Your searches stay on your PC.",
-        "When you look up a city\u2019s weather, the search runs on your own computer. What\u2019s left is more testing on Windows and getting it ready to release.",
+    ],
+    prints: {
+      title: "Like ink\non paper.",
+      text: "The tones are drawn as brush strokes, so the page stays almost black and white.",
+      list: [
+        ["mirror-1", "Reading a sentence"],
+        ["mirror-2", "Practising the lips"],
       ],
     },
-    {
-      sample: true, // still the template author's project: replace it
-      name: "Applied Search Intelligence",
-      theme: "search",
-      tab: "Search Intelligence",
-      icon: "search",
-      color: "#22946f",
-      url: "https://github.com/seavens3nt/flyrank-ml-internship",
-      link: "See the code on GitHub",
-      tools: ["Python", "DuckDB"],
-      facts: [
-        ["44 of 50", "picks were right"],
-        ["3,477", "pages in the test"],
-        ["8", "clients it had never seen"],
-      ],
-      title: `Spotting web pages
-before they fade.`,
-      intro: "My model picked 50 failing web pages and got 44 right.",
-      tour: {
-        title: `Fifty pages,
-sorted.`,
-        screens: [
-          ["Results", "search-p1", "The model found more failing pages. The rule found bigger losses."],
-          ["Study", "search-p2", "Editors only have time to check a few pages. This helps them choose."],
-          ["Review desk", "search-p3", "A small tool that compares the two."],
-        ],
-      },
-      stories: [
-        [
-          `Never seen
-before.`,
-          "My data covered 18,010 anonymized pages. I tested the model on eight clients it had never seen. A simple rule got 37 of 50 right.",
-          { stat: ["44/50", "picks were right"], art: "picks" },
-        ],
-        [
-          `More pages,
-less lost.`,
-          "The simple rule found fewer failing pages, but they had lost nearly four times as many views. Which is better depends on your goal.",
-          { stat: ["4\xD7", "nearly, in views lost: the rule\u2019s picks against mine"], art: "lost" },
-        ],
-      ],
-      says: [
-        ["Both methods got the same clues.", "How often a page was shown, and how often people clicked it. Nothing that came later."],
-        ["Next, I\u2019d try it with a real editor.", "And track both numbers before trusting either one."],
-      ],
-      fine: ["There is a catch.", "A page that slips from 110 views to 109 counts as a loss. So does one that loses 97,995."],
-    },
-    {
-      sample: true, // still the template author's project: replace it
-      name: "Featherweight",
-      theme: "feather",
-      icon: "feather",
-      color: "#e06c97",
-      url: "",
-      note: "Not public yet",
-      tools: ["Node.js", "Chrome"],
-      facts: [
-        ["1.1 to 15.7", "fps on a slow phone"],
-        ["3.8 to 24.9", "fps on a slow laptop"],
-        ["70 to 119", "fps on a gaming laptop"],
-      ],
-      title: `Find what\u2019s slowing
-your website down.`,
-      intro: "Then it fixes the lag and keeps the design.",
-      tour: {
-        title: `What lag
-looks like.`,
-        figure: "fall",
-        screens: [
-          ["Slow phone", { fps: [1.1, 15.7] }, "Each feather moves as often as my demo page did on a simulated slow phone."],
-          ["Slow laptop", { fps: [3.8, 24.9] }, "The same page on a slow laptop."],
-          ["Gaming laptop", { fps: [70, 119] }, "Here it was already smooth, so you may not see a difference."],
-        ],
-      },
-      stories: [
-        [
-          `One suspect
-at a time.`,
-          "It opens the page in a real browser and switches things off one by one. If the page gets smoother, that\u2019s the culprit.",
-          { figure: "suspects" },
-        ],
-        [
-          `Same look,
-less lag.`,
-          "It keeps only the fixes that measurably help, then compares screenshots to check the page still looks the same.",
-          { figure: "compare" },
-        ],
-      ],
-      fine: [
-        "What I don\u2019t know yet.",
-        "Slow devices also get a lighter version of the page, which is part of the gain. Real sites aren\u2019t slow on purpose, so I expect smaller gains there.",
+    fine: [
+      "Your own voice, set right.",
+      "After a try you can hear your recording with the wrong tone corrected. Then you say only that syllable again.",
+    ],
+  },
+  {
+    name: "Agent Office 3D",
+    tab: "Agent Office",
+    theme: "office",
+    laptop: true,
+    icon: "office",
+    color: "#6b46d8",
+    url: "https://github.com/SaidislomSaidazimovv/agent-office",
+    link: "See the code on GitHub",
+    tools: ["React", "TypeScript", "Three.js", "Vite", "VS Code API"],
+    facts: [
+      ["60", "agents get a desk"],
+      ["9", "languages"],
+      ["MIT", "open source"],
+    ],
+    title: "Your agents,\nat their desks.",
+    intro: "A VS Code extension that turns Claude Code sessions into a 3D office.",
+    tour: {
+      title: "A whole floor\nto watch.",
+      screens: [
+        ["By day", "office-1", "Every session is a character that sits down and types while it works."],
+        ["By night", "office-2", "The light follows your clock. After dark the lamps and monitors glow."],
+        ["Walk in", "office-3", "Switch to first person and walk around with WASD and the mouse."],
       ],
     },
-    {
-      sample: true, // still the template author's project: replace it
-      name: "Stash",
-      theme: "stash",
-      laptop: !0,
-      icon: "bag",
-      color: "#3f78d8",
-      url: "https://github.com/AshenDary/Web-Application-Development",
-      link: "See the code on GitHub",
-      tools: ["React", "Tailwind CSS", "Express", "MongoDB"],
-      facts: [
-        ["Three", "kinds of account"],
-        ["Two", "people made it"],
-        ["Demo", "no real payments"],
+    stories: [
+      [
+        "It tells you\nwho needs you.",
+        "A bubble appears when an agent is waiting for a permission. Two agents editing the same file light up as a conflict.",
+        "office-4",
       ],
-      title: `A shop that looks like
-an old computer.`,
-      intro: "A school project where every page opens like a window.",
-      tour: {
-        title: `Every page
-is a window.`,
-        screens: [
-          ["Shop", "stash-1", "The marketplace, with sample products."],
-          ["Hot drops", "stash-2", "Items that are only on sale for a while."],
-          ["Log in", "stash-3", "For buyers and sellers, above a small pixel city."],
-        ],
-      },
-      pick: {
-        title: `Fill a cart.
-Follow it.`,
-        text: "Every order earns points. The checkout is a demo, so no payment is ever collected.",
-        tiles: [
-          ["Product", "stash-5"],
-          ["Cart", "stash-4"],
-          ["Receipt", "stash-6"],
-        ],
-      },
-      stories: [
-        [
-          `Sellers get
-their own side.`,
-          "They list their items, send out what they sell, and add a tracking number for the buyer to follow.",
-          "stash-7",
-        ],
-      ],
-      prints: {
-        title: `I designed it.
-Then I built it.`,
-        text: "My part was all of the UI and UX, the accounts and sign-in, and the shop functions, such as checkout and the seller\u2019s orders.",
-        list: [
-          ["stash-8", "Making an account"],
-          ["stash-9", "Adding something to sell"],
-        ],
-      },
-      fine: [
-        "Nothing sells twice.",
-        "The server checks the stock again as each order goes in, so two people can\u2019t buy the same last item. Passwords are stored hashed, never as plain text.",
+    ],
+    says: [
+      ["It watches. It never runs.", "It reads the session files on your computer. There is no API key, and nothing leaves your machine."],
+      ["You can move the furniture.", "Nine office styles, and an editor to place desks and recolour the floor and walls."],
+    ],
+    fine: [
+      "Inspired by Pixel Agents.",
+      "The idea of an office for agents comes from that project. I built mine from scratch in 3D.",
+    ],
+  },
+  {
+    name: "Candy Blast",
+    theme: "candy",
+    icon: "heart",
+    color: "#ff9d1f",
+    url: "https://candyblast-official-site.vercel.app/",
+    link: "Visit the Candy Blast site",
+    tools: ["JavaScript", "Capacitor", "Vercel"],
+    facts: [
+      ["20", "designed levels"],
+      ["4", "colourful worlds"],
+      ["Offline", "play works too"],
+    ],
+    title: "A world behind\nevery match.",
+    intro: "A match-3 game for phones, and the site that presents it.",
+    tour: {
+      title: "The site,\nin your pocket.",
+      screens: [
+        ["Home", "candy-p1", "The page opens on the first world."],
+        ["The game", "candy-p2", "Match three candies, then look for the special combinations."],
+        ["How to play", "candy-p4", "Three short steps, and you know the rules."],
       ],
     },
-    {
-      sample: true, // still the template author's project: replace it
-      name: "PolyMerge",
-      theme: "graph",
-      icon: "pill",
-      color: "#25909c",
-      url: "https://github.com/AshenDary/PolyMerge",
-      link: "See the code on GitHub",
-      tools: ["Python", "FastAPI", "Fastify", "Neo4j", "scikit-learn"],
-      facts: [
-        ["299", "drugs"],
-        ["25", "diseases"],
-        ["130,422", "drug pairs with a known risk level"],
-      ],
-      title: `Fewer drugs,
-more diseases covered.`,
-      intro: "A research project with two teammates.",
-      tour: {
-        title: `Find the drugs
-that overlap.`,
-        figure: "cover",
-        note: "An example to show the idea, not a finding.",
-        screens: [
-          ["One each", {}, "Some people take a drug for each of their illnesses."],
-          ["Fewer drugs", {}, "A graph looks for small sets that cover several at once."],
-          ["The risk", {}, "Then a model rates how strongly the drugs in a set interact."],
-        ],
-      },
-      stories: [
-        [
-          `It shows
-its work.`,
-          "Every result comes with the evidence behind it. When something is missing from the data, PolyMerge says so instead of filling the gap.",
-          { figure: "dots" },
-        ],
-      ],
-      scores: {
-        title: `Better than guessing.
-Not perfect.`,
-        text: "We compared three models and the random forest did best. It still misses many serious interactions.",
-        list: [
-          [0.8, "AUROC", "Telling the levels apart"],
-          [0.52, "Macro F1", "Minor, moderate and major, averaged"],
-          [0.48, "Balanced accuracy", "Share of each level it found"],
-        ],
-        note: "Scores are out of 1, measured once on drug pairs kept out of training. Guessing would get about 0.5 on the first and 0.33 on the last.",
-      },
-      says: [
-        ["I connected the pieces.", "The APIs between the website, the graph and the model, and the service that runs the trained model."],
-        ["You choose the diseases.", "PolyMerge ranks the sets that cover the most with the fewest drugs."],
-      ],
-      fine: [
-        "Not medical advice.",
-        "It\u2019s a research prototype. It can\u2019t say whether a set of drugs would work or be safe for anyone.",
+    pick: {
+      title: "Four worlds.\nPick one.",
+      text: "Every chapter changes the scenery as you move along the path.",
+      tiles: [
+        ["Meadow", "candy-w1"],
+        ["Mintwood", "candy-w2"],
+        ["Peaks", "candy-w3"],
+        ["Harbour", "candy-w4"],
       ],
     },
-    {
-      sample: true, // still the template author's project: replace it
-      name: "Radiation Profiling",
-      theme: "warning",
-      tab: "Radiation",
-      icon: "radiation",
-      color: "#9271dc",
-      url: "",
-      note: "The code is private for now",
-      tools: ["Python", "scikit-learn", "Streamlit"],
-      facts: [
-        ["21", "stations across the U.S."],
-        ["Up to 17", "features per reading"],
-        ["5", "people on the team"],
+    stories: [
+      [
+        "Coming to\nphones.",
+        "The Android and iOS versions are built with Capacitor. The store release is still ahead.",
+        "candy-p5",
       ],
-      title: `Teaching a computer
-what normal looks like.`,
-      intro: "A study with four teammates.",
-      tour: {
-        title: `The study,
-in short.`,
-        figure: "normal",
-        note: "A simulated example to show the idea, not real readings.",
-        screens: [
-          ["One station", {}, "There is always a little radiation around us. Which of these readings are strange?"],
-          ["Its normal", {}, "Each hour is compared with the station\u2019s own past, its neighbors and its place."],
-          ["The odd ones", {}, "The most unusual 1% go on a list for a person to check."],
-        ],
-      },
-      stories: [
-        [
-          `Rain can
-raise it, too.`,
-          "A reading can go up for a few hours when it rains, and stations high in the mountains usually read higher. So one fixed alarm level doesn\u2019t work well.",
-          { figure: "rain" },
-        ],
-        [
-          `Similar hours
-form groups.`,
-          "Three methods score how unusual each hour is: Isolation Forest, Local Outlier Factor and the distance to the nearest group.",
-          { figure: "groups" },
-        ],
-      ],
-      says: [["Final results aren\u2019t out yet.", "The pipeline and the dashboard are built, so there are no results here for now."]],
-      fine: [
-        "Unusual, not dangerous.",
-        "A flagged reading is a reason to look closer. It doesn\u2019t mean that anything is wrong. The study is designed for readings from RadNet, the public monitoring network of the U.S. EPA.",
+    ],
+    prints: {
+      title: "One path\nthrough it all.",
+      text: "The site follows the game: you scroll through the same worlds you will play in.",
+      list: [
+        ["candy-1", "The home page"],
+        ["candy-2", "Choosing a world"],
       ],
     },
-  ];
+    fine: ["You can play as a guest.", "Progress stays on your device. Sign in to carry it to another one."],
+  },
+  {
+    name: "Hotspot",
+    theme: "hotspot",
+    laptop: true,
+    icon: "bug",
+    color: "#f0642a",
+    url: "https://github.com/SaidislomSaidazimovv/bugHotspotExtension",
+    link: "See the code on GitHub",
+    tools: ["TypeScript", "VS Code API", "Git"],
+    facts: [
+      ["6", "signals from history"],
+      ["100%", "offline"],
+      ["Free", "and MIT licensed"],
+    ],
+    title: "Bugs hide\nin patterns.",
+    intro: "A VS Code extension that ranks the files most likely to hide bugs.",
+    tour: {
+      title: "Ranked,\nand explained.",
+      screens: [
+        ["In the code", "hotspot-1", "Deep or long blocks get a marker, a tint and a reason."],
+        ["Top files", "hotspot-2", "The riskiest files in the project, one click away."],
+        ["Why", "hotspot-3", "Point at a file to see which signals raised its score."],
+      ],
+    },
+    stories: [
+      [
+        "Files that\nmove together.",
+        "It finds files that usually change in the same commit, so you don\u2019t forget the second one.",
+        "hotspot-4",
+      ],
+    ],
+    says: [
+      ["It reads the Git history.", "How often a file changes, how recently, how much, and by how many people."],
+      ["Everything stays on your computer.", "No account, and nothing is sent anywhere."],
+    ],
+    fine: [
+      "A score is not a verdict.",
+      "80 means among the riskiest files in this project, not an 80% chance of a bug. It also doesn\u2019t look for security problems.",
+    ],
+  },
+];
