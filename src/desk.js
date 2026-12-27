@@ -32,22 +32,23 @@ var Ge = {
   "room_keys.webp": "room_keys.3852783a.webp",
   "room_wood.webp": "room_wood.b0410cd9.webp",
   "room_wall.webp": "room_wall.a27a4367.webp",
-  "room_lamp.webp": "room_lamp.c3b2e73a.webp",
-  "room_lamp_arm.webp": "room_lamp_arm.7e6afed9.webp",
   "room_plant.webp": "room_plant.c8eedc1e.webp",
   "room_notebook.webp": "room_notebook.cb26a11b.webp",
-  "room_pens.webp": "room_pens.32efce5d.webp",
-  "room_pens_arm.webp": "room_pens_arm.dba937ba.webp",
-  "room_board.webp": "room_board.8b8eff48.webp",
-  "room_board_arm.webp": "room_board_arm.9331b882.webp",
-  "room_gamepad.webp": "room_gamepad.3304aba9.webp",
   "room_clock.webp": "room_clock.001d45c0.webp",
   "room_clock_arm.webp": "room_clock_arm.72cde564.webp",
   "room_glasses.webp": "room_glasses.9c327200.webp",
   "room_glasses_arm.webp": "room_glasses_arm.33510ddc.webp",
   "room_cards.webp": "room_cards.8c815a67.webp",
+  "room_screen.webp": "room_screen.cfdf1a35.webp",
+  "room_lamp.webp": "room_lamp.42dc54a6.webp",
+  "room_lamp_arm.webp": "room_lamp_arm.dd935031.webp",
+  "room_pencils.webp": "room_pencils.594f33fb.webp",
+  "room_pc.webp": "room_pc.be9a0284.webp",
+  "room_pc_arm.webp": "room_pc_arm.98528bf8.webp",
+  "room_lamp_lit.webp": "room_lamp_lit.b1f5e650.webp",
+  "room_pc_top.webp": "room_pc_top.0bb77f5b.webp",
   "room_books.webp": "room_books.fde0c320.webp",
-  "room_models.bin": "room_models.d4b5c7cf.bin",
+  "room_models.bin": "room_models.ed7f7c3d.bin",
   "scratches.webp": "scratches.1f7a0fa7.webp",
   "fonts/barlow-latin-500-normal.woff2": "fonts/barlow-latin-500-normal.cd759df8.woff2",
   "fonts/barlow-latin-600-normal.woff2": "fonts/barlow-latin-600-normal.4b52ddd4.woff2",
@@ -29333,7 +29334,7 @@ function $1({ tex: n, normalMap: t }) {
         [997, 144],
         (O, R) => {
           let I = Vr(((O - 949) * 23 - (R - 133) * 35) / 1750, 0, 1);
-          return wa(v(975, 150) + 0.05, 0.03, Eb(I, 0.15, 0.75));
+          return wa(Math.max(v(O, R), v(975, 150)) + 0.1, 0.03, Eb(I, 0.36, 0.86)); // over the heart, then down to the folder
         },
         0.012,
         w,
@@ -31366,6 +31367,7 @@ var deskRoom = buildRoom(
     Matrix: ke, Euler: qi, Quat: vn, Standard: de, Physical: Rn, Basic: si, repeat: Ri,
     rounded: (n, t, e, i, s, r) => Xo(n, t, e, i, s, r),
     canvas: (n, t) => Vs(n, t),
+    fonts: Kl, hand: bn,
   },
   _r,
   KEYS,
@@ -34255,6 +34257,7 @@ function wg(n) {
       : (xn.position.copy(Nn.pos), xn.lookAt(Nn.target)));
   sitDown(t);
   deskRoom.clear(Qt === "laptop" && xn.position.z < -6);
+  $o || deskRoom.spin(t, xn);
   let r = i > 0 && Ms.visible;
   placeSite();
   (mc.frame(n, { on: r, moved: e || i !== H2, draw: HS }), (H2 = i), requestAnimationFrame(wg));

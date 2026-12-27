@@ -1,7 +1,7 @@
 // The room around the desk: wall, wooden desk top, monitor, keyboard, PC, lamp, books, plant, posters.
 // Everything here is scenery. One unit is one centimetre; the desk top is y = 0 and the wall is at the back (-z).
-// Lamp, books, plant, notebook, pens, gamepad, glasses, clock, postcards, circuit board, wood and plaster are
-// ready-made CC0 models and textures from polyhaven.com (see README).
+// Books, plant, notebook, glasses, clock, postcards, wood and plaster are CC0 models and textures from
+// polyhaven.com; the PC, monitor, mouse, lamp and pencils are CC BY models from Sketchfab (see README).
 // Nothing casts a real shadow (soft painted ones are used), so the things on the desk keep the light they have.
 export function buildRoom(kit, tex, keys, models) {
   const { Group, Mesh, Geometry, Attr, Box, Lathe, Tube, Curve, Plane, Ring, Color, V2, V3, Matrix, Euler, Quat, Standard, Physical, Basic, rounded, canvas } = kit;
@@ -87,8 +87,8 @@ export function buildRoom(kit, tex, keys, models) {
   plaster.wrapS = plaster.wrapT = kit.repeat;
   const wall = picture(back, new Basic({ map: plaster, color: "#3d4756" }), 1000, 200, at(0, 25, -50), [0, 0, 6.5, 1.3]);
   wall.receiveShadow = false;
-  // light on the wall: the lamp, the strip behind the monitor, the PC
-  for (const [c, a, x, y, w, h] of [["255,178,104", 0.6, 38, 42, 160, 130], ["255,214,160", 0.55, 37, 40, 76, 62], ["58,132,255", 0.62, -4, 30, 150, 100], ["58,132,255", 0.4, -64, 22, 90, 90]]) {
+  // light on the wall: a little from the lamp, the strip behind the monitor, the PC
+  for (const [c, a, x, y, w, h] of [["255,178,104", 0.42, 42, 16, 120, 84], ["58,132,255", 0.62, -4, 30, 150, 100], ["96,110,255", 0.4, -74, 24, 100, 90]]) {
     const g = picture(back, glow(c, [[0, a], [0.3, a * 0.62], [0.65, a * 0.16], [1, 0]]), w, h, at(x, y, -49.8 + w / 2000));
     (g.receiveShadow = false), (g.renderOrder = 1);
   }
@@ -111,16 +111,8 @@ export function buildRoom(kit, tex, keys, models) {
   root.add(floor);
 
   // --- monitor
-  frame = at(-4, 0, -37);
-  put(back, "metal", slab(25, 19, 0.7, 1.6), "#8f969e");
-  put(back, "metal", box(5, 24, 1.6), "#8f969e", at(0, 12, -4.4, 0.06));
-  put(back, "matte", box(16, 10, 2.4), "#1a1d22", at(0, 28, -2.6));
-  put(back, "matte", slab(70, 36.2, 1.5, 0.9, 0.2).rotateX(Math.PI / 2), "#14171b", at(0, 29.4, -1.2, -0.04));
-  put(back, "gloss", box(69.8, 1.2, 0.2), "#20252b", at(0, 11.9, 1.15, -0.04));
-  put(back, "light", box(0.7, 0.16, 0.1), "#7cc4ff", at(33, 11.9, 1.3, -0.04));
-  const screen = picture(back, new Basic({ map: tex("work/site-fly-d0.webp"), color: "#dfe2e6" }), 68.6, 33.9, at(0, 29.7, 0.42, -0.04));
-  screen.receiveShadow = false;
-  shade(back, -4, -36, 40, 30);
+  const MONITOR = at(-4, 0, -41);
+  shade(back, -4, -38, 50, 24);
 
   // --- keyboard and mouse
   const kw = 33.6 / 16, K = { x: -5, z: -24 };
@@ -148,130 +140,159 @@ export function buildRoom(kit, tex, keys, models) {
     back.add(caps);
   }
   shade(back, K.x, K.z, 41, 17);
-  frame = at(23, 0, -23.5, 0, 0.12);
-  {
-    const g = new Lathe(Array.from({ length: 15 }, (_, i) => new V2(Math.cos((i / 14) * Math.PI * 0.5) ** 0.55 * 1, Math.sin((i / 14) * Math.PI * 0.5) ** 0.8)), 36), p = g.attributes.position;
-    for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) * 3.15, p.getY(i) * (3.3 - p.getZ(i) * -0.55), p.getZ(i) * 5.7);
-    g.computeVertexNormals();
-    put(back, "gloss", g, "#dfe5ec");
-    put(back, "matte", box(0.09, 0.5, 4.2), "#7c8794", at(0, 2.95, -3.1, -0.2));
-    put(back, "matte", new Tube(new Curve([new V3(-0.35, 0, 0), new V3(0.35, 0, 0)]), 2, 0.75, 16, false), "#2b3542", at(0, 2.55, -2.9));
-  }
+  const MOUSE = at(23, 0, -23.5, 0, 0.12);
   shade(back, 23, -23.5, 10, 15);
 
-  const LAMP = { at: new Matrix().multiplyMatrices(at(51, 0.4, -43, 0, 1.25), new Matrix().makeScale(0.76, 0.76, 0.76)), glow: [38, 49, -46] };
+  // --- lamp: stands by the wall, its shade hangs over the desk and lights the place below it
+  const LAMP = at(44, 0, -40, 0, -0.5);
+  frame = LAMP;
+  picture(back, glow("255,205,140", [[0, 0.5], [0.25, 0.18], [0.6, 0.05], [1, 0]]), 34, 34, at(0, 20, 14.5)).receiveShadow = false;
+  picture(back, glow("255,196,128", [[0, 0.42], [0.45, 0.17], [1, 0]]), 58, 50, at(0, 0.06, 17, -Math.PI / 2)).receiveShadow = false;
+  shade(back, 44, -40, 21, 21);
 
-  // --- the PC: glass on the right side, three lit fans at the front
-  const pc = at(-63, 0, -26, 0, -0.42);
-  frame = pc;
-  const W = 22, H = 45, D = 42, dark = "#14181e";
-  put(back, "matte", box(W, 1.2, D), dark, at(0, 1.8, 0));
-  put(back, "matte", box(W, 1.2, D), dark, at(0, H, 0));
-  put(back, "matte", box(1, H - 1, D), dark, at(-W / 2 + 0.5, H / 2 + 1, 0));
-  put(back, "matte", box(W, H - 1, 1), dark, at(0, H / 2 + 1, -D / 2 + 0.5));
-  for (const x of [-1, 1]) {
-    put(back, "matte", box(1.8, H - 1, 1.2), dark, at(x * (W / 2 - 0.9), H / 2 + 1, D / 2 - 0.6));
-    for (const z of [-1, 1]) put(back, "matte", box(4, 1.4, 5), "#0b0d10", at(x * 7.5, 0.7, z * 15));
-  }
-  put(back, "matte", box(1.2, H - 1, 1.6), dark, at(W / 2 - 0.6, H / 2 + 1, -D / 2 + 0.8));
-  put(back, "matte", box(W - 2, 9.5, D - 2), "#1a1f27", at(-0.3, 7, 0)); // power supply cover
-  const fan = (m) => {
-    const keep = frame;
-    frame = new Matrix().multiplyMatrices(keep, m);
-    put(back, "matte", box(13.4, 13.4, 0.5), "#0b0e13", at(0, 0, -1.2));
-    put(back, "light", new Ring(5.5, 6.05, 56), "#bfe2ff", at(0, 0, 0.02));
-    put(back, "light", new Ring(6.05, 6.5, 56), "#2f7fe0", at(0, 0, 0));
-    put(back, "gloss", spin([[0, 0.5], [1.5, 0.45], [1.7, 0.1], [1.7, -0.9]], 32), "#1b2330", at(0, 0, 0, Math.PI / 2));
+  // --- the PC, turned so that its glass side and its three front fans both look at the chair
+  const PC = at(-72, 0, -32, 0, 1.25);
+  shade(back, -72, -32, 28, 54, 1.25);
+  frame = PC;
+  picture(back, glow("150,110,255", [[0, 0.42], [0.4, 0.17], [1, 0]]), 40, 32, at(0, 0.05, 30, -Math.PI / 2)).receiveShadow = false;
+  picture(back, new Physical({ color: "#0c1a2c", transparent: true, opacity: 0.16, roughness: 0.04, metalness: 0, envMapIntensity: 2, depthWrite: false }), 37.6, 38.6, at(-9.72, 21.9, -1.6, 0, -Math.PI / 2)).receiveShadow = false;
+  // the spinning part of each fan: [x, y, z, axis]
+  const FANS = [[-0.24, 7.96, 17.83, "z"], [-0.24, 19.79, 17.83, "z"], [-0.24, 31.36, 17.83, "z"], [-2.97, 31.88, -18.14, "z"], [-1.83, 39.3, 10.26, "y"], [-1.83, 39.3, -11.96, "y"], [-1.83, 39.3, -0.68, "y"], [-0.42, 11.68, 8.63, "y"], [-0.42, 11.68, -2.93, "y"], [-0.42, 11.68, -14.49, "y"], [7.34, 26.7, 8.44, "x"], [7.34, 15.37, 8.44, "x"]];
+  const FILE = [3, 4, 5, 2, 0, 1, 11, 6, 7, 8, 9, 10]; // the matching meshes in the model file
+  const rotors = [];
+  const blades = () => {
+    const pos = [], idx = [];
     for (let i = 0; i < 9; i++) {
-      const g = new Plane(1, 1, 4, 6), p = g.attributes.position;
-      for (let k = 0; k < p.count; k++) {
-        const a = p.getY(k) + 0.5, r = 1.6 + a * 3.7, t = p.getX(k) * (0.5 + a * 0.12) + a * 0.55 + (i * Math.PI * 2) / 9;
-        p.setXYZ(k, Math.cos(t) * r, Math.sin(t) * r, p.getX(k) * -0.9 - 0.45);
+      const o = pos.length / 3;
+      for (let a = 0; a <= 6; a++) for (let b = 0; b <= 3; b++) {
+        const r = 1.35 + (a / 6) * 3.1, t = (b / 3 - 0.5) * (0.42 + a * 0.012) + (a / 6) * 0.6 + (i * Math.PI * 2) / 9;
+        pos.push(Math.cos(t) * r, Math.sin(t) * r, 0.42 - (b / 3 - 0.5) * 0.6);
       }
-      g.computeVertexNormals();
-      put(back, "leaf", g, "#3d5a80");
+      for (let a = 0; a < 6; a++) for (let b = 0; b < 3; b++) { const k = o + a * 4 + b; idx.push(k, k + 4, k + 1, k + 1, k + 4, k + 5); }
     }
-    frame = keep;
+    const g = new Geometry();
+    g.setAttribute("position", new Attr(new Float32Array(pos), 3)), g.setIndex(idx), g.computeVertexNormals();
+    return g;
   };
-  for (let i = 0; i < 3; i++) fan(at(0, 8.8 + i * 14.1, D / 2 - 0.25));
-  for (let i = 0; i < 2; i++) fan(at(1.5, H - 0.62, -8 + i * 13.5, Math.PI / 2));
-  put(back, "gloss", box(4.6, 11.6, 27), "#222a35", at(-3.6, 20.6, -4)); // graphics card
-  put(back, "gloss", box(9.5, 4.6, 27), "#2b3543", at(-4.6, 20.6, -4));
-  put(back, "light", box(0.12, 0.5, 23), "#6db8ff", at(0.24, 22, -4));
-  for (let i = 0; i < 4; i++) {
-    put(back, "gloss", box(3.4, 11, 0.7), "#28313d", at(-8, 34.5, 3.2 + i * 1.25));
-    put(back, "light", box(0.8, 11, 0.7), ["#9fd4ff", "#6db8ff", "#4a9cf5", "#6db8ff"][i], at(-6, 34.5, 3.2 + i * 1.25));
-  }
-  const panel = picture(back, new Physical({ color: "#0c1a2c", transparent: true, opacity: 0.2, roughness: 0.04, metalness: 0, envMapIntensity: 2.2, depthWrite: false }), D - 1.2, H - 2, at(W / 2, H / 2 + 1, 0, 0, Math.PI / 2));
-  panel.receiveShadow = false;
-  put(back, "light", box(0.9, 0.12, 0.9), "#cfe9ff", at(7, H + 0.62, 17));
-  shade(back, -63, -26, 34, 56, -0.42);
-  const pool = glow("70,150,255", [[0, 0.5], [0.4, 0.2], [1, 0]]);
-  frame = pc;
-  picture(back, pool, 44, 34, at(3, 0.05, D / 2 + 8, -Math.PI / 2)).receiveShadow = false;
 
-  // --- lamp: it stands where the desk's own light comes from
   frame = new Matrix();
-  const halo = picture(back, glow("255,205,140", [[0, 0.6], [0.25, 0.22], [0.6, 0.06], [1, 0]]), 50, 50, at(LAMP.glow[0], LAMP.glow[1], LAMP.glow[2]));
-  halo.receiveShadow = false;
-  picture(back, glow("255,190,120", [[0, 0.34], [0.5, 0.13], [1, 0]]), 74, 56, at(34, 0.06, -24, -Math.PI / 2)).receiveShadow = false;
+  const NOTEBOOK = at(-56, 0.2, 10, 0, 0.32);
+  // --- a few lines in the notebook, written with the same pen as the notes on the folder
+  {
+    const { c, g, t } = canvas(832, 1152), ink = "#24365f";
+    const note = picture(root, new Basic({ map: t, transparent: true, depthWrite: false }), 13, 18, new Matrix().multiplyMatrices(NOTEBOOK, at(7.1, 1.45, 0.05, -Math.PI / 2)));
+    (note.receiveShadow = false), (note.renderOrder = 2);
+    kit.fonts.then(() => {
+      const line = (...p) => { g.beginPath(), g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 4) g.quadraticCurveTo(...p.slice(i, i + 4)); g.stroke(); };
+      (g.fillStyle = g.strokeStyle = ink), (g.lineCap = g.lineJoin = "round"), (g.lineWidth = 6);
+      (g.font = `128px ${kit.hand}`), g.fillText("today", 96, 170), line(92, 200, 250, 184, 372, 202);
+      g.font = `84px ${kit.hand}`;
+      [["coffee first", 1], ["fix that one bug", 1], ["write some code", 1], ["learn something new", 0], ["ship it!", 0], ["get some sleep", 0]].forEach(([text, done], i) => {
+        const y = 340 + i * 112 + (i % 2) * 5, x = 100 + (i % 3) * 4;
+        g.lineWidth = 5, line(x, y - 46, x + 24, y - 50, x + 48, y - 46, x + 51, y - 22, x + 47, y + 3, x + 22, y + 5, x + 1, y + 1, x - 3, y - 22, x + 1, y - 48);
+        g.fillText(text, x + 86, y);
+        if (done) (g.lineWidth = 8), line(x + 8, y - 26, x + 16, y - 14, x + 23, y - 6, x + 38, y - 40, x + 72, y - 66);
+      });
+      (g.font = `72px ${kit.hand}`), g.fillText("small steps, every day", 150, 1080);
+      t.needsUpdate = true;
+    });
+  }
+
+  // --- cup for the pencils
+  const CUP = at(52, 0, -17);
+  frame = CUP;
+  put(root, "gloss", spin([[0, 0.02], [4.2, 0.02], [4.2, 0.4], [4.2, 5], [4.2, 9.4], [4.2, 9.7], [4.08, 9.86], [3.9, 9.86], [3.82, 9.7], [3.8, 9.5], [3.77, 1.2], [3.75, 0.7], [3.6, 0.45], [0, 0.45]], 72), "#2a4163");
+  frame = new Matrix();
 
   // --- soft shadows under the ready-made things
-  shade(back, 72, -39, 34, 24);
+  shade(back, 71, -39, 34, 24);
   shade(root, 50, 6, 26, 32, -0.3);
   shade(root, -56, 10, 44, 28, 0.32);
-  shade(back, -43, -39, 25, 25);
-  shade(root, 46, -19, 15, 15);
-  mats.leaf = new Standard({ vertexColors: true, roughness: 0.5, envMapIntensity: 1.6, side: 2 });
+  shade(root, -86, -3, 25, 25);
+  shade(root, 52, -17, 14, 14);
   finish();
 
   // --- the ready-made models: [name, picture, parent, matrix, look]
   const shelf = [];
-  let bx = 58;
+  let bx = 57;
   for (const [i, w] of [[0, 4.3], [1, 3.5], [2, 2.3], [3, 4.1], [4, 4.1], [5, 4.3]]) (bx += w / 2), shelf.push(["book" + i, "books", back, at(bx, 0, -40, 0, 0, 0)]), (bx += w / 2 + 0.1);
   shelf.push(["book6", "books", back, at(bx + 6.2, 0.35, -40, 0, 0, 0.2)]);
   const pile = at(50, 0, 6, 0, -0.3), flat = (y, turn) => new Matrix().multiplyMatrices(pile, new Matrix().multiplyMatrices(at(0, y, 0, 0, turn), at(-11.3, 0, 0, 0, 0, -Math.PI / 2)));
   const list = [
-    ["lamp", "lamp", back, LAMP.at, { arm: 1, side: 2 }],
-    ["plant", "plant", back, at(-43, 0, -39, 0, 0.6)],
-    ["notebook", "notebook", root, at(-56, 0.2, 10, 0, 0.32)],
-    ["pens", "pens", root, at(46, 0, -19, 0, 0.5), { arm: 1 }],
-    ["gamepad", "gamepad", root, at(-60, 0.1, 33, 0, 1.2)],
+    ["lamp", "lamp", back, LAMP, { arm: 1, side: 2, lit: "room_lamp_lit.webp" }],
+    ["pc", "pc", back, PC, { arm: 1, side: 2 }],
+    ["pencils", "pencils", root, CUP],
+    ["plant", "plant", root, at(-86, 0, -3, 0, 0.6)],
+    ["notebook", "notebook", root, NOTEBOOK],
     ["clock", "clock", back, at(24, 66, -49.6), { arm: 1 }],
-    ["glasses", "glasses", root, new Matrix().multiplyMatrices(pile, at(0, 8.6, 4, 0, 2.7)), { arm: 1 }],
+    ["glasses", "glasses", root, new Matrix().multiplyMatrices(pile, at(0, 12.73, 7.4, -0.026, -0.1)), { arm: 1 }],
     ["cards", "cards", back, at(-70, 50, -71.7)],
-    ["board", "board", back, new Matrix().multiplyMatrices(pc, new Matrix().multiplyMatrices(at(-W / 2 + 1.6, 28, -2, 0, 0, -Math.PI / 2), new Matrix().makeScale(0.8, 0.8, 0.8))), { arm: 1, glow: 0.35 }],
     ...shelf,
     ["book8", "books", root, flat(1.25, 0)],
     ["book7", "books", root, flat(2.5 + 1.8, 0.16)],
     ["book9", "books", root, flat(6.2 + 2.1, -0.1)],
   ];
   const skin = new Map();
-  const material = (pic, { arm, side, glow: lit } = {}) => {
+  const material = (pic, { arm, side, lit } = {}) => {
     if (skin.has(pic)) return skin.get(pic);
     const t = (n) => ((n = tex(n)), (n.wrapS = n.wrapT = kit.repeat), n), map = t(`room_${pic}.webp`), o = { map, roughness: 0.62, envMapIntensity: 1.6 };
     if (arm) (o.roughnessMap = o.metalnessMap = t(`room_${pic}_arm.webp`)), (o.metalnessMap.colorSpace = ""), (o.roughness = o.metalness = 1);
     if (side) o.side = side;
-    if (lit) (o.emissive = "#ffffff"), (o.emissiveMap = map), (o.emissiveIntensity = lit);
+    if (lit) (o.emissive = "#ffffff"), (o.emissiveMap = t(lit)), (o.emissiveIntensity = 1.4);
     const m = new Standard(o);
     skin.set(pic, m);
     return m;
   };
   for (const [, pic, , , look] of list) material(pic, look); // ask for the pictures at once
+  const plain = (color, roughness, metalness = 0) => new Standard({ color, roughness, metalness, envMapIntensity: 1.6 });
+  const pcLit = new Basic({ map: tex("room_pc.webp"), side: 2 }), screenMat = new Basic({ map: tex("room_screen.webp") });
+  const grille = new Standard({ color: "#101317", roughness: 0.6, alphaMap: tex("room_pc_top.webp"), transparent: true, depthWrite: false, side: 2 });
+  grille.alphaMap.colorSpace = "";
   models((get) => {
     const add = (name, mat, where, m) => {
-      const mesh = new Mesh(get(name), mat);
-      mesh.receiveShadow = mat !== bulb;
-      mesh.applyMatrix4(m);
+      const mesh = new Mesh(typeof name === "string" ? get(name) : name, mat);
+      mesh.receiveShadow = !mat.isMeshBasicMaterial;
+      m && mesh.applyMatrix4(m);
       where.add(mesh);
+      return mesh;
     };
-    const bulb = new Basic({ color: "#fff1d6" });
     for (const [name, pic, where, m, look] of list) add(name, material(pic, look), where, m);
-    add("bulb", bulb, back, LAMP.at);
+    add("mouse", plain("#dfe5ec", 0.42), back, MOUSE);
+    add("mouse_dark", plain("#39424e", 0.5), back, MOUSE);
+    add("monitor", plain("#15181c", 0.45, 0.2), back, MONITOR);
+    add("monitor_stand", plain("#3a4048", 0.35, 0.7), back, MONITOR);
+    add("screen", screenMat, back, MONITOR);
+    add("pc_lit", pcLit, back, PC);
+    add("pc_cables", plain("#15181d", 0.5), back, PC);
+    frame = PC;
+    picture(back, grille, 14.49, 26.01, at(-1.17, 42.06, -4.1, -Math.PI / 2));
+    const blade = blades(), bladeMat = new Standard({ color: "#0b0e14", roughness: 0.35, transparent: true, opacity: 0.62, side: 2, envMapIntensity: 1.6 });
+    FANS.forEach(([x, y, z, axis], i) => {
+      const hub = new Group();
+      hub.applyMatrix4(at(x, y, z)), hub.applyMatrix4(PC);
+      const rotor = new Group();
+      back.add(hub), hub.add(rotor);
+      add("pcfan" + FILE[i], pcLit, rotor);
+      if (axis !== "x") add(blade, bladeMat, rotor, axis === "y" ? at(0, 0, 0, -Math.PI / 2) : i === 3 ? at(0, 0, 0, 0, Math.PI) : null);
+      rotors.push({ rotor, axis, speed: axis === "z" ? 3.4 : 4.1 });
+    });
   });
 
+  const eye = new V3();
+  let turn = 0, wait = 0;
   return {
     root,
+    // turns the fans while the PC is on the screen, thirty times a second at most
+    spin(dt, camera) {
+      wait += dt;
+      if (!rotors.length || !back.visible || wait < 0.03) return;
+      eye.setFromMatrixPosition(rotors[1].rotor.matrixWorld).project(camera);
+      if (Math.abs(eye.x) < 1.3 && Math.abs(eye.y) < 1.5 && eye.z < 1) {
+        turn += Math.min(wait, 0.1);
+        for (const { rotor, axis, speed } of rotors) rotor.rotation[axis] = turn * speed;
+      }
+      wait = 0;
+    },
     // the open laptop is seen from the wall side, so what stands there gets out of the way
     clear(on) {
       back.visible === on && (back.visible = !on);

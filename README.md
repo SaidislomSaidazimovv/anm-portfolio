@@ -22,4 +22,12 @@ Then open http://localhost:8080. There is no build step.
 
 Based on the desk portfolio by [Ranee Mikaella Gutierrez](https://rmikaella.vercel.app), used with permission.
 
-The room uses ready-made models and textures from [Poly Haven](https://polyhaven.com), all [CC0](https://polyhaven.com/license): Desk Lamp Arm 01, Decorative Book Set 01, Potted Plant 04, Binder Notebook, Stationery Supplies, Circuit Board, Gamepad, Wall Clock, Round Spectacles, Postcard Set 01, European Walnut Veneer 04 and Painted Plaster Wall.
+The room uses ready-made models and textures from [Poly Haven](https://polyhaven.com), all [CC0](https://polyhaven.com/license): Decorative Book Set 01, Potted Plant 04, Binder Notebook, Wall Clock, Round Spectacles, Postcard Set 01, European Walnut Veneer 04 and Painted Plaster Wall.
+
+The PC, monitor, mouse, lamp and pencils are models from Sketchfab, taken from the Objaverse set, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They were made lighter, recoloured in places and rearranged:
+
+- [Monster Gaming PC](https://sketchfab.com/3d-models/903653f86f9b4e16a4446e0afa476c56) by SpeedVenom
+- [Wide Monitor Model 1](https://sketchfab.com/3d-models/0178dfc498eb4593891a491fa2469ede) by Naudaff3D
+- [Computer mouse.](https://sketchfab.com/3d-models/4a6e2b1cf5d54ed5b97da093ed1e74a4) by kubassa
+- [Simple table lamp](https://sketchfab.com/3d-models/0a46feae77af42c3b37c149b11d35c6a) by ivanrastaman064
+- [Pens with Pencil holder - desk props](https://sketchfab.com/3d-models/1f33e40c27fe451e9efda612c69010ae) by janexx
