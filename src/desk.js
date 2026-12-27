@@ -1,5 +1,6 @@
 import { intro as ec, sheets as Do, contactNote as r2, cv as p0, tools as m0, links as g0, me as Wr } from "./content.js";
 import { projects as d0 } from "./projects.js";
+import { buildRoom } from "./room.js";
 const LIVE = !window.NO_FRAMES; // the single-file preview can't load other sites
 const FOOTER = (p) => (p?.sample ? "Sample project from the template" : "\xA9 2026 " + Wr.signature);
 var Ge = {
@@ -28,6 +29,25 @@ var Ge = {
   "photo.webp": "photo.7eacba66.webp",
   "pouch_base.webp": "pouch_base.78f1b2f9.webp",
   "pouch_mid.webp": "pouch_mid.3512d6aa.webp",
+  "room_keys.webp": "room_keys.3852783a.webp",
+  "room_wood.webp": "room_wood.b0410cd9.webp",
+  "room_wall.webp": "room_wall.a27a4367.webp",
+  "room_lamp.webp": "room_lamp.c3b2e73a.webp",
+  "room_lamp_arm.webp": "room_lamp_arm.7e6afed9.webp",
+  "room_plant.webp": "room_plant.c8eedc1e.webp",
+  "room_notebook.webp": "room_notebook.cb26a11b.webp",
+  "room_pens.webp": "room_pens.32efce5d.webp",
+  "room_pens_arm.webp": "room_pens_arm.dba937ba.webp",
+  "room_board.webp": "room_board.8b8eff48.webp",
+  "room_board_arm.webp": "room_board_arm.9331b882.webp",
+  "room_gamepad.webp": "room_gamepad.3304aba9.webp",
+  "room_clock.webp": "room_clock.001d45c0.webp",
+  "room_clock_arm.webp": "room_clock_arm.72cde564.webp",
+  "room_glasses.webp": "room_glasses.9c327200.webp",
+  "room_glasses_arm.webp": "room_glasses_arm.33510ddc.webp",
+  "room_cards.webp": "room_cards.8c815a67.webp",
+  "room_books.webp": "room_books.fde0c320.webp",
+  "room_models.bin": "room_models.d4b5c7cf.bin",
   "scratches.webp": "scratches.1f7a0fa7.webp",
   "fonts/barlow-latin-500-normal.woff2": "fonts/barlow-latin-500-normal.cd759df8.woff2",
   "fonts/barlow-latin-600-normal.woff2": "fonts/barlow-latin-600-normal.4b52ddd4.woff2",
@@ -31261,6 +31281,8 @@ function dr(n, t, e) {
   for (let a = 0; a < s.count; a++) r.setXY(a, s.getX(a) / n + 0.5, s.getY(a) / t + 0.5);
   return (i.rotateX(-Math.PI / 2), i);
 }
+var deskMat,
+  KEYS = [[0,0,1],[1,0,1],[2,0,1],[3,0,1],[4,0,1],[5,0,1],[6,0,1],[7,0,1],[8,0,1],[9,0,1],[10,0,1],[11,0,1],[12,0,1],[13,0,2],[15,0,1],[0,1,1.5],[1.5,1,1],[2.5,1,1],[3.5,1,1],[4.5,1,1],[5.5,1,1],[6.5,1,1],[7.5,1,1],[8.5,1,1],[9.5,1,1],[10.5,1,1],[11.5,1,1],[12.5,1,1],[13.5,1,1.5],[15,1,1],[0,2,1.75],[1.75,2,1],[2.75,2,1],[3.75,2,1],[4.75,2,1],[5.75,2,1],[6.75,2,1],[7.75,2,1],[8.75,2,1],[9.75,2,1],[10.75,2,1],[11.75,2,1],[12.75,2,2.25],[15,2,1],[0,3,2.25],[2.25,3,1],[3.25,3,1],[4.25,3,1],[5.25,3,1],[6.25,3,1],[7.25,3,1],[8.25,3,1],[9.25,3,1],[10.25,3,1],[11.25,3,1],[12.25,3,1.75],[14,3,1],[15,3,1],[0,4,1.25],[1.25,4,1.25],[2.5,4,1.25],[3.75,4,6.25],[10,4,1],[11,4,1],[12,4,1],[13,4,1],[14,4,1]];
 var gc = (n, t, e = 1, i = 1) => new an(n, t, e, i).rotateX(-Math.PI / 2);
 function Vs(n, t) {
   let e = document.createElement("canvas");
@@ -31295,10 +31317,10 @@ var V2 = (n, t) => n && n.x >= t.x && n.x <= t.x + t.w && n.y >= t.y && n.y <= t
   };
 {
   let n = _r("felt.webp"),
-    t = 900 / 19;
+    t = 86 / 19;
   ((n.wrapS = n.wrapT = Ri), n.repeat.set(t, t));
   let e = new Pt(
-    gc(900, 900),
+    gc(86, 86),
     new de({
       map: n,
       normalMap: af("felt_n.webp", t),
@@ -31308,8 +31330,48 @@ var V2 = (n, t) => n && n.x >= t.x && n.x <= t.x + t.w && n.y >= t.y && n.y <= t
       envMapIntensity: 0.6,
     }),
   );
-  ((e.renderOrder = 1), (e.receiveShadow = !0), dn.add(e));
+  ((e.renderOrder = 1), (e.receiveShadow = !0), dn.add(e), (deskMat = e));
 }
+// room_models.bin: gzip of [length][JSON list][positions, normals, uvs, indices], made from the CC0 originals
+var roomModels = (n) => {
+  oc.itemStart("room");
+  (async () => {
+    let t = await fetch(Mi("room_models.bin")),
+      e = await new Response(t.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(),
+      i = new DataView(e).getUint32(0, !0),
+      s = Object.fromEntries(JSON.parse(new TextDecoder().decode(new Uint8Array(e, 4, i))).map((r) => [r.name, r])),
+      o = 4 + i;
+    n((r) => {
+      let a = s[r],
+        l = a.count,
+        c = new Uint16Array(e, o + a.p, l * 3),
+        h = new Int8Array(e, o + a.n, l * 3),
+        u = new Int16Array(e, o + a.u, l * 2),
+        d = new hn();
+      return (
+        d.setAttribute("position", new Kn(Float32Array.from(c, (f, _) => f * a.scale + a.lo[_ % 3]), 3)),
+        d.setAttribute("normal", new Kn(Float32Array.from(h, (f) => f / 127), 3)),
+        d.setAttribute("uv", new Kn(Float32Array.from(u, (f, _) => (_ % 2 ? 1 - f / 8191 : f / 8191)), 2)),
+        d.setIndex([...new (a.wide ? Uint32Array : Uint16Array)(e, o + a.i, a.tris)]),
+        d
+      );
+    });
+  })()
+    .catch((t) => console.warn("room", t))
+    .finally(() => oc.itemEnd("room"));
+};
+var deskRoom = buildRoom(
+  {
+    Group: Le, Mesh: Pt, Geometry: hn, Attr: Kn, Box: An, Lathe: Tr, Tube: Ii, Curve: di, Plane: an, Ring: Tl, Color: pe, V2: St, V3: V,
+    Matrix: ke, Euler: qi, Quat: vn, Standard: de, Physical: Rn, Basic: si, repeat: Ri,
+    rounded: (n, t, e, i, s, r) => Xo(n, t, e, i, s, r),
+    canvas: (n, t) => Vs(n, t),
+  },
+  _r,
+  KEYS,
+  roomModels,
+);
+dn.add(deskRoom.root);
 var Ke = { root: new Le(), mesh: new Pt(gc(20.7, 30.6, 30, 46), new si()) };
 Ke.root.add(Ke.mesh);
 dn.add(Ke.root);
@@ -33269,6 +33331,7 @@ function cg() {
 }
 function SS() {
   ((Ee = sg(tp())),
+    deskRoom.fit(Ee.portrait),
     lr(pr, Ee.laptop),
     lr(Es, Ee.phone),
     lr(xc, Ee.coffee),
@@ -33283,7 +33346,8 @@ function SS() {
     (Gi = 0),
     bS());
 }
-var Ju = () => Se.degToRad(xn.fov);
+var FOV = 24,
+  Ju = () => Se.degToRad(FOV);
 function is(n, t) {
   let e = Math.tan(Ju() / 2);
   return Math.max(t / 2 / e, n / 2 / (e * xn.aspect));
@@ -33346,7 +33410,9 @@ Object.assign(In, {
   zoomSpeed: 0.8,
   panSpeed: 0.6,
   minPolarAngle: 0.012,
-  maxPolarAngle: 1.32,
+  maxPolarAngle: 1.4,
+  minAzimuthAngle: -0.95,
+  maxAzimuthAngle: 0.95,
   screenSpacePanning: !1,
 });
 var ug = () => {
@@ -34020,13 +34086,13 @@ function rp() {
     dn.updateMatrixWorld(!0));
   {
     let s = B0(),
-      r = (Os / (2 * Math.tan(Se.degToRad(xn.fov / 2)) * s.pos.distanceTo(s.target))) * t,
+      r = (Os / (2 * Math.tan(Se.degToRad(FOV / 2)) * s.pos.distanceTo(s.target))) * t,
       a = (r * Math.min(devicePixelRatio, 2)) / 1920;
     ((Sg = 1920 / r), (gn.sharp = Math.round(Se.clamp(a * 1.5, 1, 1.5) * 4) / 4));
   }
   let i = wi().pos.length();
-  ((dn.fog.near = i * 1.25),
-    (dn.fog.far = i * 3.2),
+  ((dn.fog.near = Math.max(260, i * 2.2)),
+    (dn.fog.far = Math.max(620, i * 5)),
     Qt === "home" && !fr
       ? Oo(wi())
       : Qt === "laptop"
@@ -34131,6 +34197,24 @@ function placeSite() {
     g = `${r} ${a} ${h}`;
   g !== siteAt && ((siteAt = g), Object.assign(siteBox.style, { width: r + "px", height: a + "px", transform: `matrix(${h})` }));
 }
+// From above the desk is seen as it is. Tilt the view down and it becomes the view of someone sitting there:
+// a wider lens, looking up from the desk top towards the wall.
+var seat = 0;
+function sitDown(n) {
+  let t = 0;
+  if (Qt === "home") {
+    let i = xn.position.x - In.target.x,
+      s = xn.position.z - In.target.z;
+    t = Se.smoothstep(Un ? Math.acos(Se.clamp((xn.position.y - Nn.target.y) / xn.position.distanceTo(Nn.target), -1, 1)) : Math.atan2(Math.hypot(i, s), xn.position.y - In.target.y), 0.35, 1.3);
+  }
+  seat = Math.abs(t - seat) < 0.002 ? t : seat + (t - seat) * (1 - Math.exp(-n * 9));
+  if (Qt === "home" && !Un) {
+    let i = seat * (Ee.portrait ? 20 : 11) - In.target.y;
+    ((In.target.y += i), (xn.position.y += i));
+  }
+  let e = FOV + seat * (Ee.portrait ? 12 : 17);
+  Math.abs(xn.fov - e) > 0.01 && ((xn.fov = e), xn.updateProjectionMatrix());
+}
 function wg(n) {
   let t = Se.clamp((n - rf) / 1e3, 0, 0.12);
   if (((rf = n), ES(n), Wo && (Qt !== "home" || n - B2 > 33))) {
@@ -34164,12 +34248,13 @@ function wg(n) {
       ? (In.update(),
         (In.target.x = Se.clamp(In.target.x, -30, 30)),
         (In.target.z = Se.clamp(In.target.z, -30, 30)),
-        (In.target.y = 0),
         (In.minDistance = 18),
         (In.maxDistance = wi().pos.length() * 1.6),
         Nn.pos.copy(xn.position),
         Nn.target.copy(In.target))
       : (xn.position.copy(Nn.pos), xn.lookAt(Nn.target)));
+  sitDown(t);
+  deskRoom.clear(Qt === "laptop" && xn.position.z < -6);
   let r = i > 0 && Ms.visible;
   placeSite();
   (mc.frame(n, { on: r, moved: e || i !== H2, draw: HS }), (H2 = i), requestAnimationFrame(wg));
