@@ -5,7 +5,7 @@ An interactive 3D desk portfolio. The laptop opens to projects, the folder to ex
 ## Change it
 
 - `src/content.js`: name, bio, papers, tools, links, ID card
-- `src/projects.js`: one browser tab per project
+- `src/projects.js`: one browser tab per project (`hidden: true` keeps one out of sight)
 - `assets/`: pictures, such as `photo` (polaroid), `lid` (laptop stickers) and `lanyard`
 - After changing words, run `npm run text` to refresh the plain-text version in `index.html`
 
