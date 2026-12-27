@@ -27983,7 +27983,7 @@ function V1({ scene: n }) {
     (t.shadow.bias = 0),
     Object.assign(t.shadow.camera, { left: -Po / 2, right: Po / 2, top: Po / 2, bottom: -Po / 2, near: _b, far: xb }),
     n.add(t));
-  let e = new go("#f7bfd5", 0.8);
+  let e = new go("#cfdef5", 0.8);
   return (e.position.set(-50, 26, 60), n.add(e), (Ru.sunPattern.value = vb()), t);
 }
 function vb() {
@@ -28010,7 +28010,7 @@ function G1(n) {
     return (f.position.set(h, u, d), f.lookAt(0, 0, 0), t.add(f), f);
   };
   for (let a of [-1, 0, 1]) for (let o of [0, 1]) i("#fff6ec", 13, 1.75, 1.75, 4.2 + a * 1.5, 4.2 + o * 1.6, -5.2 + a * 1.3);
-  (i("#fff8f2", 1.5, 9, 6, -1, 5.9, 2), i("#ffb3cf", 1.7, 5, 3, -8, 2.6, 3), i("#cfdcff", 2.2, 1, 5, -6, 3, -7));
+  (i("#fff8f2", 1.5, 9, 6, -1, 5.9, 2), i("#bcd5ff", 1.7, 5, 3, -8, 2.6, 3), i("#cfdcff", 2.2, 1, 5, -6, 3, -7));
   let s = new wo(n),
     r = s.fromScene(t, 0.025).texture;
   return (s.dispose(), r);
@@ -28184,7 +28184,7 @@ var Mb = 900,
   Mn = (n) => n * zr - 9,
   Sb = N1,
   Ns = (n, t) => `${n} ${t * zr}px ${Sb}`,
-  X1 = "#df6f9c";
+  X1 = "#4f96ee";
 function q1({ links: n, open: t }) {
   let e = document.createElement("canvas");
   ((e.width = Pu), (e.height = Cu));
@@ -28275,13 +28275,13 @@ function q1({ links: n, open: t }) {
     let M = d1(w);
     ((i.font = Ns(800, 352)), "letterSpacing" in i && (i.letterSpacing = `${-6 * zr}px`));
     let b = i.createLinearGradient(0, Mn(340), 0, Mn(600));
-    (b.addColorStop(0, "#e2578a"),
-      b.addColorStop(1, "#c4295c"),
+    (b.addColorStop(0, "#3f8ff0"),
+      b.addColorStop(1, "#1c56bd"),
       i.save(),
       i.translate(ae(590), 0),
       i.scale(0.88, 1),
       i.save(),
-      (i.shadowColor = "rgba(90,10,40,.35)"),
+      (i.shadowColor = "rgba(10,35,90,.35)"),
       (i.shadowBlur = ae(14)),
       (i.shadowOffsetY = ae(6)),
       (i.fillStyle = b),
@@ -29052,7 +29052,7 @@ var Db = 10.6,
           [e + 66, i + 98],
           [e + 112, i + 34],
         ],
-        "#c22f6b",
+        "#1d62c4",
         8,
         { passes: 2, alpha: 0.75 },
       ),
@@ -29148,7 +29148,7 @@ var Db = 10.6,
     { dye: "#f3e2cd", scans: ["kraft"], bump: "kraft_n", rough: [3, 3, 3, 18] },
     { dye: "#f3d768", scans: ["white", "creased"], bump: "creased_n", rough: [18, 3, 3, 3], ruled: !0 },
   ],
-  Q1 = { dye: "#f3a9c2", scans: ["recycled"], bump: "white_n", rough: [3, 16, 3, 3] };
+  Q1 = { dye: "#a3dcf0", scans: ["recycled"], bump: "white_n", rough: [3, 16, 3, 3] };
 function t2({ sheets: n, contact: t, canvasTexture: e, wrap: i, normalMap: s }) {
   let r = new Le(),
     a = (p, x, w, M, b) => {
@@ -32123,7 +32123,7 @@ function vc(n = null, t = null) {
     e.font = `${b}px ${bn}`;
     let E = e.measureText(v).width,
       T = E + 76;
-    (a.highlight(e, S - 14, y - b * 0.72, T + 26, b * 0.98, n === g ? "#ff9cc0" : "#ffc0d6"),
+    (a.highlight(e, S - 14, y - b * 0.72, T + 26, b * 0.98, n === g ? "#8fc1ff" : "#bbdcff"),
       a.write(e, v, S, y, b, o, bn, { bold: 2, slope: 0 }),
       a.arrow(e, S + E + 18, y - b * 0.24, 46, o, 5),
       x(g, S - 14, y - b, T + 26, b * 1.5),
