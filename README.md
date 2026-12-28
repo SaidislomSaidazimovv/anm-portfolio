@@ -8,6 +8,7 @@ An interactive 3D desk portfolio. The laptop opens to projects, the folder to ex
 - `src/projects.js`: one browser tab per project (`hidden: true` keeps one out of sight)
 - `assets/`: pictures, such as `photo` (polaroid), `lid` (laptop stickers) and `lanyard`
 - `src/room.js`: the room around the desk (wall, monitor, PC, lamp, books and so on)
+- `WALLS` in `src/windows.js`: the wallpapers of the big monitor; the first one is the default, and one with an `.mp4` moves
 - `src/windows.js`: the desktop on the big monitor (`PASSWORD` and `HINT` are at the top); its icons are in `src/windows-icons.js`
 - `BULB` in `src/room.js`: how strong and how warm the desk lamp is
 - `LED` in `src/room.js`: how strong the PC's coloured lights are and how fast the colour travels (`turn`, in seconds)
@@ -49,4 +50,4 @@ The key charms, the things in the pouch and two of the coasters come from the sa
 
 The other coasters use Terrazzo Tiles, Patterned Slate Tiles and Brown Leather from Poly Haven (CC0). The metal charm is the alien monster from [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT), and so is the skull on the laptop. The coffee cup, raccoon and computer guy stickers come from [Openclipart](https://openclipart.org) (CC0).
 
-The desktop on the monitor is drawn for this portfolio and is not made by or connected with Microsoft. It uses [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) and [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT), [Devicon](https://devicon.dev), [vscode-icons](https://github.com/vscode-icons/vscode-icons) and [Flat Color Icons](https://github.com/icons8/flat-color-icons) (MIT), [SVG Logos](https://github.com/gilbarbara/logos) (CC0) and the Selawik font (OFL). Its wallpapers are parts of Poly Haven panoramas (CC0): Table Mountain 1, Clarens Night 02 and Venice Sunset. Logos belong to their owners.
+The desktop on the monitor is drawn for this portfolio and is not made by or connected with Microsoft. It uses [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) and [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT), [Devicon](https://devicon.dev), [vscode-icons](https://github.com/vscode-icons/vscode-icons) and [Flat Color Icons](https://github.com/icons8/flat-color-icons) (MIT), [SVG Logos](https://github.com/gilbarbara/logos) (CC0) and the Selawik font (OFL). The anime wallpapers (`assets/wall_*`) were picked by the owner of this site; they belong to their artists and publishers and are not free to reuse. The landscapes are parts of Poly Haven panoramas (CC0): Table Mountain 1, Clarens Night 02 and Venice Sunset. Logos belong to their owners.

@@ -11,11 +11,26 @@ const THEMES = {
   dark: { win: "#202020", side: "#1c1c1c", layer: "#272727", card: "#2f2f2f", line: "rgba(255,255,255,.09)", text: "#ffffff", sub: "#c4c4c4", hover: "rgba(255,255,255,.075)", press: "rgba(255,255,255,.12)", accent: "#4cc2ff", onAccent: "#00263a", bar: "rgba(26,28,34,.8)", menu: "rgba(40,42,48,.93)", field: "#2d2d2d", good: "#6ccb5f" },
   light: { win: "#f3f3f3", side: "#ececec", layer: "#fbfbfb", card: "#ffffff", line: "rgba(0,0,0,.1)", text: "#1a1a1a", sub: "#5c5c5c", hover: "rgba(0,0,0,.05)", press: "rgba(0,0,0,.09)", accent: "#005fb8", onAccent: "#ffffff", bar: "rgba(238,241,247,.84)", menu: "rgba(247,248,250,.95)", field: "#ffffff", good: "#0f7b0f" },
 };
-const WALLS = [["Table Mountain", "win_coast.webp"], ["Clarens at night", "win_hills.webp"], ["Venice sunset", "win_sunset.webp"], ["Blocks", "room_screen.webp"]];
-const LOCK_WALL = "win_hills.webp";
+// name, picture, small picture, film. The first one is there at the start; the lock screen shows the same one.
+const WALLS = [
+  ["Dream Chaser", "wall_dream.webp", "wall_dream_s.webp", "wall_dream.mp4"],
+  ["Winter Silence", "wall_winter.webp", "wall_winter_s.webp", "wall_winter.mp4"],
+  ["Miku in the studio", "wall_miku_room.webp", "wall_miku_room_s.webp", "wall_miku_room.mp4"],
+  ["Midnight Carlotta", "wall_carlotta.webp", "wall_carlotta_s.webp", "wall_carlotta.mp4"],
+  ["Scarlet", "wall_nikke.webp", "wall_nikke_s.webp", "wall_nikke.mp4"],
+  ["Nino", "wall_nino.webp", "wall_nino_s.webp", "wall_nino.mp4"],
+  ["Violet lily", "wall_lily.webp", "wall_lily_s.webp"],
+  ["Hatsune Miku x ROG", "wall_miku_rog.webp", "wall_miku_rog_s.webp"],
+  ["Red smile", "wall_red.webp", "wall_red_s.webp"],
+  ["Gachiakuta", "wall_gachi.webp", "wall_gachi_s.webp"],
+  ["Death Note", "wall_apple.webp", "wall_apple_s.webp"],
+  ["Table Mountain", "win_coast.webp"], ["Clarens at night", "win_hills.webp"], ["Venice sunset", "win_sunset.webp"], ["Blocks", "room_screen.webp"],
+];
+// where the clock of the lock screen stands (0 left, 1 right), so that it doesn't cover anyone
+const CLOCK = { "wall_dream.webp": 0.82, "wall_winter.webp": 0.8, "wall_carlotta.webp": 0.2, "wall_nikke.webp": 0.82, "wall_nino.webp": 0.3, "wall_lily.webp": 0.2, "wall_miku_rog.webp": 0.8, "wall_red.webp": 0.5, "wall_gachi.webp": 0.84, "wall_apple.webp": 0.3 };
 const BAR = 48;
 
-export function buildWindows({ canvas, url, open, say, person, bio, sheets, tools, links, cv, projects, touch }) {
+export function buildWindows({ canvas, url, open, say, person, bio, sheets, tools, links, cv, projects, touch, film }) {
   const screen = canvas.getContext("2d");
   let g = screen;
   const last = (a) => a[a.length - 1];
@@ -30,6 +45,10 @@ export function buildWindows({ canvas, url, open, say, person, bio, sheets, tool
   let lastClick = { id: null, at: 0 };
   const anims = new Set();
   const redraw = () => (dirty = true);
+  // a moving wallpaper is not painted here: this picture is left clear and the film shows through it (see desk.js)
+  const setWall = (n) => ((wall = n), film.want(WALLS[n][3] || null), redraw());
+  const moving = () => !!WALLS[wall][3] && film.on(WALLS[wall][3]);
+  const thumb = (n) => WALLS.find((w) => w[1] === n)?.[2] || n;
   const name = person.name.join(" ");
 
   // --- pictures and type
@@ -286,9 +305,11 @@ export function buildWindows({ canvas, url, open, say, person, bio, sheets, tool
     (zones = []), (clips = []);
     g.setTransform(k, 0, 0, k, 0, 0);
     (g.globalAlpha = 1), (g.imageSmoothingQuality = "high");
+    moving() && g.clearRect(0, 0, W, H);
     if (mode === "lock") drawLock();
     else drawDesk();
-    if (night) (g.globalCompositeOperation = "multiply"), (g.fillStyle = "#ffd9a0"), g.fillRect(0, 0, W, H), (g.globalCompositeOperation = "source-over");
+    if (night && moving()) (g.fillStyle = "rgba(255,150,40,.16)"), g.fillRect(0, 0, W, H); // a film can't be multiplied from here
+    else if (night) (g.globalCompositeOperation = "multiply"), (g.fillStyle = "#ffd9a0"), g.fillRect(0, 0, W, H), (g.globalCompositeOperation = "source-over");
     if (dim) (g.fillStyle = `rgba(0,0,0,${dim * 0.75})`), g.fillRect(0, 0, W, H);
   }
   const clock = () => new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: false }).replace(/^24/, "00");
@@ -307,24 +328,26 @@ export function buildWindows({ canvas, url, open, say, person, bio, sheets, tool
     g.restore();
   }
   function drawLock() {
-    const cx = W / 2, pic = asset(LOCK_WALL);
+    const cx = W / 2, pic = moving() ? null : asset(WALLS[wall][1]);
     if (stage === 3) {
       (g.fillStyle = "#000"), g.fillRect(0, 0, W, H), icon("start", cx - 38, H * 0.3, 76), dots(cx, H * 0.72, 15), text("Restarting", cx, H * 0.86, 15, { a: "center", c: "#fff" });
       return;
     }
-    (g.fillStyle = "#123"), g.fillRect(0, 0, W, H), pic && cover(pic, 0, 0, W, H);
+    moving() || ((g.fillStyle = "#123"), g.fillRect(0, 0, W, H)), pic && cover(pic, 0, 0, W, H);
     const s = slide, u = small ? 1 : 1.1;
     if (s > 0) {
-      const b = frost(LOCK_WALL);
+      const b = frost(WALLS[wall][1]);
       (g.globalAlpha = s), b && g.drawImage(b, 0, 0, W, H), (g.fillStyle = "rgba(0,0,0,.28)"), g.fillRect(0, 0, W, H), (g.globalAlpha = 1);
     }
+    if (tall && s < 1) (g.fillStyle = `rgba(0,0,0,${0.42 * (1 - s)})`), g.fillRect(0, 0, W, H); // a phone has no room beside the picture for the clock
     if (s < 1) {
+      const lx = tall ? cx : W * (CLOCK[WALLS[wall][1]] ?? 0.5);
       g.save(), (g.globalAlpha = 1 - s), g.translate(0, -90 * s);
-      (g.shadowColor = "rgba(0,0,0,.35)"), (g.shadowBlur = 14 * k);
-      text(clock(), cx, 118 * u, 92 * u, { w: 600, a: "center", c: "#fff" });
-      text(longDate(), cx, 152 * u, 21 * u, { w: 400, a: "center", c: "#fff" });
-      glyph("lock-closed", cx - 9, 22, 18, "#fff");
-      live && text(touch ? "Tap to unlock" : "Click or press any key to unlock", cx, H - 26, 14, { a: "center", c: "rgba(255,255,255,.9)" });
+      (g.shadowColor = "rgba(0,0,0,.6)"), (g.shadowBlur = 14 * k);
+      text(clock(), lx, 118 * u, 92 * u, { w: 600, a: "center", c: "#fff" });
+      text(longDate(), lx, 152 * u, 21 * u, { w: 400, a: "center", c: "#fff" });
+      glyph("lock-closed", lx - 9, 22, 18, "#fff");
+      live && text(touch ? "Tap to unlock" : "Click or press any key to unlock", lx, H - 26, 14, { a: "center", c: "rgba(255,255,255,.9)" });
       g.restore();
     }
     const rx = S.x + S.w - 22;
@@ -404,13 +427,13 @@ export function buildWindows({ canvas, url, open, say, person, bio, sheets, tool
       zone(id, ...spot(i), cw - 4, ch - 4, { click: () => ((picked = id), closeAll()), dbl: () => openItem(f), menu: () => ((picked = id), [["Open", "open", () => openItem(f)]]) });
     });
     // the wallpaper with its icons is painted once and kept until something on it changes
-    const own = (id) => (/^d\d+$/.test(id) ? id : ""), key = [wall, own(picked), own(hover), loaded, fontsIn, k, S.x].join();
+    const own = (id) => (/^d\d+$/.test(id) ? id : ""), clear = moving(), key = [wall, clear, own(picked), own(hover), loaded, fontsIn, k, S.x].join();
     if (key !== backdrop.key) {
       backdrop.key = key;
       (backdrop.c.width = canvas.width), (backdrop.c.height = canvas.height);
       (g = backdrop.g), g.setTransform(k, 0, 0, k, 0, 0);
-      const pic = asset(WALLS[wall][1]);
-      (g.fillStyle = "#16324f"), g.fillRect(0, 0, W, H), pic && cover(pic, 0, 0, W, H);
+      const pic = clear ? null : asset(WALLS[wall][1]);
+      clear || ((g.fillStyle = "#16324f"), g.fillRect(0, 0, W, H)), pic && cover(pic, 0, 0, W, H);
       DESK.forEach((f, i) => {
         const [x, y] = spot(i), on = picked === "d" + i;
         if (on || hover === "d" + i) fill(x, y, cw - 4, ch - 4, 4, on ? "rgba(255,255,255,.22)" : "rgba(255,255,255,.12)"), on && stroke(x, y, cw - 4, ch - 4, 4, "rgba(255,255,255,.28)");
@@ -433,7 +456,7 @@ export function buildWindows({ canvas, url, open, say, person, bio, sheets, tool
     if (f.icon === "desktopPc") return pcIcon(x, y, s);
     if (f.icon === "home") return glyph("home", x, y, s, t.accent);
     if (f.thumb) {
-      const i = asset(f.thumb);
+      const i = asset(thumb(f.thumb));
       if (i) { const h = s * 0.72; g.save(), rr(x, y + (s - h) / 2, s, h, 3), g.clip(), cover(i, x, y + (s - h) / 2, s, h), g.restore(); return; }
     }
     icon(f.icon, x, y, s);
@@ -445,7 +468,7 @@ export function buildWindows({ canvas, url, open, say, person, bio, sheets, tool
     ["New text file", "document", () => launch("notepad", {})],
     ["Open in Terminal", "code", () => launch("terminal")],
     null,
-    ["Next desktop background", "image", () => (wall = (wall + 1) % WALLS.length)],
+    ["Next desktop background", "image", () => setWall((wall + 1) % WALLS.length)],
     ["Personalize", "paint-brush", () => launch("settings", { page: "Personalization" })],
   ];
   function drawMenu() {
@@ -647,7 +670,7 @@ export function buildWindows({ canvas, url, open, say, person, bio, sheets, tool
     const step = (d) => (w.i = (w.i + d + w.list.length) % w.list.length);
     [["chevron-left", x + 10, -1], ["chevron-right", x + ww - 46, 1]].forEach(([a, X, d]) => (button(id + d, X, y + H0 / 2 - 18, 36, 36, () => step(d), { r: 18, c: "rgba(0,0,0,.45)" }), glyph(a, X + 9, y + H0 / 2 - 9, 18, "#fff")));
     text(`${w.i + 1} of ${w.list.length}`, x + 16, y + h - 17, 13, { c: t.sub });
-    if (n >= 0) { const on = n === wall; button(id + "set", x + ww - 184, y + h - 38, 172, 30, () => (wall = n), { c: t.card }), glyph(on ? "checkmark" : "image", x + ww - 174, y + h - 31, 16), text(on ? "On the desktop" : "Set as background", x + ww - 150, y + h - 18, 13); }
+    if (n >= 0) { const on = n === wall; button(id + "set", x + ww - 184, y + h - 38, 172, 30, () => setWall(n), { c: t.card }), glyph(on ? "checkmark" : "image", x + ww - 174, y + h - 31, 16), text(on ? "On the desktop" : "Set as background", x + ww - 150, y + h - 18, 13); }
   }
 
   function terminal(w, x, y, ww, h) {
@@ -785,7 +808,7 @@ export function buildWindows({ canvas, url, open, say, person, bio, sheets, tool
         text("Background", X, Y + 26, 15, { w: 600 }), (Y += 38);
         const cols = small ? 2 : 3, tw = (cw - 10 * (cols - 1)) / cols, th = tw * 0.5;
         WALLS.forEach(([n, f], i) => {
-          const bx = X + (i % cols) * (tw + 10), by = Y + ((i / cols) | 0) * (th + 32), pic = asset(f), hot = zone(id + "w" + i, bx, by, tw, th, { win: w, click: () => (wall = i), cursor: "pointer", wheelOf: id });
+          const bx = X + (i % cols) * (tw + 10), by = Y + ((i / cols) | 0) * (th + 32), pic = asset(thumb(f)), hot = zone(id + "w" + i, bx, by, tw, th, { win: w, click: () => setWall(i), cursor: "pointer", wheelOf: id });
           g.save(), rr(bx, by, tw, th, 6), g.clip(), pic && cover(pic, bx, by, tw, th), g.restore(), stroke(bx, by, tw, th, 6, i === wall || hot ? t.accent : t.line, i === wall ? 3 : 1.5), text(n, bx + 2, by + th + 18, 12.5, { c: t.sub });
         });
         Y += Math.ceil(WALLS.length / cols) * (th + 32) + 6;
@@ -919,8 +942,9 @@ export function buildWindows({ canvas, url, open, say, person, bio, sheets, tool
     get typing() { return typing(); },
     // loads what the desktop shows, so that nothing pops in later
     preload() {
-      for (const w of WALLS) asset(w[1]);
-      asset(LOCK_WALL), asset("photo.webp"), asset("win_folder.webp"), asset("win_bin.webp");
+      asset(WALLS[wall][1]), film.want(WALLS[wall][3] || null);
+      for (const w of WALLS) asset(w[2] || w[1]);
+      asset("photo.webp"), asset("win_folder.webp"), asset("win_bin.webp");
       for (const n of Object.keys(pictures)) image("svg:" + n, () => "data:image/svg+xml," + encodeURIComponent(pictures[n]));
       return Promise.all([...store.values()].map((e) => e.done));
     },
@@ -1028,7 +1052,7 @@ export function buildWindows({ canvas, url, open, say, person, bio, sheets, tool
       (dirty = false), draw();
       return true;
     },
-    launch, lock,
+    launch, lock, redraw,
     fonts: () => (fontsIn++, redraw()),
   };
 }

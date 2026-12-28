@@ -412,7 +412,15 @@ export function buildRoom(kit, tex, keys, models) {
         }
       }`);
   };
+  // The desktop is a picture with clear places where the wallpaper film shows. Both are mixed here, on the graphics card.
   const screenMat = new Basic({ map: kit.screen, toneMapped: false, fog: false });
+  screenMat.onBeforeCompile = (sh) => {
+    sh.uniforms.film = kit.film;
+    sh.fragmentShader = sh.fragmentShader.replace("void main() {", "uniform sampler2D film;\nvoid main() {").replace("#include <map_fragment>", `
+      vec4 ui = texture2D(map, vMapUv);
+      vec3 shown = ui.rgb + texture2D(film, vec2(vMapUv.x, 1.0 - vMapUv.y)).rgb * (1.0 - ui.a);
+      diffuseColor.rgb = mix(pow(shown * 0.9478672986 + 0.0521327014, vec3(2.4)), shown * 0.0773993808, vec3(lessThanEqual(shown, vec3(0.04045))));`);
+  };
   const grille = new Standard({ color: "#101317", roughness: 0.6, alphaMap: tex("room_pc_top.webp"), transparent: true, depthWrite: false, side: 2 });
   grille.alphaMap.colorSpace = "";
   models((get) => {
@@ -509,6 +517,7 @@ export function buildRoom(kit, tex, keys, models) {
       turn += Math.min(wait, 0.1);
       for (const { rotor, axis, speed } of rotors) rotor.rotation[axis] = turn * speed;
       wait = 0;
+      return true;
     },
     // the open laptop is seen from the wall side, so what stands there gets out of the way
     clear(on) {

@@ -37,6 +37,34 @@ var Ge = {
   "win_hills.webp": "win_hills.a3b8d874.webp",
   "win_sunset.webp": "win_sunset.a3f7a5ac.webp",
   "win_coast.webp": "win_coast.5f16ff99.webp",
+  "wall_dream.webp": "wall_dream.759b61fc.webp",
+  "wall_dream_s.webp": "wall_dream_s.6ebbfdc2.webp",
+  "wall_dream.mp4": "wall_dream.5825be69.mp4",
+  "wall_winter.webp": "wall_winter.c5fe9ef6.webp",
+  "wall_winter_s.webp": "wall_winter_s.2950adb3.webp",
+  "wall_winter.mp4": "wall_winter.228135f6.mp4",
+  "wall_miku_room.webp": "wall_miku_room.9578a58c.webp",
+  "wall_miku_room_s.webp": "wall_miku_room_s.1e04cc54.webp",
+  "wall_miku_room.mp4": "wall_miku_room.e5614d7d.mp4",
+  "wall_carlotta.webp": "wall_carlotta.09ce4bac.webp",
+  "wall_carlotta_s.webp": "wall_carlotta_s.323c8dae.webp",
+  "wall_carlotta.mp4": "wall_carlotta.7e9ccd68.mp4",
+  "wall_nikke.webp": "wall_nikke.83c42c6e.webp",
+  "wall_nikke_s.webp": "wall_nikke_s.7bc3c1e0.webp",
+  "wall_nikke.mp4": "wall_nikke.c52b2d6f.mp4",
+  "wall_nino.webp": "wall_nino.8ccc48df.webp",
+  "wall_nino_s.webp": "wall_nino_s.bfb4c535.webp",
+  "wall_nino.mp4": "wall_nino.76d583e1.mp4",
+  "wall_lily.webp": "wall_lily.46c98823.webp",
+  "wall_lily_s.webp": "wall_lily_s.96c64f92.webp",
+  "wall_miku_rog.webp": "wall_miku_rog.fd971e0b.webp",
+  "wall_miku_rog_s.webp": "wall_miku_rog_s.849955c2.webp",
+  "wall_red.webp": "wall_red.1f7b89f7.webp",
+  "wall_red_s.webp": "wall_red_s.c4ecca74.webp",
+  "wall_gachi.webp": "wall_gachi.531fda48.webp",
+  "wall_gachi_s.webp": "wall_gachi_s.96154ed9.webp",
+  "wall_apple.webp": "wall_apple.ecc6ca29.webp",
+  "wall_apple_s.webp": "wall_apple_s.84472191.webp",
   "win_folder.webp": "win_folder.e0ee1e16.webp",
   "win_bin.webp": "win_bin.2a30511e.webp",
   "room_screen.webp": "room_screen.cfdf1a35.webp",
@@ -30076,12 +30104,12 @@ function n2({ renderer: n, scene: t, camera: e, light: i, onShade: s }) {
       if ((v !== f && (s?.(), (n.shadowMap.needsUpdate = !0), (f = v), (u = Math.max(u, 1))), !at && !u && it?.on && it.moved)) {
         let xt = K - W;
         ((W = K),
-          xt < 120 && ((J += xt), ++Y >= 30 && (J / Y > 24 && j < r.length - 1 && j++, (J = Y = 0))),
-          U(r[j]),
+          xt < 120 && !it.sharp && ((J += xt), ++Y >= 30 && (J / Y > 24 && j < r.length - 1 && j++, (J = Y = 0))),
+          U(r[it.sharp ? 0 : j]),
           p ? n.render(I, e) : (n.render(t, e), G()),
           it.draw(!0),
           $++,
-          (y = j === 0),
+          (y = it.sharp || j === 0),
           (_ = K));
         return;
       }
@@ -31238,8 +31266,56 @@ var loadModels = (file) => (n) => {
   },
   roomModels = loadModels("room_models.bin");
 // the big monitor: a locked Windows desktop, see windows.js
-var pcArt = Vs(2400, 1044),
-  pcWin = buildWindows({
+var pcArt = Vs(2400, 1044);
+((pcArt.t.colorSpace = ""), (pcArt.t.premultiplyAlpha = !0));
+// The wallpaper film. The video goes straight to the graphics card and the desktop is not painted again for it. It only
+// plays while someone can see the monitor, and it is fetched whole before it starts, so a slow network can't hold it up.
+var pcFilm = (() => {
+  let n = document.createElement("video"),
+    t = new Tn(n),
+    e = null,
+    i = !1,
+    s = !1,
+    r = -1,
+    a = !1,
+    o = new Map();
+  ((n.muted = n.loop = n.playsInline = !0), n.setAttribute("playsinline", ""), (n.preload = "auto"));
+  ((t.generateMipmaps = !1), (t.minFilter = t.magFilter = cn), (t.flipY = !1), (t.colorSpace = ""), (t.isVideoTexture = !0), (t.update = () => {}));
+  let l = () => {
+    let c = i && a && !document.hidden;
+    c && n.paused ? n.play().catch(() => {}) : !c && !n.paused && n.pause();
+  };
+  document.addEventListener("visibilitychange", () => l());
+  return {
+    texture: { value: t },
+    ready: Promise.resolve(),
+    on: (c) => i && c === e,
+    want(c) {
+      if (c === e) return this.ready;
+      ((e = c), (i = !1), n.pause());
+      if (!c || $o) return (this.ready = Promise.resolve());
+      return (this.ready = (async () => {
+        try {
+          o.has(c) || o.set(c, URL.createObjectURL(await (await fetch(Mi(c))).blob()));
+          if (e !== c) return;
+          await new Promise((h, u) => ((n.oncanplay = h), (n.onerror = u), (n.src = o.get(c)), n.load()));
+          if (e !== c) return;
+          ((s && (t.dispose(), 1)), (s = i = !0), (r = -1), (t.needsUpdate = !0), l(), pcWin.redraw());
+        } catch {} // the still picture stays
+      })());
+    },
+    play(c) {
+      c !== a && ((a = c), l());
+    },
+    // true when there is a new frame to show
+    tick() {
+      if (!i || n.readyState < 2 || Math.abs(n.currentTime - r) < 0.03) return !1;
+      return ((r = n.currentTime), (t.needsUpdate = !0));
+    },
+  };
+})();
+var pcWin = buildWindows({
+    film: pcFilm,
     canvas: pcArt.c,
     url: Mi,
     open: (n) => np(n),
@@ -31264,7 +31340,7 @@ var deskRoom = buildRoom(
     Matrix: ke, Euler: qi, Quat: vn, Standard: de, Physical: Rn, Basic: si, repeat: Ri,
     rounded: (n, t, e, i, s, r) => Xo(n, t, e, i, s, r),
     canvas: (n, t) => Vs(n, t),
-    fonts: Kl, hand: bn, Spot, Point: Pl, screen: pcArt.t, adapt: (n) => (gi.toneMappingExposure = 1.22 - 0.12 * n),
+    fonts: Kl, hand: bn, Spot, Point: Pl, screen: pcArt.t, film: pcFilm.texture, adapt: (n) => (gi.toneMappingExposure = 1.22 - 0.12 * n),
   },
   _r,
   KEYS,
@@ -34114,7 +34190,8 @@ function kS(n, t) {
 sn.addEventListener("webglcontextrestored", () => {
   (gn.forget(), mc.invalidate());
 });
-var rf = performance.now(),
+var roomSeen = -1e9,
+  rf = performance.now(),
   H2 = 0,
   HS = () => K0.render(xn, Ms.matrixWorld);
 // The live website in the open tab: an iframe laid exactly over the laptop screen.
@@ -34216,16 +34293,21 @@ function wg(n) {
   let atPc = Qt === "pc" && !Un,
     typed = deskRoom.screen.shown && pcWin.update(n);
   typed && ((pcArt.t.needsUpdate = !0), mc.ownPicture(deskRoom.screen.mesh.material), atPc || mc.invalidate());
-  $o || atPc || deskRoom.spin(t, xn);
+  // At the monitor its film plays at full speed. From the desk it only moves along when the fans have the room drawn
+  // again anyway, and not at all on a computer that is slow to draw.
+  let spun = !$o && !atPc && deskRoom.spin(t, xn);
+  spun && (roomSeen = n);
+  pcFilm.play(Qt === "pc" || (n - roomSeen < 500 && !mc.stats.level));
+  let shown = (atPc || spun || Qt === "pc") && pcFilm.tick();
   let r = i > 0 && Ms.visible;
   placeSite();
-  (mc.frame(n, atPc ? { on: !0, moved: typed, draw: pcDraw } : { on: r, moved: e || i !== H2, draw: HS }), (H2 = i), requestAnimationFrame(wg));
+  (mc.frame(n, atPc ? { on: !0, moved: typed || shown, draw: pcDraw, sharp: !0 } : { on: r, moved: e || i !== H2, draw: HS }), (H2 = i), requestAnimationFrame(wg));
 }
 // While the page says "Setting up the desk": everything that can be opened, turned to or swapped later is loaded and drawn
 // once, out of sight, so the graphics card has it all before the first look.
 async function warmUp() {
   let n = [...drinks, ...coasters].map((o) => o.load()),
-    t = Promise.all([pcWin.preload(), ...n.map((o) => o.ready)]).catch(() => {});
+    t = Promise.all([pcWin.preload(), pcFilm.ready, ...n.map((o) => o.ready)]).catch(() => {});
   await Promise.race([t, new Promise((o) => setTimeout(o, 8e3))]);
   pcWin.update(performance.now()) && (pcArt.t.needsUpdate = !0);
   let e = n.map((o) => o.group || o.mesh).filter((o) => o && !o.parent);
@@ -34292,6 +34374,7 @@ var Oi = (n, t) => {
       pacer: mc,
       room: deskRoom,
       pc: pcWin,
+      film: pcFilm,
       lampSpot: () => {
         let e = deskRoom.lamp.hit.getWorldPosition(new V()).project(xn);
         return [((e.x + 1) / 2) * innerWidth, ((1 - e.y) / 2) * innerHeight];
