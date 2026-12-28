@@ -23,7 +23,7 @@ var Ge = {
   "grain_n.webp": "grain_n.2c153685.webp",
   "lanyard.webp": "lanyard.e750ff80.webp",
   "lid.webp": "lid.94eaa729.webp",
-  "phone_wall.webp": "phone_wall.430d2c3b.webp",
+  "phone_wall.webp": "phone_wall.8cfa5be9.webp",
   "photo.webp": "photo.7eacba66.webp",
   "pouch_base.webp": "pouch_base.05782fa7.webp",
   "room_keys.webp": "room_keys.3852783a.webp",
@@ -28536,7 +28536,7 @@ function z1({ light: n = !1 } = {}) {
       float soft = clamp( 0.07 + gap * 0.11, 0.07, ${e} ) / ${Po.toFixed(1)}, sum = 0.0;
       for ( int i = 0; i < ${t}; i ++ ) {
         float a = float( i ) * 2.3999632; vec2 o = vec2( cos( a ), sin( a ) ) * sqrt( ( float( i ) + 0.5 ) / ${t.toFixed(1)} ) * soft;
-        sum += texture( shadowMap, vec3( shadowCoord.xy + o, shadowCoord.z + dot( slope, o ) - 0.0002 ) );
+        sum += textureLod( shadowMap, vec3( shadowCoord.xy + o, shadowCoord.z + dot( slope, o ) - 0.0002 ), 0.0 );
       }
       shadow = sum / ${t.toFixed(1)};
     }
@@ -28565,7 +28565,7 @@ function z1({ light: n = !1 } = {}) {
         float k = float( n ) * every, d = z * ( 0.985 - 0.13 * k ), reach = wide * ( 0.05 + 0.17 * k );
         for ( int i = 0; i < 4; i ++ ) {
           float a = float( i ) * 1.5708 + k * 0.7;
-          float b = 1.0 - texture( m, vec3( at + vec2( cos( a ), sin( a ) ) * reach, LAMP_DEPTH( d ) ) );
+          float b = 1.0 - textureLod( m, vec3( at + vec2( cos( a ), sin( a ) ) * reach, LAMP_DEPTH( d ) ), 0.0 ); // (Windows can only skip a loop when the level is given)
           sum += b * ( 0.03 + 0.13 * k ); seen += b;
         }
       }
@@ -28577,7 +28577,7 @@ function z1({ light: n = !1 } = {}) {
       int taps = seen > 0.0 && seen < all_ ? ( bulb > 5.0 ? 8 : ${n ? 12 : 20} ) : 0;
       for ( int i = 0; i < taps; i ++ ) {
         float a = float( i ) * 2.3999632; vec2 o = vec2( cos( a ), sin( a ) ) * sqrt( ( float( i ) + 0.5 ) / float( taps ) ) * soft;
-        lit += texture( m, vec3( at + o, LAMP_DEPTH( z - length( o ) / wide * 0.35 ) ) );
+        lit += textureLod( m, vec3( at + o, LAMP_DEPTH( z - length( o ) / wide * 0.35 ) ), 0.0 );
       }
       return lit / float( taps );
     }
@@ -30022,10 +30022,30 @@ function n2({ renderer: n, scene: t, camera: e, light: i, onShade: s }) {
         (1 + (E % 53))),
         K.alphaTest && K.map && (v += K.map.version * E));
     };
+  let marks = [],
+    changed = [],
+    other = !1, // something changed that isn't one thing in one place, such as a light
+    turned = !1, // only the fans did
+    glowed = !1, // only the colour of the PC's lights did
+    calm = 0; // since when nothing else has changed
   function C(K) {
+    let it = E,
+      lt = g;
+    let zt = C0(K, it, lt);
+    if (zt) for (let at of K.children) C(at);
+  }
+  // one thing; true when the things inside it have to be looked at too
+  function C0(K, at, xt) {
+    let zt = C1(K),
+      At = g - xt;
+    if (!(Math.abs(At - marks[at]) < 0.01)) K.userData.glow ? (glowed = !0) : K.isMesh && !K.isInstancedMesh ? changed.push(K) : (other = !0);
+    marks[at] = At;
+    return zt;
+  }
+  function C1(K) {
     if ((E++, !K.visible)) {
       ((g += E * 7), (v += E * 7));
-      return;
+      return !1;
     }
     if (K.isMesh) {
       let it = K.matrixWorld.elements,
@@ -30033,10 +30053,112 @@ function n2({ renderer: n, scene: t, camera: e, light: i, onShade: s }) {
       for (let at = 0; at < 15; at++) (at & 3) !== 3 && (lt += Math.round(it[at] * e2) * (at * 6 + 5));
       ((lt *= 1 + (E % 61)), (g += lt), K.castShadow && (v += lt), Array.isArray(K.material) ? K.material.forEach(T) : T(K.material));
     } else K.isLight && (g += Math.round(K.intensity * 1e3) * 3 + K.color.r * 7001 + K.color.g * 5003 + K.color.b * 9007);
-    for (let it of K.children) C(it);
+    return !0;
   }
+  // Where on the page (in px) a thing and the shadows it throws are. Null: can't tell.
+  let area = null,
+    boxes = new WeakMap(),
+    way = new V(),
+    lampAt = null;
+  function bounds(K) {
+    let it = K.geometry,
+      lt = it.attributes.position.version,
+      at = [1 / 0, 1 / 0, -1 / 0, -1 / 0],
+      xt = K.isLine || K.userData.turns ? 0 : 1.4,
+      { x: zt, y: At } = n.getSize(k);
+    (boxes.get(it) !== lt || !it.boundingBox) && (it.computeBoundingBox(), boxes.set(it, lt));
+    let { min: Vt, max: Xt } = it.boundingBox,
+      Mt = i.position;
+    lampAt ||= (() => {
+      let bt;
+      return (t.traverse((qt) => qt.isSpotLight && !bt && (bt = qt.getWorldPosition(new V()))), bt);
+    })();
+    for (let bt = 0; bt < 8; bt++) {
+      way.set(bt & 1 ? Xt.x : Vt.x, bt & 2 ? Xt.y : Vt.y, bt & 4 ? Xt.z : Vt.z).applyMatrix4(K.matrixWorld);
+      let { x: qt, y: A, z: N } = way,
+        L = Math.max(A, 0),
+        X = L / Mt.y,
+        nt = lampAt && lampAt.y > L + 4 ? L / (lampAt.y - L) : 0;
+      for (let [ot, tt, _t] of K.userData.turns ? [[qt, A, N]] : [[qt, A, N], [qt - Mt.x * X, 0, N - Mt.z * X], lampAt ? [qt + (qt - lampAt.x) * nt, 0, N + (N - lampAt.z) * nt] : [qt, A, N]])
+        for (let Et = -1; Et < 2; Et += 2) {
+          way.set(ot + Et * xt, tt, _t + Et * xt).project(e);
+          if (way.z > 1) return null;
+          let ue = ((way.x + 1) / 2) * zt,
+            Ut = ((way.y + 1) / 2) * At;
+          at = [Math.min(at[0], ue), Math.min(at[1], Ut), Math.max(at[2], ue), Math.max(at[3], Ut)];
+        }
+    }
+    return at;
+  }
+  let seen = new WeakMap(); // where each thing was when it was last drawn
+  // True when only a part of the picture has to be drawn; `area` is that part, with all that changed since the last whole one.
+  function part() {
+    if (other || !changed.length) return !1;
+    for (let K of changed) {
+      let it = bounds(K);
+      if (!it) return !1;
+      for (let lt of [it, seen.get(K) || it]) area = area ? [Math.min(area[0], lt[0]), Math.min(area[1], lt[1]), Math.max(area[2], lt[2]), Math.max(area[3], lt[3])] : lt.slice();
+      seen.set(K, it);
+    }
+    let { x: K, y: it } = n.getSize(k),
+      lt = [Math.max(0, area[0]), Math.max(0, area[1]), Math.min(K, area[2]), Math.min(it, area[3])];
+    // a small part is always drawn sharp, a bigger one as sharp as this computer can keep up with
+    let at = Math.max(0, lt[2] - lt[0]) * Math.max(0, lt[3] - lt[1]) / (K * it);
+    U(at <= (r[c] / r[0]) ** 2 * 0.7 ? r[0] : r[c]);
+    return at < 0.95;
+  }
+  function drawPart() {
+    let { x: K, y: it } = n.getSize(k);
+    draw([Math.min(K - 1, Math.max(0, area[0] - 2)), Math.min(it - 1, Math.max(0, area[1] - 2)), Math.max(1, Math.min(K, area[2] + 2)), Math.max(1, Math.min(it, area[3] + 2))]);
+  }
+  // The canvas keeps its size: giving it another one makes the browser build it anew, which is a hitch of its own.
   function U(K) {
-    Math.abs(K - h) > 0.01 && ((p = !1), (h = K), n.setPixelRatio(K));
+    (Math.abs(n.getPixelRatio() - r[0]) > 0.01 && ((p = !1), n.setPixelRatio(r[0])), (h = K));
+  }
+  let low = null;
+  // A quick frame is drawn smaller in a corner of the canvas and then stretched over all of it, or, with `box` (px), only
+  // that part is drawn and put over the picture kept from before.
+  function draw(box) {
+    let K = h / r[0],
+      { x: it, y: lt } = n.getSize(k),
+      map = ct.material.uniforms.map,
+      cut = (q) => {
+        let a = Math.floor(box[0] * q),
+          o = Math.floor(box[1] * q);
+        (n.setScissor(a, o, Math.max(1, Math.ceil(box[2] * q) - a), Math.max(1, Math.ceil(box[3] * q) - o)), n.setScissorTest(!0));
+      };
+    if (K > 0.99) {
+      box && (n.render(I, e), cut(1));
+      return (n.render(t, e), n.setScissorTest(!1));
+    }
+    let whole = !box;
+    whole && (box = [0, 0, it, lt]);
+    let at = Math.floor(it * K),
+      xt = Math.floor(lt * K),
+      zt = Math.floor(at * r[0]),
+      At = Math.floor(xt * r[0]),
+      kept = map.value;
+    (n.setViewport(0, 0, at, xt), cut(K), n.render(t, e), n.setScissorTest(!1), n.setViewport(0, 0, it, lt));
+    (!low || low.image.width !== zt || low.image.height !== At) &&
+      (low?.dispose(), (low = new pl(zt, At)), (low.minFilter = low.magFilter = En), (low.colorSpace = Cn));
+    n.copyFramebufferToTexture(low);
+    whole || (n.render(I, e), cut(1));
+    ((map.value = low), n.render(I, e), (map.value = kept), n.setScissorTest(!1));
+  }
+  // While things move only the sun's shadows follow in every frame. The lamp's and the shading where things touch take
+  // turns in the frames between, the PC's when all is still again; then everything is worked out once more, so nothing stays behind.
+  let steps = 0,
+    behind = !1,
+    spots = null;
+  function shade(K) {
+    spots ||= (() => {
+      let it = [];
+      return (t.traverse((lt) => lt.isSpotLight && lt.castShadow && ((lt.shadow.autoUpdate = !1), it.push(lt.shadow))), it);
+    })();
+    let it = steps++ % 4;
+    (K || it === 1) && s?.();
+    spots.forEach((lt, at) => (lt.needsUpdate = K || (it === 3 && at === 0)));
+    ((n.shadowMap.needsUpdate = !0), (behind = !K));
   }
   function O(K) {
     ((c = K), (x = w = 0));
@@ -30091,38 +30213,65 @@ function n2({ renderer: n, scene: t, camera: e, light: i, onShade: s }) {
       ((u = Math.max(u, 1)), o() && ((c = Math.min(c, r.length - 1)), (j = Math.min(j, r.length - 1)), U(r[c])));
     },
     get stats() {
-      return { drawn: m, quickDrawn: $, level: c, quick: j, ratio: h, locked: b };
+      return { drawn: m, quickDrawn: $, level: c, quick: j, ratio: h, locked: b, area };
     },
     frame(K, it) {
-      (t.updateMatrixWorld(), e.updateMatrixWorld(), (g = v = E = 0), C(t));
+      (t.updateMatrixWorld(), e.updateMatrixWorld(), (g = v = E = 0), (changed.length = 0), (other = glowed = !1), C(t), marks.length !== E && ((marks.length = E), (other = !0)));
       let lt = e.matrixWorld.elements;
       let eye = 0;
       for (let xt = 0; xt < 15; xt++) eye += Math.round(lt[xt] * e2) * (xt * 11 + 3);
       // speed is judged only while the camera moves; slow things like the fans are drawn less often on purpose
       ((moving = eye !== cam ? moving + 1 : 0), (cam = eye), (g += eye));
-      let at = g !== d;
-      if ((v !== f && (s?.(), (n.shadowMap.needsUpdate = !0), (f = v), (u = Math.max(u, 1))), !at && !u && it?.on && it.moved)) {
+      let at = g !== d,
+        quiet = !it?.on && !moving,
+        rest = !other && changed.every((xt) => xt.userData.turns);
+      ((turned = rest && changed.length > 0), (!quiet || u || !rest) && (calm = K));
+      // The camera stands still and only the fans, their light and the film on the monitor are moving: the rest of the room
+      // is a picture kept from before, and only the places that move are drawn.
+      if (quiet && !u && rest && (at || it?.film) && (p || K - calm > 180)) {
+        if (!p || !y || behind || glowed) {
+          if (K - calm > 180) {
+            ((behind || v !== f) && (shade(!0), (f = v)), U(r[0]), n.render(t, e), G(), (area = null), (y = !0), (d = g), (_ = K), m++);
+            return;
+          }
+        }
+        if (turned || it?.filmMoved) {
+          (turned && part(), area ? drawPart() : n.render(I, e), it?.film?.(!1), (d = g), $++);
+          return;
+        }
+        if (y && p) return;
+      }
+      if (at && quiet && !u && p && part()) {
+        // something small moved while the camera stands still
+        (v !== f && (shade(!1), (f = v)), drawPart(), it?.film?.(!0), (behind = !0), (y = !1), (d = g), (_ = K), m++, $++);
+        return;
+      }
+      if ((v !== f && (shade(f !== f), (f = v), (u = Math.max(u, 1))), !at && !u && it?.on && it.moved)) {
         let xt = K - W;
         ((W = K),
           xt < 120 && !it.sharp && ((J += xt), ++Y >= 30 && (J / Y > 24 && j < r.length - 1 && j++, (J = Y = 0))),
-          U(r[it.sharp ? 0 : j]),
+          U(r[0]),
           p ? n.render(I, e) : (n.render(t, e), G()),
           it.draw(!0),
           $++,
-          (y = it.sharp || j === 0),
+          (y = !0),
           (_ = K));
         return;
       }
       if (!at && !u) {
-        !y && K - _ > 180 && (U(r[0]), n.render(t, e), (p = !1), it?.on && it.draw(), m++, (y = !0));
+        // all is still again: draw it once at its sharpest and keep that picture
+        (!y || behind) &&
+          K - _ > 180 &&
+          (behind && shade(!0), U(r[0]), n.render(t, e), it?.on ? (p = !1) : (G(), (area = null)), it?.on && it.draw(), m++, (y = !0));
         return;
       }
       (at && (c && ((y = !1), U(r[c])), moving > 1 && K - _ < 700 && R(K - _, K)),
         (d = g),
         (_ = K),
         u && u--,
-        n.render(t, e),
+        draw(),
         (p = !1),
+        (y = !1),
         it?.on && it.draw(),
         m++);
     },
@@ -31280,7 +31429,7 @@ var pcFilm = (() => {
     a = !1,
     o = new Map();
   ((n.muted = n.loop = n.playsInline = !0), n.setAttribute("playsinline", ""), (n.preload = "auto"));
-  ((t.generateMipmaps = !1), (t.minFilter = t.magFilter = cn), (t.flipY = !1), (t.colorSpace = ""), (t.isVideoTexture = !0), (t.update = () => {}));
+  ((t.generateMipmaps = !1), (t.minFilter = t.magFilter = En), (t.flipY = !1), (t.colorSpace = ""), (t.isVideoTexture = !0), (t.update = () => {}));
   let l = () => {
     let c = i && a && !document.hidden;
     c && n.paused ? n.play().catch(() => {}) : !c && !n.paused && n.pause();
@@ -31290,6 +31439,9 @@ var pcFilm = (() => {
     texture: { value: t },
     ready: Promise.resolve(),
     on: (c) => i && c === e,
+    get playing() {
+      return i;
+    },
     want(c) {
       if (c === e) return this.ready;
       ((e = c), (i = !1), n.pause());
@@ -33673,6 +33825,31 @@ async function openPc() {
 // While someone works at the monitor the room around it is a still picture; only the monitor's part of the page is drawn.
 var pcFar = null, // what doesn't touch that part, or is behind the screen
   pcRect = null;
+// where the monitor is on the page; null when it can't be seen
+var pcSeenAt = "",
+  pcSeen = !1;
+function pcVisible() {
+  if (!deskRoom.screen.shown) return !1;
+  let n = xn.matrixWorld.elements.map((r) => r.toFixed(2)).join() + innerWidth + "," + innerHeight;
+  if (n === pcSeenAt) return pcSeen;
+  ((pcSeenAt = n), (pcFar = null));
+  let t = deskRoom.screen.mesh,
+    e = t.geometry.boundingBox || (t.geometry.computeBoundingBox(), t.geometry.boundingBox),
+    i = new V(),
+    s = [1, 1, -1, -1];
+  for (let r = 0; r < 8; r++) {
+    i.set(r & 1 ? e.max.x : e.min.x, r & 2 ? e.max.y : e.min.y, r & 4 ? e.max.z : e.min.z).applyMatrix4(t.matrixWorld).applyMatrix4(xn.matrixWorldInverse);
+    if (i.z > -1) return (pcSeen = !1);
+    (i.applyMatrix4(xn.projectionMatrix), (s = [Math.min(s[0], i.x), Math.min(s[1], i.y), Math.max(s[2], i.x), Math.max(s[3], i.y)]));
+  }
+  return (pcSeen = s[0] < 0.99 && s[1] < 0.99 && s[2] > -0.99 && s[3] > -0.99);
+}
+// the same from the desk: things may have moved in front of the monitor since the last time
+function pcFromFar(n) {
+  (n && (pcFar = null), pcDraw(!0));
+}
+var filmPace = 16,
+  filmAt = 0;
 function pcDraw(n) {
   if (!n) return;
   let t = deskRoom.screen.mesh;
@@ -34190,7 +34367,7 @@ function kS(n, t) {
 sn.addEventListener("webglcontextrestored", () => {
   (gn.forget(), mc.invalidate());
 });
-var roomSeen = -1e9,
+var 
   rf = performance.now(),
   H2 = 0,
   HS = () => K0.render(xn, Ms.matrixWorld);
@@ -34293,15 +34470,17 @@ function wg(n) {
   let atPc = Qt === "pc" && !Un,
     typed = deskRoom.screen.shown && pcWin.update(n);
   typed && ((pcArt.t.needsUpdate = !0), mc.ownPicture(deskRoom.screen.mesh.material), atPc || mc.invalidate());
-  // At the monitor its film plays at full speed. From the desk it only moves along when the fans have the room drawn
-  // again anyway, and not at all on a computer that is slow to draw.
-  let spun = !$o && !atPc && deskRoom.spin(t, xn);
-  spun && (roomSeen = n);
-  pcFilm.play(Qt === "pc" || (n - roomSeen < 500 && !mc.stats.level));
-  let shown = (atPc || spun || Qt === "pc") && pcFilm.tick();
+  // The film plays wherever the monitor can be seen. At the monitor it runs at full speed, from the desk at up to 30
+  // frames a second, and at fewer on a computer that can't keep up.
+  !$o && !atPc && deskRoom.spin(t, xn);
+  let seen = Qt === "pc" || pcVisible();
+  filmPace += (Math.min(t * 1e3, 200) - filmPace) * 0.08;
+  pcFilm.play(seen);
+  let shown = seen && (atPc || n - filmAt > (filmPace > 24 ? Math.min(filmPace * 2.5, 125) : 30)) && pcFilm.tick();
+  shown && (filmAt = n);
   let r = i > 0 && Ms.visible;
   placeSite();
-  (mc.frame(n, atPc ? { on: !0, moved: typed || shown, draw: pcDraw, sharp: !0 } : { on: r, moved: e || i !== H2, draw: HS }), (H2 = i), requestAnimationFrame(wg));
+  (mc.frame(n, atPc ? { on: !0, moved: typed || shown, draw: pcDraw, sharp: !0 } : { on: r, moved: e || i !== H2, draw: HS, film: seen && pcFilm.playing ? pcFromFar : null, filmMoved: shown }), (H2 = i), requestAnimationFrame(wg));
 }
 // While the page says "Setting up the desk": everything that can be opened, turned to or swapped later is loaded and drawn
 // once, out of sight, so the graphics card has it all before the first look.
@@ -34323,6 +34502,12 @@ async function warmUp() {
   (gi.setScissor(0, 0, 2, 2), gi.setScissorTest(!0), gi.render(dn, xn), gi.setScissorTest(!1));
   for (let [o, l, c] of i) ((o.visible = l), (o.frustumCulled = c));
   dn.remove(...e);
+  // the laptop's pages as well: they used to be drawn during the first seconds on the desk
+  gn.prepare();
+  for (let o = performance.now(), l = o, c = 0; performance.now() - o < 5e3 && performance.now() - l < 500; ) {
+    gn.update(performance.now());
+    (gi.info.memory.textures !== c && ((c = gi.info.memory.textures), (l = performance.now())), await new Promise((h) => setTimeout(h, 8)));
+  }
   // how long does one frame take here? (reading a point back waits until it is really drawn)
   let s = gi.getContext(),
     r = new Uint8Array(4),
