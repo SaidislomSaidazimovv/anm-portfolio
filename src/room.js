@@ -303,7 +303,8 @@ export function buildRoom(kit, tex, keys, models) {
     return onWall(-72, 150, 100, from.map(([x, y, z, a, b, c, f]) => { const p = new V3(x, y, z).applyMatrix4(PC), n = new V3(a, b, c).transformDirection(PC); return [p.x, p.y, p.z, n.x, n.y, n.z, f]; }), new Color("#fff"));
   })();
   const tone = new Color();
-  for (const { light } of caseLights) light.userData.glow = true;
+  for (const { light } of caseLights) light.userData.glow = true; // see the pacer in desk.js
+  caseWall.userData.glow = true;
   function caseGlow() {
     for (const { light, y } of caseLights) led(y, light.color);
     caseWall.color.copy(caseWall.userData.full).multiply(led(38, tone));
@@ -453,7 +454,7 @@ export function buildRoom(kit, tex, keys, models) {
       screen = add(g, screenMat, back, MONITOR);
       screen.userData.target = "pc";
     }
-    add("pc_lit", pcLit, back, PC);
+    add("pc_lit", pcLit, back, PC).userData.hue = true;
     add("pc_cables", plain("#15181d", 0.5), back, PC);
     frame = PC;
     picture(back, grille, 14.49, 26.01, at(-1.17, 42.06, -4.1, -Math.PI / 2));
@@ -472,7 +473,7 @@ export function buildRoom(kit, tex, keys, models) {
 
   let screen;
   const eye = new V3();
-  let turn = 0, wait = 0, pace = 16, glowed = 0;
+  let turn = 0, wait = 0, pace = 16;
   return {
     root,
     hits: () => (back.visible ? [lampLook.hit, screen].filter(Boolean) : []), // what can be clicked
@@ -515,9 +516,7 @@ export function buildRoom(kit, tex, keys, models) {
       if (!seen) return;
       const step = Math.min(wait, 0.5);
       hue.value = (hue.value + step / LED.turn) % 1;
-      // the light on the room has a new colour a few times a second: that has the whole room drawn again, and it goes round slowly
-      glowed += step;
-      if (glowed > (pace > 24 ? 0.8 : 0.3)) caseGlow(), (glowed = 0);
+      caseGlow();
       turn += Math.min(wait, 0.1);
       for (const { rotor, axis, speed } of rotors) rotor.rotation[axis] = turn * speed;
       wait = 0;
