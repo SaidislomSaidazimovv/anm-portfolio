@@ -22,7 +22,7 @@ var Ge = {
   "folder_note.webp": "folder_note.b9e8c93a.webp",
   "grain_n.webp": "grain_n.2c153685.webp",
   "lanyard.webp": "lanyard.e750ff80.webp",
-  "lid.webp": "lid.94eaa729.webp",
+  "lid.webp": "lid.7eba7680.webp",
   "phone_wall.webp": "phone_wall.8cfa5be9.webp",
   "photo.webp": "photo.7eacba66.webp",
   "pouch_base.webp": "pouch_base.05782fa7.webp",
